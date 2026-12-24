@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Study Guides</title>
+<meta name="description" content="Two interactive study guides that work offline.">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<meta name="theme-color" content="#b45309">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study Guides">
+<style>
+:root{--bg:#fbf6ee;--panel:#fffdf9;--ink:#2b2118;--mut:#6f6255;--line:#eadfce;--acc:#b45309;--acc2:#f6e7d3;--ok:#2f7d4f;--okbg:#e6f4ea;--shadow:0 2px 10px rgba(90,60,20,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1612;--panel:#251e18;--ink:#f3e9dc;--mut:#b8a894;--line:#3a2f25;--acc:#f0a554;--acc2:#3a2a1c;--ok:#7fd39b;--okbg:#1e3326;--shadow:0 2px 10px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 40px;padding-top:calc(28px + env(safe-area-inset-top))}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+header img{width:60px;height:60px;border-radius:16px;box-shadow:var(--shadow)}
+h1{font-size:28px;margin:0;letter-spacing:-.01em}
+.lead{margin:2px 0 0;color:var(--mut);font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--acc2);color:var(--acc);margin:6px 0 20px;transition:background .3s,color .3s}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.8}
+.grid{display:grid;gap:14px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--acc);outline:none}
+.card .top{display:flex;align-items:center;gap:12px}
+.card .ico{font-size:30px;line-height:1}
+.card h2{font-size:19px;margin:0}
+.card .sub{color:var(--mut);font-size:13px;margin:1px 0 0}
+.card p{margin:10px 0 10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--acc2);color:var(--acc);font-weight:600}
+.open{display:inline-block;margin-top:12px;font-weight:700;color:var(--acc)}
+.howto{margin-top:26px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:16px 18px}
+.howto h3{margin:0 0 8px;font-size:16px}
+.howto ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink)}
+.howto li{margin:4px 0}
+.howto .note{margin:10px 0 0;font-size:13px;color:var(--mut)}
+footer{margin-top:26px;font-size:12.5px;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="./icon-192.png" alt="" width="60" height="60">
+    <div>
+      <h1>Study Guides</h1>
+      <p class="lead">Interactive guides you can read anytime — even offline.</p>
+    </div>
+  </header>
+
+  <div id="offlineBadge" class="badge" role="status" aria-live="polite"><span class="dot"></span><span id="badgeText">Preparing offline copy…</span></div>
+
+  <div class="grid">
+    <a class="card" href="./finance-guide.html">
+      <div class="top"><span class="ico">📈</span><div><h2>Finance &amp; Trading Study Guide</h2><p class="sub">William J. O'Neil — <i>How to Make Money in Stocks</i> (笑傲股市, 4th ed.)</p></div></div>
+      <p>A chapter-by-chapter companion to the CAN SLIM growth-stock method: spotting winning stocks, reading charts and bases, market direction, when to buy and sell, cutting losses, and common investor mistakes.</p>
+      <div class="chips"><span class="chip">20 chapters</span><span class="chip">100 winner charts table</span><span class="chip">45 study sections</span><span class="chip">32-question quiz</span><span class="chip">Search &amp; dark mode</span></div>
+      <span class="open">Open guide →</span>
+    </a>
+
+    <a class="card" href="./ai-agent-mastery.html">
+      <div class="top"><span class="ico">🧠</span><div><h2>AI Agent Mastery — Step-by-Step</h2><p class="sub">MiniMax Code efficiency report + Anthropic “Building always-on agents”</p></div></div>
+      <p>A playful, step-by-step path through agent efficiency: lean context, token savings, skills and memory, always-on agents, and a practical playbook — with checklists, flip cards, quizzes and XP.</p>
+      <div class="chips"><span class="chip">Step-by-step path</span><span class="chip">Checklists</span><span class="chip">Flip cards</span><span class="chip">Quizzes &amp; XP</span><span class="chip">Search &amp; dark mode</span></div>
+      <span class="open">Open guide →</span>
+    </a>
+  </div>
+
+  <div class="howto">
+    <h3>📲 Install for offline use</h3>
+    <ol>
+      <li><b>iPhone / iPad (Safari):</b> tap <b>Share</b> → <b>Add to Home Screen</b>.</li>
+      <li><b>Android (Chrome):</b> tap <b>Menu ⋮</b> → <b>Install app</b> or <b>Add to Home screen</b>.</li>
+      <li>Open each guide once while online so it is saved, then it works with no internet.</li>
+    </ol>
+    <p class="note">Your quiz answers, checklists and progress are saved on this device only.</p>
+  </div>
+
+  <footer>Study Guides · works offline after the first visit</footer>
+</div>
+<script>
+(function () {
+  var badge = document.getElementById('offlineBadge');
+  var text = document.getElementById('badgeText');
+  var need = ['./index.html', './finance-guide.html', './ai-agent-mastery.html', './manifest.json', './icon-192.png', './icon-512.png'];
+  function set(msg, ok) { text.textContent = msg; badge.classList.toggle('ok', !!ok); }
+  function pathOf(u) { var p = new URL(u, location.href).pathname; return p.replace(/\/index\.html$/, '/'); }
+  async function check() {
+    if (!('caches' in window)) { set('Offline saving not supported in this browser', false); return; }
+    try {
+      var keys = await caches.keys();
+      var have = {};
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i].indexOf('study-guides-') !== 0) continue;
+        var reqs = await (await caches.open(keys[i])).keys();
+        reqs.forEach(function (r) { have[pathOf(r.url)] = true; });
+      }
+      var base = pathOf(location.href);
+      var missing = need.filter(function (n) { return !have[pathOf(n)]; });
+      if (!have[base]) missing.push('hub');
+      var active = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (!missing.length && (active || (navigator.serviceWorker && navigator.serviceWorker.ready))) {
+        set('✓ Saved for offline use', true);
+      } else if (!navigator.onLine) {
+        set('Offline — open once online to save everything', false);
+      } else {
+        set('Saving for offline use…', false);
+        setTimeout(check, 1500);
+      }
+    } catch (e) { set('Offline status unavailable', false); }
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').then(function () {
+        return navigator.serviceWorker.ready;
+      }).then(check).catch(function () { set('Offline saving unavailable', false); });
+      navigator.serviceWorker.addEventListener('controllerchange', check);
+    });
+  } else {
+    set('Offline saving not supported in this browser', false);
+  }
+})();
+</script>
+</body>
+</html>

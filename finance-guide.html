@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complete Study Guide — O'Neil, How to Make Money in Stocks (笑傲股市, 4th ed.)</title>
+<style>
+:root{--bg:#fafaf7;--panel:#fff;--fg:#1d2126;--mut:#5d6672;--line:#e2e4e8;--acc:#0b6e4f;--acc2:#e8f4ef;--core:#e9f1ff;--coreb:#2a5db0;--num:#fff4dc;--numb:#b7791f;--bad:#ffeaea;--badb:#c0392b;--tip:#eef9ee;--tipb:#2f855a;--svgline:#1d2126;--svgfill:#e8f4ef;--hi:#fff3a3;--shadow:0 1px 3px rgba(0,0,0,.08)}
+[data-theme=dark]{--bg:#12151a;--panel:#1a1e25;--fg:#e6e8eb;--mut:#9aa4b0;--line:#2b313a;--acc:#4fd1a1;--acc2:#16302a;--core:#162338;--coreb:#6ea4f5;--num:#33280f;--numb:#e0a93b;--bad:#3a1b1b;--badb:#ff7b6b;--tip:#15291d;--tipb:#5fd08f;--svgline:#e6e8eb;--svgfill:#16302a;--hi:#6b5c00;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:var(--acc)}
+#top{position:fixed;top:0;left:0;right:0;height:52px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:20}
+#top h1{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+#search{flex:1;max-width:340px;margin-left:auto;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 10px;font-size:14px}
+#bar{position:fixed;top:52px;left:0;height:3px;background:var(--acc);width:0;z-index:21;transition:width .3s}
+#side{position:fixed;top:55px;bottom:0;left:0;width:280px;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:14px 10px 40px;font-size:14px}
+#side .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 8px 4px}
+#side a{display:flex;gap:7px;align-items:flex-start;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none;line-height:1.35}
+#side a:hover{background:var(--acc2)}#side a.act{background:var(--acc2);font-weight:600}#side a.done .t{opacity:.55;text-decoration:line-through}
+#side a .ck{flex:0 0 14px;font-size:12px;color:var(--acc)}
+#prog{font-size:12px;color:var(--mut);margin:0 8px 6px}
+main{margin-left:280px;padding:78px 28px 80px;max-width:1040px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;box-shadow:var(--shadow)}
+.sec>h2{margin:0 0 4px;font-size:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sec h2 .tag{font-size:11px;font-weight:600;background:var(--acc2);color:var(--acc);padding:2px 8px;border-radius:99px}
+.sec h3{margin:22px 0 6px;font-size:17px}
+.sub{color:var(--mut);margin:0 0 12px;font-size:14px}
+.zh{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--acc);font-weight:600}
+.mark{margin-left:auto;font-size:13px;font-weight:400;color:var(--mut);display:flex;gap:6px;align-items:center;cursor:pointer}
+.co{border-left:4px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.co b.h{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.co.core{background:var(--core);border-color:var(--coreb)}.co.core b.h{color:var(--coreb)}
+.co.num{background:var(--num);border-color:var(--numb)}.co.num b.h{color:var(--numb)}
+.co.bad{background:var(--bad);border-color:var(--badb)}.co.bad b.h{color:var(--badb)}
+.co.tip{background:var(--tip);border-color:var(--tipb)}.co.tip b.h{color:var(--tipb)}
+.co ul{margin:4px 0 0 18px;padding:0}.co p{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--acc2);font-weight:600}
+.tw{overflow-x:auto}
+#winners th{cursor:pointer;user-select:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.card b{display:block;font-size:22px;color:var(--acc)}.card span{font-size:13px;color:var(--mut)}
+.svgbox{border:1px solid var(--line);border-radius:10px;padding:8px;margin:12px 0;background:var(--bg)}
+.svgbox figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+svg{width:100%;height:auto;display:block}
+svg .ln{stroke:var(--svgline);fill:none;stroke-width:2}
+svg .thin{stroke:var(--svgline);fill:none;stroke-width:1;opacity:.5}
+svg .dash{stroke:var(--badb);fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+svg .good{stroke:var(--tipb);fill:none;stroke-width:3}
+svg .ma{stroke:#d6409f;fill:none;stroke-width:1.6}
+svg .vol{fill:var(--mut);opacity:.55}
+svg .volhi{fill:var(--coreb);opacity:.85}
+svg .box{fill:var(--svgfill);stroke:none}
+svg text{fill:var(--svgline);font:11.5px "Noto Sans TC",system-ui,sans-serif}
+svg text.b{font-weight:700}svg text.r{fill:var(--badb)}svg text.g{fill:var(--tipb);font-weight:700}svg text.c{fill:var(--coreb);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){#side{transform:translateX(-100%);transition:.2s;z-index:30;width:270px}#side.open{transform:none}main{margin-left:0;padding:70px 12px 60px}.grid2{grid-template-columns:1fr}#menu{display:inline-block!important}.sec{padding:16px}}
+#menu{display:none}
+mark{background:var(--hi);color:inherit;border-radius:3px;padding:0 1px}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.chk{list-style:none;margin:6px 0 0;padding:0}.chk li{padding:3px 0}.chk label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:5px}
+.hide{display:none!important}
+#nores{display:none;padding:20px;text-align:center;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
+.pill.ok{color:var(--tipb);border-color:var(--tipb)}.pill.later{color:var(--numb);border-color:var(--numb)}
+@media print{#top,#side,#bar{display:none}main{margin:0;padding:0}.sec{break-inside:avoid;box-shadow:none}}
+</style><link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<meta name="theme-color" content="#b45309">
+</head><body>
+<div id="top"><button id="menu" aria-label="Menu">☰</button><h1>📈 O'Neil Study Guide · Complete <span style="color:var(--mut);font-weight:400">笑傲股市</span></h1><input id="search" type="search" placeholder="Search…  ( / )" aria-label="Search"><button id="theme">🌙 Dark</button></div>
+<div id="bar"></div>
+<nav id="side" aria-label="Table of contents"></nav>
+<main><section class="sec" id="start" data-nav="Start here" data-grp="Orientation" data-track>
+<h2>📖 Start here <span class="tag">Complete study guide</span></h2>
+<p class="sub">A chapter-by-chapter learning companion to <span class="zh">笑傲股市 (第四版)</span> — William J. O'Neil, <i>How to Make Money in Stocks</i>, 4th edition (2009). Built from a 469-page scan of the Simplified-Chinese edition (华章经典) and the Part-1 notes from the Traditional-Chinese edition. Everything is written in my own words and is <b>not</b> a substitute for the book.</p>
+<div class="cards">
+<div class="card"><b>20</b><span>chapters + reader stories, all covered</span></div>
+<div class="card"><b>469</b><span>page images read (OCR, then checked)</span></div>
+<div class="card"><b>100</b><span>annotated winner charts (Ch.1 table, sortable)</span></div>
+<div class="card"><b>45</b><span>study sections · 1 master checklist · 32-question quiz</span></div>
+</div>
+<div class="co core"><b class="h">The method in one paragraph</b><p>Biggest stock winners share a footprint: sharply growing current and annual earnings (<b>C, A</b>), something new (<b>N</b>), a tight supply of shares (<b>S</b>), market leadership (<b>L</b>), rising institutional buying (<b>I</b>) — and all of it bought on a breakout from a proper price base while the <b>M</b>arket is in an uptrend. Losses are cut at 7–8%, winners are sold into strength by written rules, and mistakes are logged and fixed.</p></div>
+<h3>How to use it</h3>
+<ol><li><b>First pass (≈45 min):</b> Intro ➜ chart-reading rules ➜ <a href="#c3-c">C-A-N-S-L-I-M</a> ➜ <a href="#c9-m">Market</a> ➜ <a href="#c10-stop">Cut-loss rule</a>.</li>
+<li><b>Chart eye:</b> pattern gallery, flaws, the 100-winner table, then bases in Ch.2.</li>
+<li><b>Practice:</b> tick the <a href="#quick">master checklist</a> on real examples; self-test with the <a href="#quiz">quiz</a>. Press <kbd>/</kbd> to search any term (“pivot”, “follow-through”, “10-week”).</li></ol>
+<div class="co tip"><b class="h">Honest limits</b><p>The scan is an image-only flipbook, so text came from OCR; where a number was garbled I left it out or generalised it. Ch.16 (a tutorial for the author's own newspaper) and Ch.17's essays are summarised, not reproduced. Educational only — not investment advice.</p></div>
+</section>
+
+<section class="sec" id="map" data-nav="Book map" data-track>
+<h2>🗺 Book map <span class="tag">Where everything is</span></h2>
+<p class="sub">Scan page numbers are the flipbook image numbers (printed page numbers run ≈11–12 lower).</p>
+<div class="tw"><table>
+<tr><th>Part / chapter</th><th>Topic (own wording)</th><th>Scan pp.</th><th>Section</th></tr>
+<tr><td>Prefaces</td><td>Why a data-driven, history-based method; learn the spirit and find your own path</td><td>4–8</td><td><a href="#fore">Forewords</a></td></tr>
+<tr><td>Intro</td><td>Lessons of 100+ years of super-winners</td><td>12–18</td><td><a href="#intro">Intro</a></td></tr>
+<tr><td colspan="4"><b>Part I — The C-A-N-S-L-I-M method</b></td></tr>
+<tr><td>Ch.1</td><td>The key to picking winners: 100 annotated charts</td><td>19–119</td><td><a href="#read">Chart rules</a> · <a href="#table">100 winners</a></td></tr>
+<tr><td>Ch.2</td><td>Reading charts: cup with handle, double bottom, flat base, pivots, volume, bear markets</td><td>120–163</td><td><a href="#c2-why">Ch.2 sections</a></td></tr>
+<tr><td>Ch.3–7</td><td>C, A, N, S, L</td><td>164–206</td><td><a href="#c3-c">C</a> · <a href="#c4-a">A</a> · <a href="#c5-n">N</a> · <a href="#c6-s">S</a> · <a href="#c7-l">L</a></td></tr>
+<tr><td>Ch.8–9</td><td>I (institutions) and M (market direction)</td><td>207–252</td><td><a href="#c8-i">I</a> · <a href="#c9-m">M</a></td></tr>
+<tr><td colspan="4"><b>Part II — Winning at the start</b></td></tr>
+<tr><td>Ch.10–11</td><td>Cut losses; when to take profits</td><td>254–290</td><td><a href="#c10-stop">Stops</a> · <a href="#c11-sell">Sells</a></td></tr>
+<tr><td>Ch.12–13</td><td>Portfolio building; the 21 costly mistakes</td><td>291–327</td><td><a href="#c12-alloc">Portfolio</a> · <a href="#c13-mistakes">Mistakes</a></td></tr>
+<tr><td colspan="4"><b>Part III — Investing like a pro</b></td></tr>
+<tr><td>Ch.14–15</td><td>More model winners; strong industry groups</td><td>330–360</td><td><a href="#c14-more">Ch.14</a> · <a href="#c15-groups">Ch.15</a></td></tr>
+<tr><td>Ch.16–17</td><td>Screening tools (IBD); acting with the market</td><td>361–415</td><td><a href="#c16-ibd">Ch.16</a> · <a href="#c17-market">Ch.17</a></td></tr>
+<tr><td>Ch.18–19</td><td>Mutual funds; how professionals work</td><td>416–449</td><td><a href="#c18-funds">Ch.18</a> · <a href="#c19-pros">Ch.19</a></td></tr>
+<tr><td>Ch.20</td><td>23 rules to remember</td><td>450–453</td><td><a href="#c20-rules">Ch.20</a></td></tr>
+<tr><td>Appendix</td><td>Reader success stories</td><td>454–465</td><td><a href="#appx">Appendix</a></td></tr>
+</table></div>
+</section>
+<section class="sec" id="fore" data-nav="Two forewords" data-grp="Front matter & Introduction" data-track>
+<h2>✍ Two forewords <span class="tag">Taiwan editions' guest authors</span></h2>
+<h3>Foreword 1 — “Quantitative analysis to win in stocks” (<span class="zh">朱成志</span>)</h3>
+<ul>
+<li>Frames CANSLIM as <b>quantitative</b> stock picking: it blends fundamentals, technicals and supply/demand (<span class="zh">籌碼</span>) in seven tests, built from studying past top performers.</li>
+<li>Honest caveat: it is a <b>trend-chasing</b> model. It complements value investing (Buffett-style) but only works if you can bring yourself to buy strength.</li>
+<li>Reader's map of the book: Part I = charts of 100 winners (the “flying dragon” — spot future leaders from history); Part II = mindset and selling mistakes (the “proud dragon has regrets” — admit error, cut it, live to fight); Part III = investing like a professional (themes, market rules).</li>
+<li>Claims most investors don't know what selling errors they make, so they can't stop making them (the writer's assertion, not a tested figure).</li>
+</ul>
+<h3>Foreword 2 — “Know the future from the past” (<span class="zh">呂宗耀</span>)</h3>
+<ul>
+<li>History is the best teacher under uncertainty: markets are human-nature markets, and O'Neil distilled 1,000+ winners since the 1880s into seven checkpoints.</li>
+<li><b>C-A-N</b> = fundamentals (profit and long-run growth); <b>S-I</b> = supply and “chips” (who holds the shares); <b>L-M</b> = zoom out to relative strength vs. peers and the market's direction.</li>
+<li>Notes that the supply/chip side is under-taught elsewhere, that the book turns technicals into <i>practical</i> actions, and that the US-based ideas transfer to Taiwan.</li>
+<li>Take-aways on spirit: be diligent, don't follow the noise, follow a system so you avoid emotional trades; the winning <i>spirit</i> is common even when methods differ — so find your own path.</li>
+</ul>
+<div class="co tip"><b class="h">Why this matters</b><p>Both forewords warn you before the book starts: the method is rules-based, demands discipline, and is not a get-rich-quick trick.</p></div>
+</section><section class="sec" id="intro" data-nav="Introduction: the winners' lessons" data-track>
+<h2>🚀 Introduction <span class="tag"><span class="zh">簡介</span> · Learn from America's century of super-stocks</span></h2>
+<h3>Why the author wrote it</h3>
+<p>After the 2000 and 2008 crashes, many investors realised they must take back control of their own money. You don't need a Madoff-style “genius” — you need solid principles, proven rules, and ways to protect and grow savings. The author admits he made every beginner mistake himself, then distilled six lessons.</p>
+<div class="tw"><table>
+<tr><th>#</th><th>Do this ✅</th><th>Not this ❌</th></tr>
+<tr><td>1</td><td>Buy as the price rises; add only <i>above</i> your buy price</td><td>Buy because it has fallen; average down</td></tr>
+<tr><td>2</td><td>Buy near the 52-week high; favour strong, higher-priced leaders</td><td>Wait for “cheap”; collect low-priced laggards</td></tr>
+<tr><td>3</td><td>Sell losers fast while the loss is small</td><td>Hope it comes back</td></tr>
+<tr><td>4</td><td>Focus on earnings growth, price/volume action, and being the top name in its group</td><td>Lean on P/E, dividend, book value — historically weak predictors</td></tr>
+<tr><td>5</td><td>Keep inputs few and trusted</td><td>Pile up newsletters, analyst calls, tips</td></tr>
+<tr><td>6</td><td>Learn to read price charts</td><td>Dismiss charts as “too complicated”</td></tr>
+</table></div>
+<div class="co core"><b class="h">Core idea</b><p>All six habits feel <b>unnatural</b> — that is exactly why they work. Market behaviour is crowd psychology plus unchanging supply and demand, so 100-year-old chart shapes still look familiar today. Few people know this, and that knowledge is your edge.</p></div>
+<h3>What the 100 charts show</h3>
+<ul>
+<li>One winner from every era 1880s → 2008: Richmond &amp; Danville (1885), Northern Pacific (1900 — a 115 → 700 move in about a week during the famous corner), up to Apple and Google.</li>
+<li>The charts prove the bases are real and repeat: <b>105</b> textbook cup-with-handle examples appear among the 100 stocks, plus <b>eight other</b> successful base types.</li>
+<li>First <b>high tight flag</b> found: Bethlehem Steel 1915 — later seen in Syntex, Rollins and others.</li>
+<li>Charts also reveal what to <b>avoid</b>: weak stocks and weak markets. Each chart carries labels so you learn when to buy, add, and sell.</li>
+</ul>
+<h3>The “model book”</h3>
+<p>The author's team studied the best performers every year for ~125 years — 1,000+ stocks — noting each one's quarterly and 3-year annual earnings, volume, relative strength and share count before the run. Industry-wide events often lifted a whole group at once. Sample moves cited (rounded): Texas Instruments $25 → $250 (1958–60); Xerox about $160 → $1,340 (1963–66); Syntex $100 → $570 in six months (1963); Dome Petroleum +1,000% and Prime Computer +1,595% (1978–80); Limited +3,500% (1982–87); Home Depot 20× in under two years after its 1981 IPO, then 10× more (1988–92).</p>
+<div class="co num"><b class="h">Key numbers</b><ul>
+<li>1,000+ model-book winners over ≈125 years</li>
+<li>Start with just <b>$500–$1,000</b> — the author began by buying P&amp;G stock at age 21</li>
+<li>Two fund managers in his firm turned small starts into ~1,000%+ and ~1,300% (1998–2003, mostly cash in the bear market) — and both also learned from mistakes</li>
+</ul></div>
+<h3>The CANSLIM formula (preview)</h3>
+<div class="tw"><table>
+<tr><th>Letter</th><th>Question it asks</th><th>Full chapter</th></tr>
+<tr><td><b>C</b> — <span class="zh">當季每股盈餘</span></td><td>Is the latest quarter's EPS (and sales) growing strongly — higher is better?</td><td>Ch.3</td></tr>
+<tr><td><b>A</b> — <span class="zh">年度盈餘成長</span></td><td>Has annual profit grown at a high, steady rate — a true growth company?</td><td>Ch.4</td></tr>
+<tr><td><b>N</b> — <span class="zh">新產品、新管理、新高價</span></td><td>New product/management/price high — buying at the right moment after a base</td><td>Ch.5</td></tr>
+<tr><td><b>S</b> — <span class="zh">供給與需求</span></td><td>Shares outstanding vs. big-volume demand</td><td>Ch.6</td></tr>
+<tr><td><b>L</b> — <span class="zh">強勢股或弱勢股</span></td><td>Is it a market leader or laggard?</td><td>Ch.7</td></tr>
+<tr><td><b>I</b> — <span class="zh">法人機構支持</span></td><td>Is quality institutional money following?</td><td>Ch.8</td></tr>
+<tr><td><b>M</b> — <span class="zh">市場方向</span></td><td>Is the overall market in an uptrend?</td><td>Ch.9</td></tr>
+</table></div>
+<p>The author stresses it has lasted because it is built on what <i>actually happened</i> in the market, not on opinion, fashion, or the economic cycle of the day.</p>
+<div class="co bad"><b class="h">Common mistakes this intro warns about</b><ul><li>Trusting experts' opinions over price evidence.</li><li>Buying cheap-looking stocks in a downtrend.</li><li>Holding losers hoping.</li><li>Thinking charts are only for pros.</li></ul></div>
+</section><section class="sec" id="read" data-nav="How to read the charts" data-grp="Part I · Ch.1 — Chart reading & the 100 winners" data-track>
+<h2>🔍 How to read the charts <span class="tag">Ch.1 · <span class="zh">最神奇的選股秘密</span></span></h2>
+<p class="sub">Chapter 1 is almost all pictures: 100 weekly charts, each headed “stock: up X% in N weeks” and covered in hand-written call-outs. Learn the conventions once, then every chart is a lesson.</p>
+<figure class="svgbox"><svg viewBox="0 0 520 262" role="img" aria-label="Annotated anatomy of a weekly chart">
+<rect class="box" x="10" y="10" width="500" height="150" rx="4"/>
+<path class="ln" d="M20 140 L45 125 L60 132 L85 100 L100 108 L125 75 L140 90 L170 60 L190 72 L215 50 L240 60 L270 38 L300 30"/>
+<path class="ma" d="M20 150 L60 138 L100 118 L140 100 L190 80 L240 66 L300 46"/>
+<path class="thin" stroke-dasharray="4 3" d="M20 120 L300 20"/>
+<g class="vol"><rect x="25" y="190" width="6" height="12"/><rect x="45" y="186" width="6" height="16"/><rect x="65" y="192" width="6" height="10"/><rect x="85" y="180" width="6" height="22"/><rect x="105" y="190" width="6" height="12"/><rect x="125" y="176" width="6" height="26"/><rect x="145" y="188" width="6" height="14"/><rect x="170" y="190" width="6" height="12"/><rect x="195" y="195" width="6" height="7"/><rect x="220" y="196" width="6" height="6"/></g>
+<g class="volhi"><rect x="250" y="160" width="7" height="42"/><rect x="270" y="170" width="7" height="32"/><rect x="290" y="150" width="7" height="52"/></g>
+<line class="thin" x1="10" y1="165" x2="510" y2="165"/>
+<text x="318" y="36" class="b">① Weekly price bars</text>
+<text x="318" y="56">(high-low line + close tick)</text>
+<text x="318" y="82" class="b" style="fill:#d6409f">② 10-week moving average</text>
+<text x="318" y="98">support in an uptrend; adds and</text><text x="318" y="112">sells are judged against it</text>
+<text x="318" y="138">③ Upward channel (dashed)</text>
+<text x="318" y="152">price far above it = climax risk</text>
+<text x="20" y="182" class="b">④ Volume bars</text>
+<text x="318" y="190" class="c">Heavy volume = institutions</text><text x="318" y="204">quiet volume = no selling (“dry-up”)</text>
+<text x="20" y="226" style="font-size:11px">Also on the real charts: ⑤ relative-strength line vs. Dow/S&amp;P · ⑥ trailing-12-month EPS line</text><text x="20" y="242" style="font-size:11px">with report-date ticks · ⑦ split markers · ⑧ market-correction brackets</text>
+</svg><figcaption>Fig. A — anatomy of a Chapter-1 chart (schematic, not a real stock).</figcaption></figure>
+<h3>Conventions worth memorising</h3>
+<ul>
+<li><b>Headline</b> = total gain and how many <i>weeks</i> the move took (e.g. Du Pont +1,074% in 225 weeks; Tennessee Coal &amp; Iron +265% in 39 weeks).</li>
+<li><b>Prices are split-adjusted.</b> The buy price on the chart can differ from the real price paid then (RCA's chart buy point of $14 was really $70 after a 5-for-1 adjustment). Don't mistake the adjusted figure for a “cheap stock”.</li>
+<li><b>Base length</b> is counted in weeks; the week of the high-point “A” counts as week 1 and it must be a down week.</li>
+<li>Earnings are plotted as a <i>trailing 12-month</i> EPS line with a vertical tick whenever a report came out — look for the line bending upward around the base.</li>
+<li><b>Relative-strength line</b> rising = the stock beats the market index.</li>
+<li><b>Market correction</b> brackets show most bases are built while the index is falling.</li>
+</ul>
+<h3>Vocabulary on the charts</h3>
+<div class="tw"><table>
+<tr><th>Chinese label</th><th>Plain meaning</th></tr>
+<tr><td><span class="zh">轉折買點</span></td><td>Pivot — the price that, once exceeded on volume, says “buy”</td></tr>
+<tr><td><span class="zh">加碼</span></td><td>Add a small extra position (pullback to the 10-week line that holds; reclaim of it)</td></tr>
+<tr><td><span class="zh">賣出：頭部頂點</span></td><td>Sell at the top — a climax</td></tr>
+<tr><td><span class="zh">超出軌道線</span></td><td>Price shoots above the upper trend channel — blow-off warning</td></tr>
+<tr><td><span class="zh">洗盤</span></td><td>Shakeout — price dips under a recent low, scares weak holders, then recovers</td></tr>
+<tr><td><span class="zh">窒息量</span></td><td>Volume dried up to a trickle — no sellers left</td></tr>
+<tr><td><span class="zh">收盤價很接近</span></td><td>Several weekly closes nearly equal — price is tight/quiet</td></tr>
+<tr><td><span class="zh">第N階段底部</span></td><td>The N-th base in the same advance; later ones are riskier</td></tr>
+<tr><td><span class="zh">缺陷底部</span></td><td>Flawed base (wide, loose, V-shaped, etc.)</td></tr>
+<tr><td><span class="zh">一底比一底高</span></td><td>Each base's lows are higher than the last (ascending base)</td></tr>
+<tr><td><span class="zh">公開承銷</span></td><td>IPO</td></tr>
+<tr><td><span class="zh">漲勢確立日</span></td><td>Follow-through day — the market-wide “uptrend confirmed” signal (taught in Ch.9)</td></tr>
+</table></div>
+</section><section class="sec" id="patterns" data-nav="Pattern gallery" data-track>
+<h2>📐 Pattern gallery <span class="tag">Six base shapes seen in the 100 charts</span></h2>
+<p class="sub">A <b>base</b> (<span class="zh">底部區</span>) is the rest period a stock builds after an advance; the buy comes when it breaks out of it. 80–90% of bases form while the general market is in a correction — a reason not to stop hunting when the index looks weak.</p>
+<div class="grid2">
+<figure class="svgbox"><svg viewBox="0 0 400 220" aria-label="Cup with handle">
+<path class="thin" d="M10 190 L55 60"/><path class="ln" d="M10 195 L55 60 C70 150 120 170 170 168 C225 166 255 110 270 62 L282 78 L294 88 L304 74 L312 62"/>
+<path class="good" d="M312 62 L370 20"/>
+<line class="dash" x1="270" y1="62" x2="390" y2="62"/>
+<text x="330" y="86" class="g">buy point</text>
+<text x="8" y="44" class="b">① uptrend ≥30%</text>
+<text x="105" y="196" class="b">② U-shaped cup</text><text x="95" y="210">7–65 wks, mostly 3–6 mo</text>
+<text x="262" y="112">③ handle: upper half,</text><text x="262" y="125">1–2+ wks, shakeout</text>
+<text x="60" y="110" style="font-size:10.5px">depth ≈12–33%</text>
+</svg><figcaption>Cup with handle <span class="zh">帶柄咖啡杯</span> — the book's most common winner shape.</figcaption></figure>
+<figure class="svgbox"><svg viewBox="0 0 400 220" aria-label="Double bottom">
+<path class="ln" d="M10 40 L55 60 L95 160 L150 90 L215 170 L265 90 L305 75 L330 85 L350 70"/>
+<path class="good" d="M350 70 L395 30"/>
+<line class="dash" x1="150" y1="90" x2="395" y2="90"/>
+<text x="62" y="176" class="b">1st low</text><text x="190" y="190" class="b">2nd low</text><text x="190" y="203">undercuts the 1st</text>
+<text x="140" y="80">middle peak</text>
+<text x="255" y="108" class="g">buy above the peak</text>
+</svg><figcaption>Double bottom (with handle) <span class="zh">雙底</span> — Northern Pacific 1900 is the prototype; later echoes: Du Pont 1926, Price Co. 1982, Cisco 1990, EMC 1992, eBay 2002.</figcaption></figure>
+<figure class="svgbox"><svg viewBox="0 0 400 220" aria-label="Flat base">
+<path class="ln" d="M10 190 L70 70 L100 80 L130 68 L160 85 L190 72 L220 84 L250 74 L280 82 L300 72"/>
+<path class="good" d="M300 72 L385 22"/>
+<rect class="box" x="70" y="66" width="230" height="22" opacity=".5"/>
+<line class="dash" x1="70" y1="66" x2="390" y2="66"/>
+<text x="95" y="58" class="b">tight, shallow box</text>
+<text x="12" y="150">prior advance</text>
+<text x="100" y="118">weekly ranges small, closes bunched</text>
+<text x="100" y="132">volume dries up before breakout</text>
+</svg><figcaption>Flat base / platform <span class="zh">平台底</span> — e.g. RCA 1927, Coca-Cola 1934, Texas Oil &amp; Gas 1978.</figcaption></figure>
+<figure class="svgbox"><svg viewBox="0 0 400 220" aria-label="High tight flag">
+<path class="ln" d="M10 200 L30 195 L60 180 L70 40 L90 52 L110 44 L130 58 L150 48 L170 56"/>
+<path class="good" d="M170 56 L250 12"/>
+<line class="dash" x1="70" y1="40" x2="260" y2="40"/>
+<text x="78" y="100" class="b">pole: ≈+100–120%</text><text x="78" y="113">in only 4–8 weeks</text>
+<text x="215" y="86" class="b">flag: ≈3–5 wks</text><text x="215" y="99">pulls back only 10–25%</text>
+<text x="180" y="150">rare: 1–2 a year in a bull market,</text><text x="180" y="163">often a lesser-known name</text><text x="180" y="176">with a new product</text>
+</svg><figcaption>High tight flag <span class="zh">高窄旗形</span> — Bethlehem Steel 1915, Syntex 1963, Rollins 1964, TASER 2003.</figcaption></figure>
+<figure class="svgbox"><svg viewBox="0 0 400 220" aria-label="Ascending base">
+<path class="ln" d="M10 200 L40 140 L65 165 L95 120 L125 150 L160 108 L190 135 L225 90 L255 115 L300 70"/>
+<path class="good" d="M300 70 L385 25"/>
+<circle cx="65" cy="165" r="4" fill="var(--badb)"/><circle cx="125" cy="150" r="4" fill="var(--badb)"/><circle cx="190" cy="135" r="4" fill="var(--badb)"/><circle cx="255" cy="115" r="4" fill="var(--badb)"/>
+<text x="75" y="190" class="b">three pullbacks,</text><text x="75" y="203">each low higher than the last</text>
+<text x="200" y="170">each dip ends near the prior peak:</text><text x="200" y="183">strength despite a weak market</text>
+</svg><figcaption>Ascending base <span class="zh">上升底部區</span> — Minneapolis-Honeywell 1933, Redman 1968, Levitz 1970.</figcaption></figure>
+<figure class="svgbox"><svg viewBox="0 0 400 220" aria-label="Cup without handle and saucer">
+<path class="ln" d="M10 200 L50 50 C70 150 140 170 200 170 C260 170 320 130 340 60"/>
+<path class="good" d="M340 60 L390 24"/>
+<line class="dash" x1="50" y1="50" x2="395" y2="50"/>
+<text x="110" y="198" class="b">wide, shallow “saucer”</text>
+<text x="40" y="38" class="b">cup without handle: pivot = prior high</text>
+<text x="110" y="105">works too, but fails a bit</text><text x="110" y="118">more often than with a handle</text>
+</svg><figcaption>Cup without handle <span class="zh">無柄咖啡杯</span> / saucer-with-handle <span class="zh">淺碟型</span> — Schenley 1943, Chrysler 1962; Kresge 1923, Precision Castparts 2005.</figcaption></figure>
+</div>
+<div class="tw"><table>
+<tr><th>Pattern</th><th>Quick test</th><th>Examples in Ch.1 (fig./year)</th></tr>
+<tr><td>Cup with handle</td><td>Prior uptrend ≥30%; U-shape; handle in top half &amp; above 10-wk line</td><td>Kresge (1-6), Du Pont (1-8), Deere (1-15), Texas Instruments (1-24), Apple (1-90)…</td></tr>
+<tr><td>Double bottom</td><td>2nd low undercuts the 1st; buy over middle peak</td><td>Northern Pacific (1-3), Price Co. (1-56), Cisco (1-70), EMC (1-72)</td></tr>
+<tr><td>Flat base</td><td>Tight sideways range, tight closes</td><td>RCA (1-12), Coca-Cola (1-14), Chrysler (1-29), Texas Oil &amp; Gas (1-50)</td></tr>
+<tr><td>High tight flag</td><td>Doubling in 4–8 wks, then shallow 3–5 wk flag</td><td>Bethlehem (1-4), Syntex (1-33), Rollins (1-34), TASER (1-89)</td></tr>
+<tr><td>Ascending base</td><td>Successive pullbacks, each low above the last</td><td>Minneapolis-Honeywell (1-13), Redman (1-41), Levitz (1-42)</td></tr>
+<tr><td>Cup without handle / saucer</td><td>Same logic, no clear handle or very shallow cup</td><td>Schenley (1-16), Chrysler (1-29), Precision Castparts (1-96)</td></tr>
+</table></div>
+<div class="co num"><b class="h">Key numbers & rules</b><ul>
+<li>Roughly 6–7 of 10 buys work when you buy a strong breakout near highs in an uptrend; only about 3–4 of 10 when you buy a stock sliding below its 10-week line (author's rough experience).</li>
+<li>About half of breakouts pull back to the pivot afterwards; in a well-built base they rarely drop more than ~8% under it.</li>
+<li>90% of cup-with-handles form during market corrections.</li>
+</ul></div>
+</section><section class="sec" id="flaws" data-nav="Flawed bases to skip" data-track>
+<h2>⛔ Flawed bases — when NOT to buy <span class="tag">The charts' red lights</span></h2>
+<p class="sub">Nearly as many call-outs say “don't buy” as “buy”. Spot these and you avoid the traps that wreck most portfolios.</p>
+<figure class="svgbox"><svg viewBox="0 0 560 190" aria-label="Four flawed bases">
+<g transform="translate(0,0)"><path class="ln" d="M10 40 L40 150 L70 40 L88 36"/><text x="8" y="172" class="r">V-shape</text><text x="8" y="185" style="font-size:10px">no time to shake out</text></g>
+<g transform="translate(140,0)"><path class="ln" d="M10 30 C20 110 60 120 95 80 L105 50 L112 58 L120 64 L128 56 L138 60"/><path class="dash" d="M105 50 L138 62"/><text x="8" y="172" class="r">Wedging handle</text><text x="8" y="185" style="font-size:10px">lows rise: no shakeout</text></g>
+<g transform="translate(280,0)"><path class="ln" d="M10 30 C20 150 60 160 100 140 L120 130 L128 142 L136 134"/><line class="thin" x1="5" y1="95" x2="140" y2="95"/><text x="8" y="172" class="r">Handle in lower half</text><text x="8" y="185" style="font-size:10px">weak demand</text></g>
+<g transform="translate(420,0)"><path class="ln" d="M5 25 L25 120 L45 50 L65 140 L85 60 L105 150 L125 65"/><text x="8" y="172" class="r">Wide &amp; loose</text><text x="8" y="185" style="font-size:10px">big, sloppy swings</text></g>
+</svg><figcaption>Fig. B — four defects the call-outs repeatedly flag.</figcaption></figure>
+<div class="co bad"><b class="h">Common mistakes to avoid</b><ul>
+<li><b>Late-stage bases.</b> A 3rd- or 4th-stage base is so obvious to everyone that it tends to fail (RCA 1927, Wright 1927, Liz Claiborne 1982, Pic 'N' Save 1979).</li>
+<li><b>Chasing.</b> Buying many points above the pivot — the stock is “too far from the ideal buy point”.</li>
+<li><b>Low-volume breakouts</b> (Apple 2004 first try, Microsoft 1989 first base) — no real institutional demand.</li>
+<li><b>Wedging handle</b> or handle lows that creep upward (IBM 1926 first try, DEC 1967, America Online 1994).</li>
+<li><b>Deep, wide, sloppy bases</b> in a bull market (&gt;40–50% fall; or &gt;2.5× the market's decline): the stock must double just to recover.</li>
+<li><b>Flawed double bottom</b>: second low doesn't undercut the first (eBay 2002 early try).</li>
+<li><b>Selling on feelings</b> because the news is awful — headlines are worst exactly when the market is bottoming; trust the follow-through signal instead (Wang Labs 1978, Gimbel 1944).</li>
+</ul></div>
+</section><section class="sec" id="buy" data-nav="Buying & adding rules" data-track>
+<h2>🟢 Buying &amp; adding — what the call-outs teach</h2>
+<div class="co core"><b class="h">Core idea</b><p>Buy strength <i>at the moment it proves itself</i> — a breakout from a sound base on a volume surge — and keep position size small until the stock proves you right.</p></div>
+<h3>Setup checklist (before the breakout)</h3>
+<ul>
+<li><b>Prior advance:</b> a clear uptrend of at least ≈30%, with relative strength improving and a burst of heavy volume somewhere in that run — the footprint of institutions starting to accumulate. Big “volume skyscrapers” just before a base (Zenith 1958) are a good sign.</li>
+<li><b>Sound base:</b> right shape (see gallery), reasonable depth, tight closes near the end, and volume drying up near the lows.</li>
+<li><b>Earnings backing it up:</b> the EPS line turning up or accelerating as the base finishes.</li>
+</ul>
+<h3>Buy trigger</h3>
+<ul>
+<li>Buy when price rises through the <b>pivot</b> and that week's volume jumps clearly above normal. A breakout on thin volume is suspect.</li>
+<li>Stay close to the pivot; if it has already run far, wait for the next base.</li>
+<li><b>Shakeout re-entry:</b> if you were shaken out and the stock reclaims its 10-week line on rising volume, buy back. A dip below a prior low followed by a ≈10% rebound can create a <i>new</i> pivot (the Livermore-style “+3 on a $30 stock” example in Price Co. 1982).</li>
+</ul>
+<h3>Adding (<span class="zh">加碼</span>)</h3>
+<ul>
+<li>Add on the first or second pullback to the 10-week line that <b>holds</b> and turns up on volume — never on the way down.</li>
+<li>Adds should be <b>smaller</b> than the first buy and made at higher prices; keep average cost close to the original pivot and avoid a “top-heavy” position (Limited 1982 note).</li>
+</ul>
+<figure class="svgbox"><svg viewBox="0 0 560 252" aria-label="Trade management timeline">
+<path class="ln" d="M10 200 L60 150 L90 160 L125 130 L150 126 L175 118 L205 100 L225 116 L250 96 L275 78 L300 90 L320 70 L350 48 L375 40 L405 26 L425 34 L450 60 L480 96"/>
+<path class="ma" d="M10 210 L90 178 L175 140 L250 112 L320 92 L400 56 L450 50 L500 80"/>
+<line class="dash" x1="125" y1="130" x2="520" y2="130"/>
+<line class="dash" x1="125" y1="145" x2="200" y2="145" style="stroke:var(--badb)"/>
+<circle cx="150" cy="126" r="5" fill="var(--tipb)"/><text x="140" y="116" class="g">BUY</text>
+<text x="128" y="162" class="r">stop ≈8% below cost</text>
+<circle cx="225" cy="116" r="4" fill="var(--coreb)"/><text x="228" y="150" class="c">ADD (small)</text>
+<rect class="box" x="150" y="170" width="140" height="14" rx="3" opacity=".8"/><text x="153" y="181">hold ≥ 8 weeks if +20% in ≤3 weeks</text>
+<path class="thin" d="M320 70 L405 14"/><path class="thin" d="M255 120 L420 10" stroke-dasharray="3 3"/>
+<circle cx="425" cy="34" r="5" fill="var(--badb)"/><text x="436" y="30" class="r">SELL: climax top</text>
+<text x="200" y="208">after the top: a close under the 10-wk line on heavy volume → exit</text>
+<text x="10" y="242" style="font-size:11px">Schematic of the playbook shown on the JLG 1995, Microsoft 1986 and Limited 1982 charts.</text>
+</svg><figcaption>Fig. C — buy, stop, add, hold and sell on one picture.</figcaption></figure>
+</section><section class="sec" id="sell" data-nav="Holding & selling signals" data-track>
+<h2>🔴 Holding &amp; selling — what Chapter 1's charts show</h2>
+<p class="sub">Full sell rules arrive in Chapters 10–11. Chapter 1 already plants the key ones.</p>
+<div class="co num"><b class="h">Key numbers &amp; rules</b><ul>
+<li><b>≈8% below your buy price → get out.</b> Applied every time, without exception (the book says very few people have the discipline).</li>
+<li><b>Eight-week hold rule:</b> if the stock gains ≥20% within 3 weeks of the pivot, hold at least 8 weeks from the buy point — such stocks are often the biggest winners (JLG 1995, Microsoft 1986, Alliance 1994, AOL 1998).</li>
+<li>A leader usually has not finished its run until it has endured <b>one ≈20% correction</b>.</li>
+<li>Normal pullbacks can reach the 10-week line, and the handle of a base in a bear market may even slip 8–12% and still be acceptable.</li>
+</ul></div>
+<h3>Top warning signs (sell or trim)</h3>
+<ul>
+<li><b>Climax run:</b> price accelerates far above its upward channel (<span class="zh">超出軌道線</span>) — the book marks this as a classic sell point.</li>
+<li><b>Heavy volume, no progress:</b> price stalls (or finishes lower) on a volume spike (Chrysler 1962, Sea Containers 1976, First Solar 2007).</li>
+<li><b>Close below the 10-week line on volume above the average</b> after a long advance.</li>
+<li><b>Earnings deceleration:</b> two quarters of EPS growth well below the earlier pace (the book's Google example: growth that had reached ≈129% eased to ≈39% as the stock topped near $500 in early 2008).</li>
+<li><b>Big split ratios:</b> splits like 1-for-3 or more late in a run often coincide with tops; the charts mark them as a cue to trim (Pic 'N' Save 1979, Burroughs 1927).</li>
+<li><b>Exhaustion gap</b> at the end of a long run (<span class="zh">竭盡缺口</span> — IBM 1926, First Solar 2007).</li>
+</ul>
+<div class="co tip"><b class="h">Staying in</b><p>Don't sell merely because of a scary headline, a first routine pullback to the 10-week line, or a shakeout that quickly recovers — those are normal, and 40–60% of strong stocks do one (Costco 1988). Know the difference between a <i>shakeout</i> (recovers fast, volume dries up) and a <i>breakdown</i> (stays under, volume rises).</p></div>
+<div class="co bad"><b class="h">Common mistakes to avoid</b><ul>
+<li>Selling a fast winner too early — the eight-week rule exists to stop this.</li>
+<li>Letting a loss slide past 8% because you “still like the company”.</li>
+<li>Adding more shares as price falls (averaging down).</li>
+<li>Letting tax timing override a sell rule: the book only mentions the US 12-month capital-gains threshold when the sell rules already permit selling (a US rule — check your own country).</li>
+</ul></div>
+</section><section class="sec" id="fund" data-nav="Fundamentals on the charts" data-track>
+<h2>📊 Fundamentals the charts keep pointing to</h2>
+<p class="sub">The book insists fundamentals and chart patterns work <i>together</i>. Recurring call-outs:</p>
+<div class="tw"><table>
+<tr><th>Clue</th><th>What to look for</th><th>Illustrations (as printed)</th></tr>
+<tr><td>Accelerating quarterly EPS</td><td>Each recent quarter's growth faster than the last; sales growing too</td><td>Franklin 1984 (“this is C and A”), Dell 1996, Titanium Metals 2005, Priceline 2006</td></tr>
+<tr><td>Strong profitability</td><td>High return on equity, high pre-tax margin</td><td>Sea Containers 1976: ROE ≈38%, margin ≈30%; Price Co.: ROE ≈55%; APC 1990: ROE ≈51%, margin ≈27%; Cisco 1990: ROE ≈36%, margin ≈33%, RS 97, EPS rank 99</td></tr>
+<tr><td>New product / catalyst</td><td>An innovation that changes an industry</td><td>Xerox 914 copier, Syntex's birth-control pill, Amgen's chemo-patient drug, TASER, Apple iPod/iPhone</td></tr>
+<tr><td>IPO leaders</td><td>Young firms basing right after listing; thin volume then a surge</td><td>Home Depot, Adobe, AOL, Ascend, AccuStaff</td></tr>
+<tr><td>Industry group move</td><td>When the leader breaks out, group-mates often follow</td><td>Kaiser Aluminum vs. Reynolds &amp; Alcoa (1954)</td></tr>
+<tr><td>Relative strength vs. market</td><td>Stock holds up or makes a higher low while the index makes new lows</td><td>Digital Switch 1982, Pulte 1982</td></tr>
+<tr><td>Seasonal / cyclical earnings</td><td>Read quarters in context (e.g. peak season) and catch cyclicals at the turn</td><td>Brunswick (bowling) 1958, Pulte (home-building) 1982</td></tr>
+<tr><td>Rising living standards</td><td>The big winners made life cheaper or better for millions</td><td>Wal-Mart, McDonald's, Home Depot, Microsoft, Google</td></tr>
+</table></div>
+<p class="sub">Numbers are quoted from chart commentary and read from scanned pages; treat them as indicative and check the book for exact figures.</p>
+</section><section class="sec" id="era" data-nav="The 100 by era + stats" data-track>
+<h2>⏳ The 100 winners by era <span class="tag">Data from the chart headlines</span></h2>
+<div class="cards"><div class="card"><b>100</b><span>winners charted, 1885–2007</span></div><div class="card"><b>+671%</b><span>median gain</span></div><div class="card"><b>86 wks</b><span>median length of run</span></div><div class="card"><b>+6,723%</b><span>biggest: Yahoo 1997</span></div></div>
+<figure class="svgbox"><svg viewBox="0 0 560 220" aria-label="Winners per decade"><rect x="15" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="33" y="163" text-anchor="middle" class="b">1</text><text x="33" y="195" text-anchor="middle" style="font-size:10px">1880s</text><rect x="57" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="75" y="163" text-anchor="middle" class="b">1</text><text x="75" y="195" text-anchor="middle" style="font-size:10px">1890s</text><rect x="99" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="117" y="163" text-anchor="middle" class="b">1</text><text x="117" y="195" text-anchor="middle" style="font-size:10px">1900s</text><rect x="141" y="160" width="36" height="15" rx="3" fill="var(--acc)" opacity=".85"/><text x="159" y="155" text-anchor="middle" class="b">2</text><text x="159" y="195" text-anchor="middle" style="font-size:10px">1910s</text><rect x="183" y="123" width="36" height="52" rx="3" fill="var(--acc)" opacity=".85"/><text x="201" y="118" text-anchor="middle" class="b">7</text><text x="201" y="195" text-anchor="middle" style="font-size:10px">1920s</text><rect x="225" y="153" width="36" height="22" rx="3" fill="var(--acc)" opacity=".85"/><text x="243" y="148" text-anchor="middle" class="b">3</text><text x="243" y="195" text-anchor="middle" style="font-size:10px">1930s</text><rect x="267" y="153" width="36" height="22" rx="3" fill="var(--acc)" opacity=".85"/><text x="285" y="148" text-anchor="middle" class="b">3</text><text x="285" y="195" text-anchor="middle" style="font-size:10px">1940s</text><rect x="309" y="100" width="36" height="75" rx="3" fill="var(--acc)" opacity=".85"/><text x="327" y="95" text-anchor="middle" class="b">10</text><text x="327" y="195" text-anchor="middle" style="font-size:10px">1950s</text><rect x="351" y="78" width="36" height="97" rx="3" fill="var(--acc)" opacity=".85"/><text x="369" y="73" text-anchor="middle" class="b">13</text><text x="369" y="195" text-anchor="middle" style="font-size:10px">1960s</text><rect x="393" y="93" width="36" height="82" rx="3" fill="var(--acc)" opacity=".85"/><text x="411" y="88" text-anchor="middle" class="b">11</text><text x="411" y="195" text-anchor="middle" style="font-size:10px">1970s</text><rect x="435" y="78" width="36" height="97" rx="3" fill="var(--acc)" opacity=".85"/><text x="453" y="73" text-anchor="middle" class="b">13</text><text x="453" y="195" text-anchor="middle" style="font-size:10px">1980s</text><rect x="477" y="25" width="36" height="150" rx="3" fill="var(--acc)" opacity=".85"/><text x="495" y="20" text-anchor="middle" class="b">20</text><text x="495" y="195" text-anchor="middle" style="font-size:10px">1990s</text><rect x="519" y="63" width="36" height="112" rx="3" fill="var(--acc)" opacity=".85"/><text x="537" y="58" text-anchor="middle" class="b">15</text><text x="537" y="195" text-anchor="middle" style="font-size:10px">2000s</text><line class="thin" x1="10" y1="176" x2="555" y2="176"/><text x="10" y="214" style="font-size:11px">Number of the 100 charted winners whose base started in each decade (from the chart headlines).</text></svg><figcaption>Fig. E — winners per decade.</figcaption></figure>
+<div class="co core"><b class="h">What the data say</b><ul><li>Winners cluster in <b>bull-market decades</b> — the 1990s alone supply 20 of the 100.</li><li>The typical big run takes <b>1½–2 years</b> (median ≈ 86 weeks), though the fastest took only 23 weeks (Adobe 1988, AOL 1998) and the slowest more than four years (Du Pont 225 wks).</li><li>Median gain ≈ <b>+670%</b>; every chart in the book is at least +200%.</li></ul></div>
+<h3>Top 10 by gain</h3>
+<div class="tw"><table><tr><th>#</th><th>Stock</th><th>Year</th><th>Weeks</th><th>Gain</th></tr><tr><td>1</td><td>Yahoo <span class="zh">雅虎</span></td><td>1997</td><td>130</td><td>+6,723%</td></tr><tr><td>2</td><td>TASER International <span class="zh">泰瑟國際</span></td><td>2003</td><td>39</td><td>+2,228%</td></tr><tr><td>3</td><td>Qualcomm <span class="zh">高通</span></td><td>1999</td><td>45</td><td>+2,091%</td></tr><tr><td>4</td><td>Burroughs Adding Machines <span class="zh">布洛斯加法機</span></td><td>1926</td><td>168</td><td>+1,992%</td></tr><tr><td>5</td><td>JDS Uniphase <span class="zh">捷迪訊</span></td><td>1998</td><td>66</td><td>+1,946%</td></tr><tr><td>6</td><td>Cisco Systems <span class="zh">思科系統</span></td><td>1990</td><td>169</td><td>+1,602%</td></tr><tr><td>7</td><td>Brunswick <span class="zh">布倫斯威克</span></td><td>1958</td><td>162</td><td>+1,500%</td></tr><tr><td>8</td><td>Bethlehem Steel <span class="zh">伯利恆鋼鐵</span></td><td>1914</td><td>99</td><td>+1,479%</td></tr><tr><td>9</td><td>Apple <span class="zh">蘋果</span></td><td>2004</td><td>199</td><td>+1,418%</td></tr><tr><td>10</td><td>Ascend Communications <span class="zh">恆升通訊</span></td><td>1994</td><td>75</td><td>+1,384%</td></tr></table></div>
+</section><section class="sec" id="table" data-nav="All 100 charts (table)" data-track>
+<h2>🗂 All 100 charts — reference table</h2>
+<p class="sub">Click a column to sort; type to filter. “Fig.” is the figure number in the book (1-1 … 1-100). English names are my rendering of the Taiwan transliterations.</p>
+<input id="wfilter" placeholder="Filter: name, year, e.g. Cisco or 1990…" style="width:100%;max-width:420px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px">
+<div class="tw"><table id="winners"><thead><tr><th data-n>Fig.</th><th>Stock</th><th data-n>Start year</th><th data-n>Weeks</th><th data-n>Gain %</th></tr></thead><tbody><tr><td data-v="1">1-1</td><td>Richmond &amp; Danville <span class="zh">列治文與戴維爾</span></td><td>1885</td><td>70</td><td data-v="257">+257%</td></tr><tr><td data-v="2">1-2</td><td>Tennessee Coal &amp; Iron <span class="zh">田納西煤礦與製鐵</span></td><td>1898</td><td>39</td><td data-v="265">+265%</td></tr><tr><td data-v="3">1-3</td><td>Northern Pacific <span class="zh">北太平洋鐵路</span></td><td>1900</td><td>29</td><td data-v="1181">+1,181%</td></tr><tr><td data-v="4">1-4</td><td>Bethlehem Steel <span class="zh">伯利恆鋼鐵</span></td><td>1914</td><td>99</td><td data-v="1479">+1,479%</td></tr><tr><td data-v="5">1-5</td><td>General Motors <span class="zh">通用汽車</span></td><td>1915</td><td>39</td><td data-v="471">+471%</td></tr><tr><td data-v="6">1-6</td><td>S.S. Kresge <span class="zh"></span></td><td>1923</td><td>154</td><td data-v="836">+836%</td></tr><tr><td data-v="7">1-7</td><td>Utah Securities <span class="zh">猶他保全</span></td><td>1924</td><td>63</td><td data-v="538">+538%</td></tr><tr><td data-v="8">1-8</td><td>Du Pont <span class="zh">杜邦</span></td><td>1925</td><td>225</td><td data-v="1074">+1,074%</td></tr><tr><td data-v="9">1-9</td><td>Burroughs Adding Machines <span class="zh">布洛斯加法機</span></td><td>1926</td><td>168</td><td data-v="1992">+1,992%</td></tr><tr><td data-v="10">1-10</td><td>IBM <span class="zh"></span></td><td>1926</td><td>161</td><td data-v="400">+400%</td></tr><tr><td data-v="11">1-11</td><td>Wright Aeronautical <span class="zh">萊特航空</span></td><td>1927</td><td>76</td><td data-v="464">+464%</td></tr><tr><td data-v="12">1-12</td><td>RCA <span class="zh">美國無線電</span></td><td>1927</td><td>74</td><td data-v="739">+739%</td></tr><tr><td data-v="13">1-13</td><td>Minneapolis-Honeywell Regulator <span class="zh">明尼亞波里斯-漢威調節器</span></td><td>1933</td><td>170</td><td data-v="987">+987%</td></tr><tr><td data-v="14">1-14</td><td>Coca-Cola <span class="zh">可口可樂</span></td><td>1934</td><td>165</td><td data-v="565">+565%</td></tr><tr><td data-v="15">1-15</td><td>Deere &amp; Co <span class="zh">迪爾</span></td><td>1935</td><td>104</td><td data-v="307">+307%</td></tr><tr><td data-v="16">1-16</td><td>Schenley Distillers <span class="zh">史坎利蒸餾</span></td><td>1943</td><td>185</td><td data-v="1164">+1,164%</td></tr><tr><td data-v="17">1-17</td><td>Condé Nast Publications <span class="zh">康泰納仕出版</span></td><td>1944</td><td>101</td><td data-v="514">+514%</td></tr><tr><td data-v="18">1-18</td><td>Gimbel Bros. <span class="zh">金貝爾兄弟</span></td><td>1944</td><td>103</td><td data-v="674">+674%</td></tr><tr><td data-v="19">1-19</td><td>Outboard Marine <span class="zh">船外海運</span></td><td>1954</td><td>177</td><td data-v="720">+720%</td></tr><tr><td data-v="20">1-20</td><td>Kaiser Aluminum <span class="zh">凱瑟鋁業</span></td><td>1954</td><td>93</td><td data-v="379">+379%</td></tr><tr><td data-v="21">1-21</td><td>Thiokol Chemical <span class="zh">西歐柯化學</span></td><td>1957</td><td>109</td><td data-v="860">+860%</td></tr><tr><td data-v="22">1-22</td><td>Brunswick <span class="zh">布倫斯威克</span></td><td>1958</td><td>162</td><td data-v="1500">+1,500%</td></tr><tr><td data-v="23">1-23</td><td>Zenith Radio <span class="zh">詹尼斯收音機</span></td><td>1958</td><td>66</td><td data-v="493">+493%</td></tr><tr><td data-v="24">1-24</td><td>Texas Instruments <span class="zh">德州儀器</span></td><td>1958</td><td>116</td><td data-v="772">+772%</td></tr><tr><td data-v="25">1-25</td><td>Universal Controls <span class="zh">環球控制</span></td><td>1958</td><td>51</td><td data-v="645">+645%</td></tr><tr><td data-v="26">1-26</td><td>Xerox <span class="zh">全錄</span></td><td>1958</td><td>188</td><td data-v="1201">+1,201%</td></tr><tr><td data-v="27">1-27</td><td>American Photocopy Equipment <span class="zh">美國影印設備</span></td><td>1958</td><td>133</td><td data-v="696">+696%</td></tr><tr><td data-v="28">1-28</td><td>Fairchild Camera &amp; Instrument <span class="zh">飛兆照相機與儀器</span></td><td>1959</td><td>73</td><td data-v="582">+582%</td></tr><tr><td data-v="29">1-29</td><td>Chrysler <span class="zh">克萊斯勒</span></td><td>1962</td><td>51</td><td data-v="215">+215%</td></tr><tr><td data-v="30">1-30</td><td>National Airlines <span class="zh">國家航空</span></td><td>1962</td><td>179</td><td data-v="1004">+1,004%</td></tr><tr><td data-v="31">1-31</td><td>Northwest Airlines <span class="zh">西北航空</span></td><td>1962</td><td>186</td><td data-v="1240">+1,240%</td></tr><tr><td data-v="32">1-32</td><td>Xerox <span class="zh">全錄</span></td><td>1963</td><td>168</td><td data-v="660">+660%</td></tr><tr><td data-v="33">1-33</td><td>Syntex <span class="zh">墨合</span></td><td>1963</td><td>25</td><td data-v="451">+451%</td></tr><tr><td data-v="34">1-34</td><td>Rollins <span class="zh">羅林斯</span></td><td>1964</td><td>36</td><td data-v="254">+254%</td></tr><tr><td data-v="35">1-35</td><td>(name as printed in book) <span class="zh">賽孟德精密產品</span></td><td>1965</td><td>38</td><td data-v="672">+672%</td></tr><tr><td data-v="36">1-36</td><td>Monogram Industries <span class="zh">組合圖案工業</span></td><td>1966</td><td>57</td><td data-v="891">+891%</td></tr><tr><td data-v="37">1-37</td><td>Digital Equipment <span class="zh">迪吉多設備</span></td><td>1967</td><td>156</td><td data-v="743">+743%</td></tr><tr><td data-v="38">1-38</td><td>Loews <span class="zh">洛茲</span></td><td>1967</td><td>101</td><td data-v="1025">+1,025%</td></tr><tr><td data-v="39">1-39</td><td>Mattel <span class="zh">美泰兒</span></td><td>1967</td><td>66</td><td data-v="441">+441%</td></tr><tr><td data-v="40">1-40</td><td>Skyline <span class="zh">地平線</span></td><td>1967</td><td>98</td><td data-v="715">+715%</td></tr><tr><td data-v="41">1-41</td><td>Redman Industries <span class="zh">紅人工業</span></td><td>1968</td><td>49</td><td data-v="683">+683%</td></tr><tr><td data-v="42">1-42</td><td>Levitz Furniture <span class="zh">李維茲家具</span></td><td>1970</td><td>87</td><td data-v="608">+608%</td></tr><tr><td data-v="43">1-43</td><td>Rite Aid <span class="zh">萊戴德藥妝店</span></td><td>1970</td><td>71</td><td data-v="421">+421%</td></tr><tr><td data-v="44">1-44</td><td>McDonald&#x27;s <span class="zh">麥當勞</span></td><td>1970</td><td>108</td><td data-v="422">+422%</td></tr><tr><td data-v="45">1-45</td><td>Sambo&#x27;s Restaurants <span class="zh">山寶斯餐廳</span></td><td>1971</td><td>104</td><td data-v="458">+458%</td></tr><tr><td data-v="46">1-46</td><td>Sea Containers <span class="zh">海洋貨櫃</span></td><td>1976</td><td>59</td><td data-v="448">+448%</td></tr><tr><td data-v="47">1-47</td><td>FlightSafety International <span class="zh">安全飛行國際</span></td><td>1977</td><td>195</td><td data-v="958">+958%</td></tr><tr><td data-v="48">1-48</td><td>Wang Laboratories <span class="zh">王安實驗室</span></td><td>1978</td><td>139</td><td data-v="1348">+1,348%</td></tr><tr><td data-v="49">1-49</td><td>Resorts International <span class="zh">度假國際</span></td><td>1978</td><td>24</td><td data-v="630">+630%</td></tr><tr><td data-v="50">1-50</td><td>Texas Oil &amp; Gas <span class="zh">德州石油與天然氣</span></td><td>1978</td><td>101</td><td data-v="529">+529%</td></tr><tr><td data-v="51">1-51</td><td>Global Marine <span class="zh">全球海運</span></td><td>1979</td><td>94</td><td data-v="752">+752%</td></tr><tr><td data-v="52">1-52</td><td>Pic &#x27;N&#x27; Save <span class="zh">貿就省超市</span></td><td>1979</td><td>206</td><td data-v="546">+546%</td></tr><tr><td data-v="53">1-53</td><td>Wal-Mart <span class="zh">沃爾瑪百貨</span></td><td>1980</td><td>158</td><td data-v="882">+882%</td></tr><tr><td data-v="54">1-54</td><td>The Limited <span class="zh"></span></td><td>1982</td><td>71</td><td data-v="673">+673%</td></tr><tr><td data-v="55">1-55</td><td>Home Depot <span class="zh">家得寶</span></td><td>1982</td><td>64</td><td data-v="892">+892%</td></tr><tr><td data-v="56">1-56</td><td>Price Co. <span class="zh">普萊斯</span></td><td>1982</td><td>60</td><td data-v="417">+417%</td></tr><tr><td data-v="57">1-57</td><td>Stop &amp; Shop <span class="zh"></span></td><td>1982</td><td>74</td><td data-v="536">+536%</td></tr><tr><td data-v="58">1-58</td><td>Digital Switch <span class="zh">數位切換器</span></td><td>1982</td><td>46</td><td data-v="843">+843%</td></tr><tr><td data-v="59">1-59</td><td>Pulte Home <span class="zh">普得家庭用品</span></td><td>1982</td><td>47</td><td data-v="733">+733%</td></tr><tr><td data-v="60">1-60</td><td>Liz Claiborne <span class="zh">麗詩卡邦</span></td><td>1982</td><td>43</td><td data-v="211">+211%</td></tr><tr><td data-v="61">1-61</td><td>Franklin Resources <span class="zh">富蘭克林資源</span></td><td>1984</td><td>78</td><td data-v="811">+811%</td></tr><tr><td data-v="62">1-62</td><td>Microsoft <span class="zh">微軟</span></td><td>1986</td><td>30</td><td data-v="272">+272%</td></tr><tr><td data-v="63">1-63</td><td>Adobe Systems <span class="zh">奧多比系統</span></td><td>1988</td><td>23</td><td data-v="307">+307%</td></tr><tr><td data-v="64">1-64</td><td>Costco <span class="zh">好市多批發</span></td><td>1988</td><td>163</td><td data-v="712">+712%</td></tr><tr><td data-v="65">1-65</td><td>Microsoft <span class="zh">微軟</span></td><td>1989</td><td>121</td><td data-v="517">+517%</td></tr><tr><td data-v="66">1-66</td><td>American Power Conversion <span class="zh">美國電力轉換</span></td><td>1990</td><td>96</td><td data-v="745">+745%</td></tr><tr><td data-v="67">1-67</td><td>Amgen <span class="zh">安進（美國基因工程）</span></td><td>1990</td><td>96</td><td data-v="681">+681%</td></tr><tr><td data-v="68">1-68</td><td>United States Surgical <span class="zh">美國外科手術</span></td><td>1990</td><td>93</td><td data-v="786">+786%</td></tr><tr><td data-v="69">1-69</td><td>Healthcare Compare <span class="zh">健康醫療比較</span></td><td>1990</td><td>61</td><td data-v="540">+540%</td></tr><tr><td data-v="70">1-70</td><td>Cisco Systems <span class="zh">思科系統</span></td><td>1990</td><td>169</td><td data-v="1602">+1,602%</td></tr><tr><td data-v="71">1-71</td><td>Newbridge Networks <span class="zh">新橋網路</span></td><td>1992</td><td>49</td><td data-v="699">+699%</td></tr><tr><td data-v="72">1-72</td><td>EMC <span class="zh"></span></td><td>1992</td><td>56</td><td data-v="471">+471%</td></tr><tr><td data-v="73">1-73</td><td>Gartner Group <span class="zh">顧能集團</span></td><td>1994</td><td>98</td><td data-v="667">+667%</td></tr><tr><td data-v="74">1-74</td><td>PeopleSoft <span class="zh">仁科</span></td><td>1994</td><td>129</td><td data-v="1145">+1,145%</td></tr><tr><td data-v="75">1-75</td><td>Alliance Semiconductor <span class="zh">聯合半導體</span></td><td>1994</td><td>47</td><td data-v="539">+539%</td></tr><tr><td data-v="76">1-76</td><td>America Online <span class="zh">美國線上</span></td><td>1994</td><td>75</td><td data-v="570">+570%</td></tr><tr><td data-v="77">1-77</td><td>Ascend Communications <span class="zh">恆升通訊</span></td><td>1994</td><td>75</td><td data-v="1384">+1,384%</td></tr><tr><td data-v="78">1-78</td><td>AccuStaff <span class="zh">阿卡史塔夫人力資源</span></td><td>1995</td><td>68</td><td data-v="1359">+1,359%</td></tr><tr><td data-v="79">1-79</td><td>JLG Industries <span class="zh">JLG 工業</span></td><td>1995</td><td>53</td><td data-v="670">+670%</td></tr><tr><td data-v="80">1-80</td><td>Dell Computer <span class="zh">戴爾電腦</span></td><td>1996</td><td>61</td><td data-v="587">+587%</td></tr><tr><td data-v="81">1-81</td><td>Yahoo <span class="zh">雅虎</span></td><td>1997</td><td>130</td><td data-v="6723">+6,723%</td></tr><tr><td data-v="82">1-82</td><td>Charles Schwab <span class="zh">嘉信證券</span></td><td>1998</td><td>26</td><td data-v="409">+409%</td></tr><tr><td data-v="83">1-83</td><td>America Online <span class="zh">美國線上</span></td><td>1998</td><td>23</td><td data-v="451">+451%</td></tr><tr><td data-v="84">1-84</td><td>JDS Uniphase <span class="zh">捷迪訊</span></td><td>1998</td><td>66</td><td data-v="1946">+1,946%</td></tr><tr><td data-v="85">1-85</td><td>Qualcomm <span class="zh">高通</span></td><td>1999</td><td>45</td><td data-v="2091">+2,091%</td></tr><tr><td data-v="86">1-86</td><td>Taro Pharmaceutical <span class="zh">塔洛醫藥</span></td><td>2000</td><td>39</td><td data-v="382">+382%</td></tr><tr><td data-v="87">1-87</td><td>eBay <span class="zh"></span></td><td>2002</td><td>115</td><td data-v="282">+282%</td></tr><tr><td data-v="88">1-88</td><td>Deckers Outdoor <span class="zh">迪克戶外用品</span></td><td>2003</td><td>88</td><td data-v="766">+766%</td></tr><tr><td data-v="89">1-89</td><td>TASER International <span class="zh">泰瑟國際</span></td><td>2003</td><td>39</td><td data-v="2228">+2,228%</td></tr><tr><td data-v="90">1-90</td><td>Apple <span class="zh">蘋果</span></td><td>2004</td><td>199</td><td data-v="1418">+1,418%</td></tr><tr><td data-v="91">1-91</td><td>Southwestern Energy <span class="zh">西南能源</span></td><td>2004</td><td>83</td><td data-v="556">+556%</td></tr><tr><td data-v="92">1-92</td><td>CB Richard Ellis <span class="zh">世邦魏理仕</span></td><td>2004</td><td>149</td><td data-v="538">+538%</td></tr><tr><td data-v="93">1-93</td><td>Google <span class="zh"></span></td><td>2004</td><td>164</td><td data-v="536">+536%</td></tr><tr><td data-v="94">1-94</td><td>Hansen Natural <span class="zh">漢森天然飲料</span></td><td>2004</td><td>86</td><td data-v="1219">+1,219%</td></tr><tr><td data-v="95">1-95</td><td>Titanium Metals <span class="zh">鈦金屬</span></td><td>2005</td><td>49</td><td data-v="764">+764%</td></tr><tr><td data-v="96">1-96</td><td>Precision Castparts <span class="zh">精密鑄件</span></td><td>2005</td><td>115</td><td data-v="259">+259%</td></tr><tr><td data-v="97">1-97</td><td>Intuitive Surgical <span class="zh">直覺外科</span></td><td>2005</td><td>123</td><td data-v="418">+418%</td></tr><tr><td data-v="98">1-98</td><td>Priceline.com <span class="zh"></span></td><td>2006</td><td>85</td><td data-v="320">+320%</td></tr><tr><td data-v="99">1-99</td><td>First Solar <span class="zh">第一太陽能</span></td><td>2007</td><td>47</td><td data-v="807">+807%</td></tr><tr><td data-v="100">1-100</td><td>Mosaic <span class="zh">馬賽克</span></td><td>2007</td><td>40</td><td data-v="265">+265%</td></tr></tbody></table></div>
+</section><section class="sec" id="c2-why" data-nav="Why charts matter" data-grp="Part I · Ch.2 — Bases, pivots & bear markets" data-track>
+<h2>🩻 Why you must read charts <span class="tag">Ch.2 · <span class="zh">解盤像行家，選股一把罩</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>A chart is to an investor what an X-ray, ECG or map is to others: the plain record that shows whether a stock is healthy and being quietly accumulated — or sick and about to fail. Skipping it is like operating without scans or driving cross-country without a map.</p></div>
+<ul>
+<li>A chart is the honest record of thousands of buyers and sellers meeting in the world's biggest auction; reading it correctly gives you an edge over people who rely on opinions or never look.</li>
+<li>Chart patterns are the “repair and rest” zones after an advance. <b>80–90%</b> form when the broad market is falling, so you will often be studying bases during corrections.</li>
+<li>Big advances start from <i>strong, clear</i> bases. If a stock fails to rise after the breakout, the base was probably flawed — or its pattern was too ambiguous for ordinary investors.</li>
+<li>Fundamentals alone aren't enough: great earnings and sales don't tell you whether you are buying too far above the ideal entry. Combine the proven fundamental screens with a chart check.</li>
+<li>Many professionals and finance courses wave charts off as pointless. The author argues that those who can't read them often do worse, and that they don't truly understand how top professionals operate.</li>
+<li>Tools: chart books and online chart services let you scan hundreds or thousands of stocks fast; paid services also give fundamental data in the same view (the book names its own paper's chart site as an example).</li>
+</ul>
+<div class="co tip"><b class="h">Use it like this</b><p>Before any buy, answer three questions from the chart: (1) is the base sound? (2) is volume showing accumulation, not distribution? (3) am I still near the pivot? If any answer is “no”, wait.</p></div>
+</section><section class="sec" id="c2-hist" data-nav="History repeats" data-track>
+<h2>♻ History repeats <span class="tag">Use past winners as templates</span></h2>
+<p>The selection system rests on <i>what actually happened</i>, not on anyone's view. Studying the biggest past winners revealed the seven CANSLIM traits and a small family of price patterns that keep reappearing, because human nature and the law of supply and demand don't change.</p>
+<ul>
+<li>When you analyse a candidate, compare it with past winners' patterns and look for the same shape — and for warning signs that mean it is flawed.</li>
+<li>The 100 charts of Chapter 1 are your reference library; Chapter 2's job is to teach the <i>measurements</i> behind them (length, depth, shape, volume).</li>
+<li>Later chart examples in the book cross-reference older ones (e.g. Apple 2004 resembles Tennessee Coal &amp; Iron 1898, Brunswick 1958, Liz Claiborne 1982 and Wal-Mart 1980).</li>
+</ul>
+</section><section class="sec" id="c2-cup" data-nav="Cup with handle: the numbers" data-track>
+<h2>☕ Cup with handle <span class="tag"><span class="zh">帶柄咖啡杯</span> · the most important base</span></h2>
+<p class="sub">Side-on, the shape looks like a tea-cup: left rim, rounded bowl, right rim, a small handle.</p>
+<div class="co num"><b class="h">Key numbers &amp; rules</b>
+<table><tr><th>Feature</th><th>Guideline</th></tr>
+<tr><td>Length of the base</td><td>7 to 65 weeks; most last 3–6 months</td></tr>
+<tr><td>Depth (high → low)</td><td>Usually ≈12–15%; sometimes up to ≈33%</td></tr>
+<tr><td>Prior advance before the base</td><td>Clear uptrend of ≥30%; relative strength improving; heavy volume at some point in the run</td></tr>
+<tr><td>Shape of the bowl</td><td>Rounded “U”, not a narrow “V” — time lets the natural shakeout happen</td></tr>
+<tr><td>End of the cup</td><td>1–3 final weak weeks at the low; that clears out remaining nervous holders</td></tr>
+<tr><td>Depth vs. market</td><td>In a falling market a growth stock's base typically corrects ≈1.5–2.5× the index's decline; &gt;2.5× is suspect</td></tr>
+<tr><td>Deep bases</td><td>If the fall tops ≈40–50% in a bull market, failure odds jump — the stock needs +100% just to get back; breakouts after such swings often fail 5–15% above the pivot</td></tr></table></div>
+<h3>Why these rules?</h3>
+<ul>
+<li>The rounded bottom gives the stock enough time to digest the prior run and flush out weak hands; when supply is exhausted, a stronger launching pad forms.</li>
+<li>Stocks that fall too far, too wildly show unhealthy trading — buyers must overcome huge overhead supply.</li>
+<li>Stocks that rise nearly straight off the low with no real consolidation are more fragile, because they never had a proper rest.</li>
+</ul>
+<h3>Exceptions the book highlights</h3>
+<ul>
+<li><b>Sea Containers (1975):</b> dropped ≈50% in a mid-bull-market correction, then formed a clean cup with handle and rose 554% in 101 weeks — backed by ≈54% annual EPS growth and a +192% latest quarter.</li>
+<li><b>Limited (1981–83):</b> a handle shakeout that held on volume, followed by a huge run.</li>
+<li>Lesson: the rule is “be suspicious”, not “never buy” — but only with outstanding earnings.</li>
+</ul>
+<div class="co bad"><b class="h">Common mistakes to avoid</b><ul><li>Buying the cup <i>before</i> the handle and breakout are complete.</li><li>Accepting a wide, loose cup because the company “looks great”.</li><li>Counting a V-shaped drop as a cup.</li></ul></div>
+</section><section class="sec" id="c2-handle" data-nav="The handle in detail" data-track>
+<h2>🫖 The handle in detail</h2>
+<figure class="svgbox"><svg viewBox="0 0 520 230" aria-label="Healthy versus weak handle placement">
+<g><path class="ln" d="M10 190 L40 30 C60 140 100 165 140 160 C185 155 215 100 232 36 L242 48 L252 56 L262 46 L270 38"/><line class="thin" x1="40" y1="30" x2="280" y2="30"/><line class="thin" x1="10" y1="108" x2="280" y2="108"/>
+<text x="120" y="102" style="font-size:10px">midpoint of the whole base</text>
+<text x="10" y="215" class="g">✔ handle in the upper half</text></g>
+<g transform="translate(250,0)"><path class="ln" d="M10 190 L40 30 C60 140 100 165 140 160 C170 156 190 138 205 128 L212 140 L222 148 L230 138 L238 130"/><line class="thin" x1="40" y1="30" x2="280" y2="30"/><line class="thin" x1="10" y1="108" x2="270" y2="108"/>
+<text x="10" y="215" class="r">✘ handle in the lower half</text></g>
+</svg><figcaption>Fig. D — where the handle sits matters.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Aspect</th><th>Healthy</th><th>Warning sign</th></tr>
+<tr><td>Time</td><td>Typically takes 1–2 weeks or more to form</td><td>—</td></tr>
+<tr><td>Price action</td><td>Drifts down; final shakeout briefly pokes under the prior week's low, then rebounds</td><td>Lows creep <i>up</i> (wedging) — no shakeout happened, so breakouts fail more often</td></tr>
+<tr><td>Volume</td><td>Dries up near the low; normally should not rise during the handle in a bull market</td><td>Rising volume on declines</td></tr>
+<tr><td>Position</td><td>Upper half of the base (measured high-to-low) and above the 10-week line</td><td>Lower half or under the 10-week line: weak demand — rebound may recover less than half the prior decline</td></tr>
+<tr><td>Where seen</td><td>First/second-stage bases</td><td>Wedging handles show up more in 3rd–4th stage bases, laggard catch-ups and over-crowded leaders</td></tr>
+<tr><td>No handle?</td><td>Possible; a handle can also form in 1–2 weeks and then launch</td><td>Cups without handles fail a bit more often</td></tr>
+</table></div>
+<div class="co tip"><b class="h">Practice</b><p>Pull up 5 charts of recent leaders: for each, mark the cup high, low, handle, 10-week line and midpoint — then rate the handle ✔ or ✘ using the table above.</p></div>
+</section>
+<section class="sec" id="c2-pivot" data-nav="Pivot, breakout & volume" data-track>
+<h2>🎯 Buy point, breakout volume &amp; tight action <span class="tag">Ch.2 · <span class="zh">買入點／成交量</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>The best buy is <b>not</b> the cheapest price — it is the moment a sound base finally breaks out of its <i>pivot</i> on a surge of volume. Most people are too nervous to buy there; that is exactly why it works.</p></div>
+<div class="co num"><b class="h">Numbers to remember</b><table>
+<tr><th>Item</th><th>Guideline</th></tr>
+<tr><td>Breakout-day volume</td><td>At least ≈40–50% above the stock's average; real leaders often show +200%, +500% or even +1,000%</td></tr>
+<tr><td>Where the pivot usually sits</td><td>≈5–10% <i>below</i> the pattern's absolute high (it is the top of the handle / middle of the W, not the all-time peak)</td></tr>
+<tr><td>Too late</td><td>Once the stock is ≈5–10% beyond the pivot you are chasing: little room before the 8% loss limit (Ch.10) is hit</td></tr>
+<tr><td>Weekly pattern while forming</td><td>Some weeks with a narrow high–low range and nearly identical closes (“tight”) — then volume dries up at the lows</td></tr>
+<tr><td>Healthy sign on a weekly chart</td><td>Weekly volume above average, and more weeks closing up than down</td></tr></table></div>
+<ul>
+<li><b>Find the pivot.</b> Once a valid cup-with-handle is in place, the buy trigger is the handle's high — waiting for a brand-new all-time high means you are already late. A trendline drawn from the left peak across the handle's start can give an earlier entry once it breaks, but only if your read of the chart is right.</li>
+<li><b>Be patient.</b> Wait for the stock to come to you; many “almost” bases never reach the pivot and just stall or fall. Alerts on a phone or quote site help if you work all day.</li>
+<li><b>Wide weekly swings = trouble.</b> If each week's range is large, the stock is too loose and too visible; it can still tick up 5–15% and lure the unwary before failing.</li>
+<li><b>Volume is the lie detector.</b> It separates institutional buying (a base forming) from institutional selling (a base failing). Microsoft's 1986 breakout day ran about 545% above average volume — big institutions were buying — and the stock went on for 13 years. Heavy volume early in the advance followed by a hard dry-up later is also constructive.</li>
+</ul>
+<div class="co tip"><b class="h">Your 30-second check</b><p>Weekly chart ➜ is the range narrowing? ➜ is volume drying up near the lows? ➜ am I within ≈5% of the pivot? ➜ did volume explode on the breakout day? Four yeses, then act.</p></div>
+<h3>Example charts the book uses</h3>
+<p class="sub">Texas Instruments 1957–58, Apple 2003–04, Cable (General Cable) 2005–06 and Precision Castparts 2006–07 all printed near-identical cups with 1–3 tight closes at the handle — study them side-by-side.</p>
+</section>
+
+<section class="sec" id="c2-bear" data-nav="Why corrections matter" data-track>
+<h2>🐻 The value of market corrections <span class="tag">Ch.2</span></h2>
+<ul>
+<li>Because 80–90% of bases form during market declines, do not despair in a bear market — it is where the next leaders are being built. Bears last about 3, 6 or 9 months, sometimes up to 2 years and (rarely) 3.</li>
+<li>Following the sell rules lets you sit in cash through most of the damage. In a late-2008 survey the paper ran, about 60% of its readers had sold in Dec 2007 or Jun 2008.</li>
+<li><b>Stay engaged even in cash.</b> Use the downturn to review every trade of the past year: mark each buy and sell on the daily/weekly chart, find the error that repeated, and turn each into a written rule. Study leaders you missed so that you recognise the next one.</li>
+</ul>
+<div class="co bad"><b class="h">If you're new and the market is falling</b><p>Do not expect to use the buy patterns now. In a bear, most bases are late-stage (3rd–4th), loose, wedging, or V-shaped with no handle; relative-strength lines point down; weekly ranges are huge. Patterns are not “broken” — the timing is. Wait in cash, keep studying, and be 100% ready for the next uptrend.</p></div>
+</section>
+
+<section class="sec" id="c2-bases" data-nav="Other bases: saucer, double bottom" data-track>
+<h2>🥣 Other bases: saucer-with-handle &amp; double bottom <span class="tag"><span class="zh">茶碟形／雙重底</span></span></h2>
+<p><b>Saucer-with-handle.</b> Same idea as a cup-with-handle but the bowl is a flatter, longer saucer shape (Jack Eckerd, Apr 1967, is the book's model).</p>
+<figure class="svgbox"><svg viewBox="0 0 560 230" aria-label="Double bottom W shape with labelled points">
+<path class="ln" d="M20 40 L90 150 L140 100 L200 175 L270 38"/>
+<line class="dash" x1="20" y1="38" x2="300" y2="38"/>
+<line class="thin" x1="140" y1="100" x2="300" y2="100"/>
+<circle cx="20" cy="40" r="4" class="box"/><text x="8" y="30">A start</text>
+<text x="80" y="170" class="b">B 1st low</text>
+<text x="118" y="92" class="b">C middle peak = pivot</text>
+<text x="172" y="195" class="b">D 2nd low</text>
+<text x="215" y="30" class="g">buy as it clears C</text>
+
+<path class="thin" d="M90 150 L300 150"/><text x="305" y="153" class="r">D slightly below B ✔</text>
+<g transform="translate(330,0)"><path class="ln" d="M10 40 L60 150 L110 100 L170 140 L215 40"/><line class="dash" x1="10" y1="100" x2="190" y2="100"/><text x="10" y="195" class="r">✘ higher 2nd low = weaker</text></g>
+</svg><figcaption>Fig. F — the double bottom: a W whose second low undercuts (or matches) the first.</figcaption></figure>
+<div class="co num"><b class="h">Double-bottom rules</b><table>
+<tr><th>Point</th><th>Rule</th></tr>
+<tr><td>Second low (D)</td><td>Equal to the first, or typically 1–2 points <i>below</i> it — the extra dip scares out the last weak holders</td></tr>
+<tr><td>If D is not lower</td><td>A “double-bottom-like” formation — weaker, fails more often</td></tr>
+<tr><td>Size</td><td>Depth and length similar to a cup</td></tr>
+<tr><td>Pivot</td><td>The high of the middle of the W (C) — or, if there's a handle, the handle's high (E); the pivot stays below the pattern's overall high</td></tr>
+<tr><td>Handle</td><td>Allowed but not required</td></tr></table></div>
+<p class="sub">Book's labels: A start · B first bottom · C middle peak · D second bottom · E handle top · F handle bottom. Examples: Dome Petroleum 1977, Price Club 1982, Cisco 1990, then EMC, NVR and eBay later.</p>
+</section>
+
+<section class="sec" id="c2-flat" data-nav="Flat base, square box, high tight flag" data-track>
+<h2>📦 Flat base, square box &amp; high tight flag <span class="tag"><span class="zh">平底／方盒／高窄旗形</span></span></h2>
+<p>These are <b>second-stage</b> patterns: they appear <i>after</i> a stock has already broken out of a cup, saucer or double bottom and run up. If you missed the first breakout, keep the stock on your list — one of these can give you another entry.</p>
+<div class="tw"><table>
+<tr><th>Pattern</th><th>When it forms</th><th>Duration</th><th>Depth</th><th>Look</th></tr>
+<tr><td><b>Flat base</b> <span class="zh">平底</span></td><td>After a ≥20% rise from a first base</td><td>≥5–6 weeks</td><td>≤10–15%</td><td>Sideways, tight range</td></tr>
+<tr><td><b>Square box</b> <span class="zh">方盒子</span></td><td>After a rise from a cup or double bottom</td><td>≈4–7 weeks</td><td>≈10–15%</td><td>Box-shaped; closes bunch near the top</td></tr>
+<tr><td><b>High tight flag</b> <span class="zh">高而窄旗形</span></td><td>After a very fast run</td><td>Flag ≈3–5 weeks, after a 4–8 week run</td><td>Run +100–120% first; pullback ≤10–25%</td><td>Flag-pole + short, tight flag</td></tr></table></div>
+<figure class="svgbox"><svg viewBox="0 0 560 220" aria-label="Flat base and high tight flag shapes">
+<g><path class="ln" d="M10 190 L60 150 L90 110 L110 100 L130 106 L150 100 L175 108 L200 98 L240 60"/><rect x="110" y="96" width="90" height="16" class="box" opacity=".8"/><text x="10" y="212" class="b">Flat base</text><text x="100" y="86">≥5–6 wks, ≤10–15% deep</text></g>
+<g transform="translate(290,0)"><path class="ln" d="M10 195 L70 40 L82 52 L95 46 L110 56 L125 50 L140 30 L190 12"/><line class="thin" x1="70" y1="40" x2="140" y2="40"/><text x="10" y="212" class="b">High tight flag</text><text x="22" y="120">+100–120% in 4–8 wks</text><text x="90" y="75">flag 3–5 wks</text></g>
+</svg><figcaption>Fig. G — shapes of the two shallow continuation bases.</figcaption></figure>
+<h3>High tight flag — the rarest and riskiest</h3>
+<ul>
+<li>Strongest of all, with many past winners doubling or tripling from it — but hard to read and risky if mis-identified. Past cases: Bethlehem Steel 1915, American Chain &amp; Cable 1935, E.L. Bruce 1958, Zenith 1958, General Controls 1958, Certain-teed 1961, Syntex 1963, Rollins 1964, Simmonds Precision 1965, Emulex, JDS Uniphase, Qualcomm 1999, Taser 2003, Google 2004 — 14 models in all.</li>
+<li>Confirming details: about three weekly closes near each other, volume shrinking in the flag, then a volume jump on the breakout. The author missed Rollins because he hadn't noticed the earlier models — each pattern gives precedent to the next.</li>
+</ul>
+<div class="co tip"><b class="h">Use it like this</b><p>Keep a “library” of old winners that matches your candidate (shape, weeks, depth, volume). If you can't point to a clear precedent, treat the pattern as unproven.</p></div>
+</section>
+
+<section class="sec" id="c2-double-asc" data-nav="Double pattern & ascending base" data-track>
+<h2>🔁 “Double pattern” &amp; ascending base <span class="tag"><span class="zh">雙重形態／盤升形態</span></span></h2>
+<h3>Double pattern (base on top of a failed breakout)</h3>
+<p>Late in a bear market a strong stock may break out, but the market's slide stops it from rising even 20–30%. It then rebuilds a second base around the old one. When the bear ends, such a stock often leads the new uptrend — like a spring released after the weight is removed. Cases cited: two 1978 picks (one +180%, Boeing +950%), another stock +~1,500% in 17 months, Oracle in 1999 (≈+300%) and Coca-Cola after the 1934 recovery. Lesson: never lose faith because of gloomy news — the next big rotation may be months away.</p>
+<h3>Ascending base</h3>
+<figure class="svgbox"><svg viewBox="0 0 520 200" aria-label="Ascending base: three pullbacks each ending higher">
+<path class="ln" d="M10 170 L60 80 L90 110 L130 60 L165 95 L205 45 L240 80 L290 20"/>
+<line class="dash" x1="90" y1="110" x2="240" y2="80"/>
+<text x="62" y="128" class="b">low 1</text><text x="146" y="112" class="b">low 2</text><text x="212" y="98" class="b">low 3</text><text x="300" y="30" class="g">new highs ➜ buy the breakout</text>
+<text x="10" y="192">three pullbacks of ≈10–20%, each low higher than the last</text>
+</svg><figcaption>Fig. H — ascending base.</figcaption></figure>
+<ul>
+<li>Appears after a breakout from a cup-with-handle or double bottom. Three pullbacks of ≈10–20%; each trough is higher than the last. Each dip is usually triggered by a market dip.</li>
+<li>Typical length ≈9–16 weeks (examples: Boeing 1954, 13 wks → doubled; Redman Industries 1968, 11 wks → +500% in 37 wks; AOL late 1998, 14 wks → ~+500%).</li>
+</ul>
+</section>
+
+<section class="sec" id="c2-loose" data-nav="Loose bases & old chart myths" data-track>
+<h2>⚠ Loose, defective bases &amp; outdated pattern books <span class="tag"><span class="zh">有缺陷的形態</span></span></h2>
+<div class="co bad"><b class="h">Skip these</b><ul>
+<li><b>Wide and loose.</b> Large weekly ranges, deep falls (a 40% drop over ~6 months), little shaking-out, a wedging handle, a sloping-down relative-strength line, or a 3-month rally after a 17-month decline — all signs of poor shape.</li>
+<li><b>Short “bases”</b>: triangles, rings, pennants and similar formations last only 1–3 weeks — too brief to digest supply. Minimum sensible times: flat ≈5–6 wks, square box ≈4–7 wks; the most dependable bases take ≥7–8 weeks.</li>
+<li><b>Triple bottoms</b> are looser and weaker than double bottoms; <b>head-and-shoulders</b> is better at spotting a top (right shoulder usually a bit lower than the left) than at finding a buy.</li>
+<li><b>Wedging handles</b> that drift up along the lows (e.g. a failed telecom of 2001) usually fail.</li>
+</ul></div>
+<div class="co core"><b class="h">Stories worth learning from</b><ul>
+<li><b>New England Nuclear &amp; Houston Oil &amp; Minerals:</b> both showed loose, flawed bases that later <i>tightened</i> into sound ones and then rose 2–3×. The author missed them because he was anchored on the earlier bad pattern. Lesson: opinions change slowly — the market doesn't. Study misses to learn why.</li>
+<li><b>PeopleSoft 1993–94 and Qualcomm 1997–99:</b> each failed through two flawed attempts, then built a proper cup with handle on the third and exploded (Qualcomm ≈$7.5 → $200 in a year: $7,500 ➜ $200,000).</li>
+<li>In the 1999–early-2000 bubble many loose bases “worked” briefly and then failed in the 2000–2002 bear.</li>
+<li>Earlier chart authors (Schabacker 1930, Magee &amp; Edwards 1948, Jiler 1962) mostly catalogued patterns that proved weak or only suited the wild markets of the 1920s.</li>
+</ul></div>
+</section>
+
+<section class="sec" id="c2-rs-supply" data-nav="Relative strength, supply & new issues" data-track>
+<h2>🧱 Relative strength, overhead supply &amp; new issues <span class="tag"><span class="zh">保值型供給</span></span></h2>
+<ul>
+<li><b>Relative strength alone isn't enough.</b> Don't just buy the highest-RS stock. Prefer one that is <i>forming or has just formed</i> a valid base and is set to out-run the market. Leaders that already ran far and have finished their patterns are the late entry.</li>
+<li><b>Overhead supply (“保值型供給”).</b> After a decline, former buyers who are under water sell when price climbs back to their cost (“get me out even”). Example: a stock goes 25 → 40 → 30; anyone who bought near 30–40 may sell on a return there. Skilled chart readers avoid buying right under such zones; stocks that clear them on strong volume show they can absorb supply. Zones older than ≈2 years offer less resistance; a stock at <b>new highs</b> has none.</li>
+<li><b>New issues.</b> Keep a list of IPOs from the last ~10 years; many bottom out in bear markets, are forgotten, and then lead the next bull. The best earnings growth usually arrives in a company's 5th–10th year. Use a chart service that covers thousands (not just 1–2k) of stocks.</li>
+</ul>
+<div class="co tip"><b class="h">Summary of Chapter 2</b><p>Charts are the map; bases are the launch pads; volume is the proof; pivot is the trigger; the market direction decides whether any of it should be used today.</p></div>
+</section>
+
+<section class="sec" id="c3-c" data-nav="Ch.3 · C — current quarterly EPS & sales" data-grp="Part I — CAN SLIM, letter by letter (Ch.3–9)" data-track>
+<h2>🅲 C — Current quarterly earnings &amp; sales <span class="tag">Ch.3 · <span class="zh">當季每股盈餘與銷售</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>Before a big advance, almost every great stock showed a <b>sharp jump in the latest quarter's earnings per share (EPS) versus the same quarter a year earlier</b>. Nothing else is as visible or as consistent. If the latest quarter is weak, there is little reason to expect a big run.</p></div>
+<div class="co num"><b class="h">The “C” screen</b><table>
+<tr><th>Test</th><th>Guideline</th></tr>
+<tr><td>Latest quarter EPS growth (year-over-year)</td><td>Never below ≈18–20%; serious investors use ≥25–30%; <b>ideal 40–500%+</b> in a bull market. In practice: +25–50% minimum, +100–500% for the very best</td></tr>
+<tr><td>Prior quarter</td><td>Also strong — ideally the last <i>two</i> quarters both up sharply</td></tr>
+<tr><td>Acceleration</td><td>Growth rate rising across recent quarters (e.g. 20% ➜ 40% ➜ 70%); in the best past winners it showed up within the 10 quarters before the run</td></tr>
+<tr><td>Sales growth</td><td>Latest quarter ≥25%, or accelerating over the last 3 quarters; IPOs may average +100% over 8–12 quarters</td></tr>
+<tr><td>Profit margin</td><td>Latest after-tax margin at or near a new high and among the best in its industry</td></tr>
+<tr><td>Red flag</td><td>Two consecutive quarters where growth falls by ≈⅔ or more (e.g. 100% ➜ 30%, 50% ➜ 15%)</td></tr></table></div>
+<h3>What the history shows</h3>
+<ul>
+<li>Pre-run quarters of famous winners: Dell +74% and +108%; Cisco +150% and +155%; AOL +900% and +283%; Google +112% and +123%; Apple +350% then +300%. The same pattern goes back to 1914 (Studebaker +296%) and 1920s names such as DuPont.</li>
+<li>Study of the 600 best performers 1952–2001: about 75% had latest-quarter EPS up on average &gt;70% before the move; for the others the <i>next</i> quarter averaged +90%. Only ≈2% of listed stocks show this level of growth — you are hunting the exceptions.</li>
+<li>Priceline (2006): quarterly growth stepped from 34% to 53%, 107% and 126% as the stock went 30 ➜ 140.</li>
+</ul>
+<figure class="svgbox"><svg viewBox="0 0 520 190" aria-label="Accelerating quarterly EPS growth bars">
+<line class="thin" x1="20" y1="150" x2="500" y2="150"/>
+<rect x="40" y="130" width="40" height="20" class="vol"/><text x="40" y="168">+15%</text>
+<rect x="120" y="118" width="40" height="32" class="vol"/><text x="120" y="168">+25%</text>
+<rect x="200" y="90" width="40" height="60" class="volhi"/><text x="200" y="168">+55%</text>
+<rect x="280" y="48" width="40" height="102" class="volhi"/><text x="280" y="168">+110%</text>
+<rect x="360" y="20" width="40" height="130" class="volhi"/><text x="360" y="168">+170%</text>
+<text x="40" y="14" class="g">Acceleration = the signal (earlier bars grey, recent bars blue)</text>
+</svg><figcaption>Fig. I — illustrative: earnings growth <i>speeding up</i> quarter after quarter.</figcaption></figure>
+<h3>Reading earnings the right way</h3>
+<ul>
+<li><b>Use EPS growth, not totals.</b> “Record sales” or “higher net income” can hide dilution; revenue +20% with EPS only +5% says margins are thin. Net income +12% may be only +5–6% per share after new shares.</li>
+<li><b>Compare same quarter, prior year</b> (Q4 vs Q4) to remove seasonality; then glance at sequential change to judge speed.</li>
+<li><b>Strip one-offs</b> (e.g. property sales) — they don't show repeatable earning power.</li>
+<li><b>Avoid sleepy giants</b> whose managers boast a steady 8–10%; real growth companies don't need to stretch the numbers.</li>
+<li><b>Sales must back earnings.</b> A waste-management stock in 1998 posted EPS +24% ➜ +75% ➜ +268% with sales up only 5% (cost-cutting) and then fell from 50 to 15.</li>
+<li><b>Look at estimates, carefully.</b> Check next 1–2 quarters vs. the year-ago base and how often analysts have been raising numbers — but remember estimates are opinions; reported numbers are facts.</li>
+<li><b>Use log-scale charts</b> of quarterly EPS: equal vertical distance = equal % change, so acceleration/deceleration is visible (a 100% jump looks twice a 50% jump; on arithmetic charts it would not).</li>
+<li><b>Cross-check the group:</b> if no other stock in the industry has strong earnings, your pick may be a mistake.</li>
+<li>Don't buy stocks with <i>no</i> earnings record in the hope they'll “eventually” earn (1998–99 dot-coms) — in 1998–99 AOL and Schwab beat money-losers.</li>
+</ul>
+<div class="co bad"><b class="h">Common mistake</b><p>Buying a “cheap” stock after a poor quarter because you expect a rebound. Thousands of companies are posting great numbers — don't wait for a promise.</p></div>
+</section>
+
+<section class="sec" id="c4-a" data-nav="Ch.4 · A — annual earnings" data-track>
+<h2>🅐 A — Annual earnings growth <span class="tag">Ch.4 · <span class="zh">年度盈餘成長</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>One good quarter can be a fluke. A superstar shows <b>strong recent quarters <i>and</i> several years of rising annual EPS</b>. Together they cut the risk of buying a one-hit wonder.</p></div>
+<div class="co num"><b class="h">The “A” screen</b><table>
+<tr><th>Test</th><th>Guideline</th></tr>
+<tr><td>Annual EPS growth</td><td>≥25% a year; best candidates 25–50%, sometimes 100%+. Average at the early stage of top winners ≈36%; ¾ of them had strong growth in each of the prior 3–5 years</td></tr>
+<tr><td>Pattern of years</td><td>Up every year for 3 years. A dip is tolerable only if the next year makes a decisive new high — a weak rebound that still sits below the old peak is not good enough</td></tr>
+<tr><td>Return on equity (ROE)</td><td>Net income ÷ shareholders' equity; nearly all top growth stocks in 50 years showed ≥17% (superstars 25–50%)</td></tr>
+<tr><td>Cash flow per share</td><td>Add depreciation to earnings; growth stocks often show cash flow ≥20% above EPS</td></tr>
+<tr><td>Earnings stability</td><td>Fit a rising trendline through 3–5 years of quarterly EPS: the lower the 1–99 stability number the steadier; growth stocks usually &lt;20–25; &gt;30 = cyclical / less reliable</td></tr>
+<tr><td>Analysts' forecast</td><td>Consensus for next year should be up, the more the better — but it is only an opinion</td></tr></table></div>
+<ul>
+<li><b>Quick tool:</b> the paper's <i>EPS Rating</i> (1–99) blends the last two quarters' growth with 3-year growth versus all other stocks; 99 means better than 99% of companies. A new issue with no 3-year record needs the last 5–6 quarters to be strong with sales growing even faster.</li>
+<li>Insisting on 3 years of growth wipes out ≈80% of stocks in most industries instantly. Examples: Xerox +700% (1963–66, prior EPS growth 32%/yr); Wal-Mart +11,200% (1977–90, 43%/yr); Cisco EPS +257% and Microsoft +99% just before their runs; Priceline EPS from $0.96 ➜ $2.03; Google EPS $0.55 ➜ $2.51 (2002–04).</li>
+<li>Past growth isn't a guarantee. Leaders of one cycle often fail in the next, and a record that slows to 10–15% in recent quarters means the growth story may be over.</li>
+<li><b>Cyclical &amp; turnaround stocks.</b> About ¾ of superstars are growth names, ~¼ are cyclical or turnaround stories (Chrysler and Ford 1982; IBM 1994; Apple 2003). Cyclical leaders (steel, paper, chemicals, autos, housing) often lag at the start of a bull market and tend to lead only briefly in the rotation; newer growth stories usually lead at least two cycles.</li>
+</ul>
+<h3>P/E — why it fools people</h3>
+<ul>
+<li>1953–85: best stocks began at an average P/E ≈20 (Dow ≈15) and ended near 45 (+125%). 1990–95: start ≈36 ➜ 80+. Most superstars began at 25–50 and kept expanding.</li>
+<li>Buying only “low P/E” would have kept you out of Microsoft, Cisco, Home Depot, AOL and most other champions. P/E is the <i>result</i> of rising earnings drawing institutional money, not the cause of the run.</li>
+<li>Examples that started at high multiples: Syntex 45 (+400%), Genentech ≈200 (+300% in 5 months), AOL ≈100 (up 14,900% to the peak), Google 50–60 (115 ➜ 475).</li>
+<li><b>Don't short “expensive” stocks.</b> An investor shorted Xerox at 88 (P/E 50) in 1962; it went on to ≈1,300 (unadjusted) and P/E 80.</li>
+<li><b>Use P/E for targets, not for stock selection:</b> multiply estimated EPS two years out by the P/E at the base's buy point, then by 100% or more, to get a rough sell zone for the bull market — you still sell by the rules in Ch.10–11.</li>
+<li>Cheap-looking P/Es often mean poor results; no object is priced the same as a better one (you don't get a Mercedes for a Chevrolet price). Best stocks cost more.</li>
+</ul>
+<div class="co tip"><b class="h">Summary C + A</b><p>C: latest quarter EPS ≥25% (accelerating, sales ≥25%). A: 3 years of rising EPS, ≥25%/yr, ROE ≥17%. Pass both, then go to the chart.</p></div>
+</section>
+
+<section class="sec" id="c5-n" data-nav="Ch.5 · N — new, new highs" data-track>
+<h2>🅝 N — New products, new management, new highs <span class="tag">Ch.5 · <span class="zh">新產品、新管理、新高價</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>Huge price gains need something <b>new</b> — a breakthrough product/service, a management change that revives the company, or an industry shift (shortage, price rise, new technology). In the 1880–2008 study, over 95% of the biggest winners had at least one. And the stock itself should be making <b>new price highs</b> out of a sound base.</p></div>
+<ul>
+<li><b>Newness examples (from 25 listed):</b> Northern Pacific (first transcontinental licence, +4,000% in 197 weeks, c.1900); Price Club (warehouse clubs; 15× in 1982–86); Amgen (+~660% on Epogen etc., 1990–92); Cisco (networking; ≈+2,000% in 1990–94, ≈+75,000% 1990–2000); Google (+536% from IPO); Apple (iPod; +1,580%; the book notes four more textbook buy points after the 2004 one: Aug 2004, Jul 2005, Sep 2006, Apr 2007).</li>
+<li>Any decade brings new waves: railways, electricity, cars, radio, PCs, internet, mobile — start-ups and small innovators drive them.</li>
+<li><b>The “super paradox”:</b> what looks too expensive and risky often goes higher; what looks cheap often goes lower. The data: stocks at new highs usually keep rising; stocks at new lows keep falling. The same bias even afflicts large institutions (a study of 600+ of them found many are “bottom-fishers”). “Buy low, sell high” as practised is backwards.</li>
+</ul>
+<div class="co num"><b class="h">Rules for N</b><table>
+<tr><th>Rule</th><th>Detail</th></tr>
+<tr><td>New high ≠ automatic buy</td><td>Buy only when price breaks out of a sound base (Ch.2) — the new high is the confirmation</td></tr>
+<tr><td>Base length before the run</td><td>Anywhere from ≈7–8 weeks to ≈15 months</td></tr>
+<tr><td>Chase limit</td><td>If already ≥5–10% above the ideal buy point, don't buy</td></tr>
+<tr><td>Avoid</td><td>Stocks on the new-low list — and sell them long before they get there</td></tr></table></div>
+<p class="sub">Charts in the chapter show three anonymous stocks that all looked “cheap” after falls (down 40%+ within months) versus others buying in on new highs (up).</p>
+</section>
+
+<section class="sec" id="c6-s" data-nav="Ch.6 · S — supply & demand" data-track>
+<h2>🅢 S — Supply &amp; demand <span class="tag">Ch.6 · <span class="zh">供給與需求</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>Price is set by supply and demand. All else equal, a stock with <b>fewer shares</b> and <b>heavy demand at the key points</b> moves faster than a giant with billions of shares. Volume is the direct readout of demand.</p></div>
+<ul>
+<li><b>Shares outstanding.</b> 5 billion shares need enormous buying to move; 50 million take much less. Small-cap stocks can also fall faster (thin liquidity) — risk is managed with stop-losses (Ch.10–11). Size can also reflect age and bureaucracy: huge old firms grow slowly. (In the 1990s mutual-fund inflows temporarily favoured big caps.)</li>
+<li><b>Float &amp; insiders.</b> Look at the “floating supply”. Management owning a meaningful stake (≈1–3% in large companies, more in small ones) aligns interests.</li>
+<li><b>Small is where new jobs and new products come from.</b> Small/medium young companies create ≈80–90% of new US jobs and most inventions; Microsoft, Cisco and Oracle were once small-caps. A new product from a giant is a drop in the bucket.</li>
+<li><b>Stock splits.</b> A split alone is not bullish. Tops often come at the 2nd or 3rd split; only ≈18% of superstars rose strongly in the year after a split. Qualcomm peaked right after its 4-for-1 split (Dec 1999). Big holders find it easier to sell when price dips post-split.</li>
+<li><b>Share buybacks.</b> Steady open-market repurchases (≈10% of shares is large) by growing companies are a good sign: Teledyne (8 buybacks; shares cut sharply while EPS ≈$0.61 ➜ ≈$20), IGT (20% buyback ➜ ≈20× by 1993), NVR (2001). Not proven for non-growers.</li>
+<li><b>Low debt.</b> Lower debt-to-equity is safer; high-leverage firms are hit when rates rise or the economy falls (banks and agencies at 40:1 or 50:1 leverage led to 2008).</li>
+</ul>
+<div class="co num"><b class="h">Reading volume</b><table>
+<tr><th>Situation</th><th>What you want to see</th></tr>
+<tr><td>Price pulling back</td><td>Volume drying up at some point — selling pressure gone</td></tr>
+<tr><td>Price rising</td><td>Volume rising — institutional, not public, buying</td></tr>
+<tr><td>Breakout from a base</td><td>Volume ≥40–50% above normal; often +100% or more on the day</td></tr>
+<tr><td>Weekly analysis</td><td>From the first week of the base to breakout: is volume up on up-weeks and down on down-weeks? Where do closes sit in each weekly range?</td></tr></table></div>
+<p class="sub">The paper's tables show daily volume as a % change versus the last 3 months' average, plus an up/down volume ranking.</p>
+</section>
+
+<section class="sec" id="c7-l" data-nav="Ch.7 · L — leader or laggard" data-track>
+<h2>🅛 L — Leader or laggard <span class="tag">Ch.7 · <span class="zh">領軍股或拖油瓶</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>In every bull market, the top 2–3 stocks of a hot industry do most of the climbing. Buy the <b>best</b>, not the one that “feels safe” or looks cheaper because it hasn't moved.</p></div>
+<ul>
+<li><b>Leaders ≠ biggest.</b> They have the strongest quarterly and annual earnings, highest ROE and margins, biggest sales growth, and the most dynamic price action — with a genuinely different product that takes share from sleepy rivals. Author's own leaders: Syntex 1963, Pic ’N’ Save 1976–83, Price Club 1982–85, Franklin Resources 1985–86, Genentech 1986–87, Amgen 1990–91, AOL/Schwab/Sun 1998–99, Qualcomm 1999, eBay 2002–04, Google and Apple 2004–07.</li>
+<li><b>Sympathy plays fail.</b> Searle copied Syntex but looked “cheaper” and lagged; Wickes copied Levitz and ran into trouble while Levitz rose ≈900%. Andrew Carnegie's line: the first one in finds oysters, the second only shells.</li>
+<li><b>Computer example (1979–80):</b> Wang, Prime, Rolm and others rose 5–7×, while giant IBM, Burroughs, NCR and Sperry did nothing; IBM led later in 1981–83. Home Depot +10× in 1988–92 while laggards stalled.</li>
+<li><b>Sell losers, keep winners.</b> People do the opposite — they sell the profit and hold the dud. Cut mistakes while the loss is small.</li>
+</ul>
+<div class="co num"><b class="h">Relative-strength (RS) Rating</b><table>
+<tr><th>Fact</th><th>Rule</th></tr>
+<tr><td>What it is</td><td>1–99 ranking of a stock's last-52-week price performance vs all stocks (99 = better than 99%)</td></tr>
+<tr><td>Typical winner</td><td>Average RS ≈87 <i>before</i> the big advance (1950s–2008)</td></tr>
+<tr><td>Floor</td><td>Under 70 = lagging. Restrict yourself to RS ≥80; the real monsters had ≥90 before the first or second breakout</td></tr>
+<tr><td>Analogy</td><td>A fast-ball pitcher: average ≈86 mph, aces 90+</td></tr></table></div>
+<figure class="svgbox"><svg viewBox="0 0 520 150" aria-label="RS rating scale">
+<rect x="20" y="40" width="460" height="22" class="box"/><rect x="20" y="40" width="322" height="22" fill="var(--badb)" opacity=".25"/><rect x="342" y="40" width="46" height="22" fill="var(--numb)" opacity=".35"/><rect x="388" y="40" width="92" height="22" fill="var(--tipb)" opacity=".4"/>
+<text x="20" y="34">1</text><text x="330" y="34">70</text><text x="378" y="34">80</text><text x="436" y="34">90</text><text x="474" y="34">99</text>
+<text x="140" y="80" class="r">lagging — skip</text><text x="330" y="80">watch</text><text x="400" y="80" class="g">buy zone: 80–99</text>
+<text x="20" y="120">Winner average before its run ≈ 87</text>
+</svg><figcaption>Fig. J — RS Rating: treat 80+ as the minimum.</figcaption></figure>
+<h3>Leaders in corrections</h3>
+<ul>
+<li>If the market falls ≈10%, stocks falling only ≈15–25% are the likely future leaders; ones falling ≈35–45% in a 10% correction are a warning sign.</li>
+<li>When a correction ends, the first stocks to make new highs are usually the true leaders. The average stock takes ≈13 weeks to break out; the best do it in the first 3–4 weeks. Read the market chapter (Ch.9) before acting.</li>
+<li><b>Don't buy the first sharp drop</b> in a hot stock. Levitz 1972 (60 ➜ 40 ➜ 18), Dome Petroleum 1981 and a Crocs investor who kept “buying the dip” (2006–09: 75 ➜ 47 ➜ $1) and Bank of America (55 ➜ 6) all show why. This is the reason for the 7–8% loss limit.</li>
+<li><b>Strength in a weak market is a clue:</b> Control Data 1967, MCI 1981, Lorillard 1957, Qualcomm 1999, Taro 2000, NVR 2000–03, and Apple/Google/Research In Motion in 2003 — all broke out while the market was soft.</li>
+</ul>
+</section>
+
+<section class="sec" id="c8-i" data-nav="Ch.8 · I — institutional sponsorship" data-track>
+<h2>🅘 I — Institutional sponsorship <span class="tag">Ch.8 · <span class="zh">機構認同度</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>Big price moves need big buying, and the biggest buyers are institutions (mutual and pension funds, insurers, banks, advisers). A strong stock should have <b>some, quality, and <i>increasing</i> institutional ownership</b> — but not so many that everyone who might buy already owns it.</p></div>
+<div class="tw"><table>
+<tr><th>Check</th><th>What to look for</th></tr>
+<tr><td>Number of sponsors</td><td>At least a few; for small/new companies ≈20 is a reasonable minimum. Zero sponsors means thousands of professionals have already looked and passed</td></tr>
+<tr><td>Quality</td><td>Funds with top track records (last 12 months and last 3 years; e.g. the paper's 36-month ratings: A+ = top 5%, B+ or better = good). At least one or two of the best managers should own it</td></tr>
+<tr><td>Trend</td><td>The number of owning institutions rising in recent quarters — most of all the latest quarter</td></tr>
+<tr><td>New buys</td><td>Stocks a fund <i>newly bought</i> this quarter matter more than long-held ones; funds that buy tend to add, not dump quickly. Data arrive ~6 weeks after the quarter — still usable if the chart is right</td></tr>
+<tr><td>Over-ownership</td><td>Too many owners = latent supply. Warning cases: Cisco (2000), AOL (2001, each held by 1,000+ institutions), WorldCom, JDS Uniphase; Citigroup (57 ➜ ≈1) and AIG (&gt;100 ➜ ≈0.5)</td></tr></table></div>
+<ul>
+<li>Institutions account for the lion's share of volume in leading stocks (up to ≈70%) — they are the persistent force behind major moves.</li>
+<li>Study a good growth fund's reports to learn its style (some buy new highs, some buy lows and sell highs, some concentrate on 20–30 names). Examples named: Fidelity Contrafund (Danoff), Twentieth Century (Stoddard), CGM Focus (Heebner), Janus Twenty.</li>
+<li>Even “most popular” lists mislead. Lessons from the author's institutional service: it cut Xerox before its fall, removed Enron from its buy list at ≈$73 (it fell below $5), and dropped a series of 2000 tech names while analysts still shouted “buy the dip”. Don't be swayed by popularity or consensus.</li>
+<li><b>Liquidity bonus:</b> institutions give you buyers when you want to exit; an unsponsored stock in a weak market is hard to sell. (Compare: a house may take 6–12 months and big fees.)</li>
+</ul>
+<div class="co tip"><b class="h">Rule of thumb</b><p>If a stock has many owners but none of them is on a top-10 fund performance list, usually skip it.</p></div>
+</section>
+
+<section class="sec" id="c9-m" data-nav="Ch.9 · M — market direction" data-track>
+<h2>🅜 M — Market direction <span class="tag">Ch.9 · <span class="zh">判斷市場走勢</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>You can pick every stock perfectly and still lose, because <b>about ¾ of stocks move with the general market</b>. Learn to read the market's own daily price-and-volume to know whether you are in an uptrend, a normal 8–12% correction, or a real bear market. It's the single most valuable skill — and, the author insists, it <i>can</i> be learned (he cites thousands of readers' letters from the 2000 and 2007–08 tops).</p></div>
+<ul>
+<li><b>Watch the indexes yourself, every day.</b> S&amp;P 500, Nasdaq Composite, Dow Industrials (30 big stocks — easily distorted) and NYSE Composite, with the daily price bars and volume. Like the student told to sit and observe the fish, you learn the market by observing the market — not by reading opinions, newsletters, or 30 contradictory indicators.</li>
+<li>Markets turn when news is bad and experts are undecided; bull markets often roll over <i>before</i> recession starts, so don't time stocks off economic data. Typical bear lengths: 9 months in the older era, up to ≈2 years (1973–74: Dow −50%, average stock −70%; 2000–02; 2007–09).</li>
+<li><b>Math of damage:</b> −33% needs +50%; S&amp;P −50% needs +100% — protect gains made in bull markets. “Always fully invested / buy-and-hold” is a myth for individuals (Coca-Cola stalled from 1998 while AOL and Qualcomm soared in the next bull).</li>
+</ul>
+<h3>Spotting a market top — “distribution days”</h3>
+<div class="co num"><b class="h">Rule</b><table>
+<tr><th>Concept</th><th>Meaning</th></tr>
+<tr><td>Distribution day</td><td>A major index falls ≥0.2% on <b>higher</b> volume than the prior day (or churns on big volume with little gain, closing weak)</td></tr>
+<tr><td>How many</td><td>≈3–5 distribution days in the 4–5 weeks before a top (sometimes up to 6 weeks); 4–5 on several indexes is typically enough to turn the trend</td></tr>
+<tr><td>Typical timing</td><td>Tops come ≈5–7 months after the last major buy point for leaders and the index; the reversal day (high open, low close) often shows 3–9 days after a new high</td></tr>
+<tr><td>Your action</td><td>On first signs, sell (at the market, not with limit orders) at least ≈25% of the portfolio to cash, cut margin first; your 7–8% stops will force out a few names anyway</td></tr></table></div>
+<ul>
+<li><b>Follow the leaders.</b> Breakouts from late-stage bases that fail, sloppy wide-swing bases, record-high climaxes, bad earnings reactions, no good new bases appearing in your screens, and cheap junk stocks starting to lead — all say the market is tired. Leaders crack <i>first</i>; the index rolls over last.</li>
+<li><b>Failed rallies after the top.</b> The first bounce usually fails: volume fading on days 3–5, a barely-better-than-yesterday close, or a bounce under 50% of the decline.</li>
+<li><b>Case studies:</b> Mar 2000 Nasdaq — a down day on rising volume on 7 Mar, a failed +85-point open on 10 Mar, a −4% heavy-volume day on 14 Mar, then 2 more distribution days: five in all. 2007–08 — the paper's market column flagged five distribution days and urged cash; ≈60% of surveyed readers raised cash between Nov 2007 and Jun 2008.</li>
+<li>The book lists 60+ historical tops (1954–2008) and charts the daily Dow/S&amp;P/Nasdaq around many of them to train the eye.</li>
+</ul>
+<figure class="svgbox"><svg viewBox="0 0 540 210" aria-label="Distribution days before a market top">
+<path class="ln" d="M10 150 L50 130 L90 115 L130 100 L170 88 L210 70 L250 58 L290 46 L320 44 L345 60 L370 85 L400 110"/>
+<g><rect x="235" y="186" width="7" height="16" class="vol"/><rect x="250" y="182" width="7" height="20" class="vol"/><rect x="265" y="186" width="7" height="16" class="vol"/><rect x="280" y="172" width="7" height="30" class="volhi"/><rect x="295" y="166" width="7" height="36" class="volhi"/><rect x="310" y="170" width="7" height="32" class="volhi"/><rect x="325" y="162" width="7" height="40" class="volhi"/><rect x="340" y="158" width="7" height="44" class="volhi"/></g>
+<text x="260" y="36" class="r">≈4–5 heavy-volume down/flat days in 4–5 weeks</text>
+<text x="380" y="124" class="r">top ➜ failed rally ➜ decline</text><text x="20" y="176">uptrend</text>
+</svg><figcaption>Fig. M — schematic: volume swells while the index stalls.</figcaption></figure>
+<h3>Spotting a bottom — the follow-through day</h3>
+<div class="co num"><b class="h">Step by step</b><table>
+<tr><th>Step</th><th>What happens</th></tr>
+<tr><td>1. Rally attempt</td><td>After a decline, an index closes up (often after trading lower earlier). Day 1 tells you nothing; a higher close than recent lows is needed and no new low may follow</td></tr>
+<tr><td>2. Follow-through</td><td>On day ≈4–7 (occasionally day 3) a major index jumps strongly — ≈1.5–2% or more (the author raised it from 1% as institutions learned the signal) — on <b>higher volume than the previous day</b>; the best bounces are decisive, not timid</td></tr>
+<tr><td>3. Confirm with stocks</td><td>Quality leaders break out of sound bases on volume; if none do, wait</td></tr>
+<tr><td>4. Failure</td><td>Bounces can still fail (institutions can paint a fake follow-through; heavy-volume decline soon after). Typical bear markets have ≈3 false rallies, so don't rush back — 1969 and 1974 had 15-week bear rallies</td></tr></table></div>
+<ul>
+<li>The money is made in the first 1–2 years of a new bull market; after ≈2 years volume-without-progress warns of the next bear. Normal mid-bull corrections run ≈8–12% (up to ~15%).</li>
+<li><b>Order types.</b> Avoid stop orders in general (they reveal your hand and can be run) — watch your stocks and sell before the price; use a stop only if you can't watch. Cancel any stop if you decide to sell at market.</li>
+<li><b>Short selling</b> is only for bear markets and experts (see Ch.12).</li>
+</ul>
+<h3>Secondary market indicators (use lightly)</h3>
+<div class="tw"><table>
+<tr><th>Indicator</th><th>Take-away</th></tr>
+<tr><td>Index divergence</td><td>Dow makes a new high while the broader S&amp;P doesn't (Jan 1984) — weaker than it looks; compare % moves via the index ratio (Dow ÷ S&amp;P × S&amp;P change)</td></tr>
+<tr><td>Put/call ratio</td><td>Calls &gt; puts (ratio &gt;1) matched several bottoms (1990, 1996, 1998, 2001) — not a reliable stand-alone tool</td></tr>
+<tr><td>Advisor bearish %, short interest, Nasdaq/NYSE volume ratio</td><td>Sentiment/speculation gauges: extreme bearishness near bottoms, extreme speculation (Nasdaq volume surge, 1983) near tops</td></tr>
+<tr><td>Advance/decline line</td><td>Often peaks before the index (rally led by few leaders) — limited value; don't over-rate it</td></tr>
+<tr><td>Fed discount rate, fed funds, margin</td><td>Fed tightening can precede bear markets (1981 high of 14%), but the market itself is the best barometer; Sep 1987 hike preceded the Oct crash</td></tr>
+<tr><td>Economic cycle</td><td>Capital-goods and late-cycle industries (railroad equipment, machinery, internet infrastructure in 2000) wake last — a clue for where in the cycle you are</td></tr></table></div>
+<div class="co tip"><b class="h">One-line summary</b><p>Study the daily index charts; sell into distribution; wait for a strong follow-through before buying again; be right about direction before being clever about stocks.</p></div>
+</section>
+
+<section class="sec" id="c10-stop" data-nav="Ch.10 · Cut losses: the 7–8% rule" data-grp="Part II — Sell, size & avoid mistakes (Ch.10–13)" data-track>
+<h2>✂ Cut losses short — the 7–8% rule <span class="tag">Ch.10 · <span class="zh">抛售止损策略</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>Defence wins games. You will be wrong often — even the best are — so <b>one fixed, unconditional rule must cap every loss</b>: sell if a stock falls 7–8% below your purchase price. No exceptions, no excuses.</p></div>
+<div class="co num"><b class="h">Numbers to remember</b><table>
+<tr><th>Item</th><th>Rule</th></tr>
+<tr><td>Absolute maximum loss</td><td>7–8% below your buy price (some use 10%; one adviser sold half at −5% and the rest at −10%). The author hopes to exit far before the limit</td></tr>
+<tr><td>Target average loss</td><td>≈5–6% overall</td></tr>
+<tr><td>Gain-to-loss ratio</td><td>Roughly 3 : 1 — take ≈20–25% profits against ≈7–8% losses</td></tr>
+<tr><td>In a bear market / shaky market</td><td>Tighten to ≈3–4%</td></tr>
+<tr><td>Why the buy point matters</td><td>If you buy within ≈5% of the proper pivot on a sound base, a drop of 8% means something is wrong (stock or market)</td></tr>
+<tr><td>Gain needed to break even</td><td>Loss 20% ➜ need +25%; loss 25% ➜ +33%; loss 33% ➜ +50%</td></tr></table></div>
+<figure class="svgbox"><svg viewBox="0 0 520 180" aria-label="Break-even gain needed after a loss">
+<line class="thin" x1="20" y1="150" x2="500" y2="150"/>
+<g class="b"><rect x="40" y="136" width="30" height="14" class="vol"/><text x="34" y="168">−7%</text><text x="34" y="130">+7.5%</text></g>
+<rect x="130" y="124" width="30" height="26" class="vol"/><text x="124" y="168">−10%</text><text x="124" y="118">+11%</text>
+<rect x="220" y="100" width="30" height="50" class="volhi"/><text x="214" y="168">−20%</text><text x="214" y="94">+25%</text>
+<rect x="310" y="78" width="30" height="72" class="volhi"/><text x="304" y="168">−25%</text><text x="304" y="72">+33%</text>
+<rect x="400" y="34" width="30" height="116" class="volhi"/><text x="394" y="168">−33%</text><text x="394" y="28">+50%</text>
+</svg><figcaption>Fig. K — the deeper the hole, the steeper the climb (loss ➜ gain required).</figcaption></figure>
+<h3>Why the rule is hard — and why it works</h3>
+<ul>
+<li><b>A loss exists before you sell.</b> Buy 100 shares at 40; at 28 you own something worth 2,800 whether or not you click sell. “I won't sell at a loss” is self-deception. Test: pretend you hold the cash instead — would you buy this stock now? If not, why hold it?</li>
+<li><b>Success doesn't need a high hit rate.</b> Baruch: even being right 30–40% of the time works if you cut mistakes quickly. In the 1962 market drop (−29%) the author was right on only ~⅓ of calls, yet won because average gains were more than double average losses. “Win small, lose small” is the grail.</li>
+<li><b>Every 50% loss started as 10% or 20%.</b> All common stocks are risky regardless of brand, blue-chip label, dividends or analyst targets (GM 94 ➜ 2; Bank of America 55 ➜ 6; 2000 tech “buy every dip” investors). Tech/semis can be 2–3× as volatile as the market.</li>
+<li><b>Diversification is a poor substitute for a rule.</b> In a bear market nearly everything falls; selling 3 of 30 stocks doesn't fix 27 losers. “I'm a long-term investor / I get dividends” is dangerous: a −35% price move with a 4% dividend is still −31%.</li>
+<li><b>Never average down</b> (the “broker cost-averaging” trick). One broker kept buying Brunswick at 60, 50, 40 and 30 in 1961. Add to winners, not losers.</li>
+<li><b>Insurance analogy:</b> you buy fire cover not because you expect a fire. A stop-loss is cheap insurance.</li>
+<li><b>Cost-basis bias.</b> Don't sell a winner just because it's up and keep a loser because it's down. Rank every holding by performance since your last review; sell the worst, keep the best. The “red dress” parable: a shopkeeper marks down the unsold yellow dresses and reorders the red ones that sell — don't count the turkeys (the turkey-trap story: waiting for “one more” bird until none are left).</li>
+<li><b>Write the plan down</b> — your stop price and your expected sell zone for each holding (e.g. consider selling when P/E has expanded ≥100% from the base breakout). Know potential gain vs. potential loss before you buy.</li>
+<li><b>Speculator vs. investor.</b> Baruch: a speculator observes and acts on what he sees; Livermore: a “long-term investor” is a big gambler who rides the bet and loses everything if wrong. Beyond a 7–8% loss, “holding for the long term” is usually rationalisation.</li>
+<li><b>No bad guys, only prices.</b> There are no good stocks that don't go up — they are all bad until they do. Success isn't luck: Edison tested 6,000 bamboo samples; Irving Berlin wrote 600+ songs with fewer than 50 hits. Persistence + discipline.</li>
+</ul>
+<div class="co bad"><b class="h">The big mistakes this chapter warns about</b><ul>
+<li>Letting a loss run “until it comes back”.</li><li>Averaging down.</li><li>Selling winners first, holding losers.</li><li>Reinvesting profits without being willing to stop out.</li><li>Believing “this time the news is different” — no exceptions.</li></ul></div>
+</section>
+
+<section class="sec" id="c11-sell" data-nav="Ch.11 · Taking profits" data-track>
+<h2>💰 When to take profits <span class="tag">Ch.11 · <span class="zh">賣出獲利策略</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>You only make money when you <b>sell</b>. The best time to sell is <b>while the stock is still strong</b> and everyone else is excited — not after the top. You will never sell at the exact peak; be content to sell early. “Bulls and bears make money; pigs get slaughtered.”</p></div>
+<ul>
+<li>Baruch, Rothschild, Joe Kennedy, Loeb, Dreyfus all said versions of the same thing: leave the elevator on the way up; scale out as the price rises beyond a justified level; sell when everyone is optimistic.</li>
+<li><b>Author's own journey:</b> in 1960–61 he found the right stocks but didn't know when to sell. Livermore's “pyramiding” (add only as price rises) helped, but he gave profits back. His year-end review — a red pencil marking every buy and sell on the charts vs. the market — showed he lacked <i>sell rules</i> and market-direction rules. Fixes ➜ the rules below; in 1963 his worst account still made +115%.</li>
+<li><b>Buying at the right place solves half the selling problem.</b> Never buy more than 5% above the pivot; most strong stocks never close below their pivot. If a stock is down 4–5%, you may already know something is off.</li>
+</ul>
+<div class="co num"><b class="h">The core profit plan</b><table>
+<tr><th>Rule</th><th>Detail</th></tr>
+<tr><td>Pyramiding</td><td>Initial buy at the pivot; add only as price advances (≈2–3% up), stop adding after ≈5%; make each add smaller. Never let one add push your average cost up much</td></tr>
+<tr><td>20–25% rule</td><td>Successful stocks often rise ≈20–25% off a base, then pull back to form a new one — take profits at ≈20–25% (some at 25–30%)</td></tr>
+<tr><td><b>The exception</b></td><td>If a stock gains 20% in under 3 weeks from the breakout, <b>hold it at least 8 weeks</b>; such stocks are the future home runs — then reassess (even the long-term holding period)</td></tr>
+<tr><td>Don't let a 20% winner become a loser</td><td>Once it is ≈20% up, never let it fall back to your cost</td></tr>
+<tr><td>Compounding</td><td>Two 20% gains in a year ≈ +44%; three 20–30% gains ≈ +100%; faster than one slow 12-month hold</td></tr>
+<tr><td>Bear market</td><td>Don't use margin; hold more cash; sell at ≈+15% with a 3% stop</td></tr></table></div>
+<h3>Signs of a top in a leading stock (sell into strength)</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Signal</th><th>What it looks like</th></tr>
+<tr><td>1</td><td>Biggest daily gain since the advance began</td><td>After months of rise, one day's close jumps more than any prior day</td></tr>
+<tr><td>2</td><td>Largest daily volume ever in the run</td><td>The peak often coincides with the heaviest volume day</td></tr>
+<tr><td>3</td><td><b>Exhaustion gap</b></td><td>Far above the first base (≥12–18 months old) the stock gaps up on heavy volume (e.g. close $50 ➜ open $52)</td></tr>
+<tr><td>4</td><td>Climax run</td><td>2–3 weeks of rapid rise; in the daily, 7–8 up days in 10; weekly range the widest of the run</td></tr>
+<tr><td>5</td><td>Railroad tracks / churning</td><td>Weekly bars with two parallel vertical ranges and little progress; heavy volume but price fails to advance (distribution)</td></tr>
+<tr><td>6</td><td>Stock split</td><td>Sell when it jumps 25–50% in the 1–2 weeks after a split announcement (Qualcomm 1999 +100%)</td></tr>
+<tr><td>7</td><td>Longer down streaks</td><td>Formerly up 4 / down 2–3 days; now down 4–5 / up 2–3</td></tr>
+<tr><td>8</td><td>Upper channel line</td><td>A break above a trendline connecting 3 highs over 4–5 months (and a line of lows below)</td></tr>
+<tr><td>9</td><td>200-day average</td><td>Price 70–100% above its 200-day line is an extreme (author rarely used it)</td></tr>
+<tr><td>10</td><td>Fall from peak</td><td>If you missed the top, sell as soon as it turns down from the high</td></tr></table></div>
+<figure class="svgbox"><svg viewBox="0 0 520 210" aria-label="Climax top with exhaustion gap and heavy volume">
+<path class="ln" d="M10 190 C70 170 110 150 150 140 C190 130 220 118 250 100 L290 60 L305 28 L318 24 L324 40 L350 60 L380 90"/>
+<rect x="296" y="14" width="40" height="10" fill="none"/><text x="258" y="18" class="r">exhaustion gap ▲</text>
+<text x="100" y="170">steady climb, base-on-base</text>
+<g><rect x="260" y="188" width="8" height="18" class="vol"/><rect x="276" y="180" width="8" height="26" class="vol"/><rect x="292" y="170" width="8" height="36" class="vol"/><rect x="308" y="150" width="8" height="56" class="volhi"/><rect x="324" y="160" width="8" height="46" class="vol"/></g>
+<text x="360" y="120" class="g">SELL into strength</text><text x="340" y="198">peak volume day</text>
+</svg><figcaption>Fig. L — a climax top: fastest gain, widest range, biggest volume, gap — then reversal.</figcaption></figure>
+<h3>Warning signs of weakening</h3>
+<ul>
+<li>New high on <b>lower volume</b>; several closes at/near each day's low; third- or fourth-stage base breakouts (stage 4 fails ≈80% of the time); a weak rally on drying volume near the top (sell 2–3 days in).</li>
+<li>Price falls below the <b>10-week line</b> after a long climb and lingers 8–9 weeks; the <b>200-day line</b> turns down; RS Rating drops below 70; the stock is the lone strong name in its group.</li>
+<li><b>Support breaks:</b> weekly close under a rising trendline linking ≥3 lows of several months; biggest daily drop since the climb began; a huge weekly-volume decline; drop of ≥12–15% off the high.</li>
+<li><b>Hype:</b> cover-story publicity, constant good news, “everyone knows it's going up” — institutions need buyers to exit.</li>
+</ul>
+<h3>When to be patient</h3>
+<ul>
+<li>Wait up to ≈13 weeks to see if a flat stock is really a dud — unless it hits the stop. In fast markets (e.g. 1999) cut laggards sooner and redeploy.</li>
+<li>After a sound breakout, ≈80% of stocks drop back to within the breakout price range in the next 26 weeks — holding ≥8 weeks gets you through the first storms. For a true leader, try to hold through the first 10–20% pullback and its first touches of the 10-week line.</li>
+<li>“The money is made by waiting” (Livermore). The first two years of a new bull are the surest time to profit; knowing the company well helps you hold through normal corrections.</li>
+</ul>
+<div class="co tip"><b class="h">Annual habit</b><p>The author says to reread this chapter every year. Print your sell rules and check them against each holding weekly.</p></div>
+</section>
+
+<section class="sec" id="c12-alloc" data-nav="Ch.12 · Portfolio rules & other investments" data-track>
+<h2>🧺 Portfolio construction &amp; what to avoid <span class="tag">Ch.12 · <span class="zh">資產配置策略</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>Keep it simple. Concentrate on a few excellent stocks you know well, follow strict buy/sell rules, and avoid the exotic. Over-diversification is a cover for not knowing what you're doing.</p></div>
+<div class="co num"><b class="h">How many stocks?</b><table>
+<tr><th>Portfolio size</th><th>Suggested holdings</th></tr>
+<tr><td>≈$3,000</td><td>Max 2 stocks</td></tr>
+<tr><td>≈$5,000–20,000</td><td>Max ≈3</td></tr>
+<tr><td>≈$20,000–200,000</td><td>4–5 carefully chosen names</td></tr>
+<tr><td>Over $1,000,000</td><td>6–7 (up to ≈10 if you must); 30–40 holdings is a problem — a 50-stock portfolio can still fall 50%</td></tr></table></div>
+<ul>
+<li><b>Scale in as the stock proves itself:</b> add only after the first buy is up, and in smaller increments so average cost doesn't rise much (Amgen 1990–91 example).</li>
+<li><b>Holding period is an output, not a goal.</b> Winners may be held 3 months to years; losers should rarely last over a few weeks to 3 months — no loss should linger 6+ months. Weed the garden: remove the weak, keep the strong.</li>
+<li><b>Charts guard long-term holders too:</b> weekly charts of WorldCom (1999), Enron (2001), Citigroup, AIG (2007) and GM each flashed 9–14 sell signals (wedging, volume surges, 10-week line breaks, falling RS) long before the collapse.</li>
+<li><b>Day trading</b> mostly loses (commissions, noise). A short-term style: buy exactly at the chart pivot and sell ≈5 days after a breakout — needs lots of practice.</li>
+<li><b>Margin:</b> only after 2–3 years of experience and firm rules; best in the first 2 years of a new bull; losses run twice as fast; margin + small-cap tech can wipe you out in a 50% dip (2000–01). If you must tighten, sell the stock before the margin call.</li>
+<li><b>Short selling:</b> ≤10–15% of capital even for the active; <b>never in a bull market</b>; avoid thin stocks (squeezes) — prefer ≥5–10 million shares/day; stop at 8%. Best set-ups: a head-and-shoulders where you short the 3rd/4th rally into the right shoulder (e.g. Lucent: −89% by month 8 after its peak; Yahoo −87%), or a failed breakout of a late-stage base. Alternatives: puts or index funds; avoid shorting high-dividend names; never short just because P/E seems high.</li>
+<li><b>Options:</b> highly speculative — most should skip. If used: a small fraction of capital, liquid stocks that are already your best picks, longer expiries (months not weeks), stops of ≈20–25% (options swing ≈3× the stock), take most profit at +50–75%. Avoid spreads, straddles, strips, and selling covered or “naked” calls for pennies.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Instrument</th><th>The book's view</th></tr>
+<tr><td>Nasdaq stocks</td><td>Fine — many young growth leaders are there; require liquidity and institutional sponsorship</td></tr>
+<tr><td>IPOs on day one</td><td>Don't. Institutions get the allocation; wait 1–3 months for price/volume data. Good ones emerge 3 months–3 years (even 1–10 years) after listing (CBRE 2004: flat base then +500%). IPO manias (early 1960s, 1983, 1999–2000) preceded bears</td></tr>
+<tr><td>Convertible bonds</td><td>Skip for most; illiquid in a crisis, leverage adds risk</td></tr>
+<tr><td>Tax shelters / munis</td><td>Not worth distorting decisions; pay taxes happily on profits</td></tr>
+<tr><td>Income / high-dividend stocks</td><td>Not safe (Continental Illinois 25 ➜ 2; BofA 55 ➜ 5). If income needed: a few top-quality stocks, sell ≈6% a year (≈1.5% per quarter)</td></tr>
+<tr><td>Warrants, merger candidates</td><td>Avoid — complex and speculative</td></tr>
+<tr><td>Foreign stocks</td><td>Extra risk (currency, politics) — 10,000+ US choices; ADRs that are market leaders are OK</td></tr>
+<tr><td>Futures, gold/silver/diamonds</td><td>Very speculative; only experienced, small positions (futures charts follow similar patterns)</td></tr>
+<tr><td>Real estate</td><td>Yes for your own home with ≥5–20% down, stable job, fixed rate; avoid variable-rate/“flipping”/home-equity-funded spending</td></tr></table></div>
+<p class="sub">Summary: a few quality growth stocks, mutual funds or a home; learn charts; keep options/shorts/margin for experienced investors and limit them.</p>
+</section>
+
+<section class="sec" id="c13-mistakes" data-nav="Ch.13 · The 21 costly mistakes" data-track>
+<h2>🚫 The 21 mistakes investors keep making <span class="tag">Ch.13 · <span class="zh">投資者常犯的21個錯誤</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>Strengths don't fix a bad record — <b>unrecognised weaknesses do</b>. The author claims ≈98% of investors never work out what they are doing wrong. Experience doesn't help if it just entrenches bad habits.</p></div>
+<div class="tw"><table>
+<tr><th>#</th><th>Mistake</th><th>Fix</th></tr>
+<tr><td>1</td><td>Holding a loser while it's small, hoping it returns</td><td>Cut at 7–8% below cost, always</td></tr>
+<tr><td>2</td><td>Buying on the way <i>down</i> because it looks cheap (Cisco at 82 ➜ 50 in 2000; never regained 50 in 2003–07)</td><td>Buy strength at a pivot, not weakness</td></tr>
+<tr><td>3</td><td>Averaging down</td><td>Average <i>up</i> only (add to winners, in small steps)</td></tr>
+<tr><td>4</td><td>Not learning charts; fear of buying new highs from a sound 7–8+ week base</td><td>Learn bases; the breakout is the buy point in every bull market</td></tr>
+<tr><td>5</td><td>No stock-selection criteria — chasing weak, speculative, low-quality names; not knowing which fundamentals matter</td><td>Use the C-A-N-S-L-I-M screens</td></tr>
+<tr><td>6</td><td>No market rules: can't tell tops or bottoms</td><td>Read the daily indexes (Ch.9)</td></tr>
+<tr><td>7</td><td>Having rules but not following them</td><td>Write them down; follow without exception</td></tr>
+<tr><td>8</td><td>Plan only for the buy, none for the sell</td><td>Define sell/stop rules before buying</td></tr>
+<tr><td>9</td><td>Ignoring institutional quality and charts</td><td>Check sponsorship + chart before every buy</td></tr>
+<tr><td>10</td><td>Preferring low-priced stocks (“more shares for the money”)</td><td>Buy quality, not cheapness; low-priced stocks fall ≈15–20% faster, have wider bid-ask % costs, lack institutional support</td></tr>
+<tr><td>11</td><td>Acting on tips, rumours, split announcements, TV opinions or newsletters</td><td>Do your own research; most rumours are false and often move opposite</td></tr>
+<tr><td>12</td><td>Choosing second-rate stocks for high dividends or low P/E</td><td>Price growth matters more; big dividends can mean a weaker firm</td></tr>
+<tr><td>13</td><td>Trying to get rich quick without preparation</td><td>Learn the proven methods first</td></tr>
+<tr><td>14</td><td>Buying only household names (“I worked at GM”)</td><td>Top winners are often unfamiliar new faces</td></tr>
+<tr><td>15</td><td>Failing to spot good advice and acting on bad: friends, relatives, some brokers and services give poor guidance (only about 1 in 9 pro baseball prospects reaches the top; top advisers are just as rare). Several brokerages failed using extreme leverage around 2000</td><td>Be selective about advice; never overuse borrowed money</td></tr>
+<tr><td>16</td><td>Rushing to sell easy winners while clinging to losers</td><td>Cut losses fast, let profits grow slowly</td></tr>
+<tr><td>17</td><td>Obsessing over taxes and commissions</td><td>Net profit comes first — tax-driven decisions cloud judgement; good decisions dwarf commissions. Versus real estate, stocks have cheaper commissions and can be sold quickly</td></tr>
+<tr><td>18</td><td>Treating options/futures as a get-rich-quick ticket (short-dated cheap options, naked options)</td><td>Time decay works against buyers; naked options have small reward but huge risk</td></tr>
+<tr><td>19</td><td>Using limit orders and haggling over ⅛ or ¼ point</td><td>You risk missing the market entirely or failing to exit in time; use market orders</td></tr>
+<tr><td>20</td><td>Indecision — not knowing whether to buy, sell or hold</td><td>It means you have no rules; adopt and follow them</td></tr>
+<tr><td>21</td><td>Judging stocks subjectively — picking a favourite and hoping</td><td>Look at the whole market; it is usually right</td></tr>
+</table></div>
+<div class="co tip"><b class="h">Do this</b><p>Look back at your last 10 trades and tag each with the mistake number(s) it matches. The ones that repeat become your personal “never again” list.</p></div>
+</section>
+
+<section class="sec" id="c14-more" data-nav="Ch.14 · More model winners" data-grp="Part III — Invest like a pro (Ch.14–20)" data-track>
+<h2>🏆 More model winners &amp; a small account that grew <span class="tag">Ch.14 · <span class="zh">解讀更多典型的牛股</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>Small money can win if the method is followed over time. The author's classroom fund and 50 more charts show the same patterns recurring — recognising them early is the skill.</p></div>
+<ul>
+<li><b>The PMD fund:</b> in 1961, classmates put roughly $10 each into an $850 pooled account. By Sept 1986 (≈25 years), after taxes, it showed profit of more than $50,000 on well under $1,000 invested — roughly 50× — with real buy/sell logs published in the book.</li>
+<li><b>Through 1964:</b> ≈20 winning and ≈20 losing trades — yet winners averaged ≈+20% and losers only ≈−7%. Keeping losses small mattered more than being right often. The market was weak in 1962 and the account made no progress that year; it grew afterwards.</li>
+<li><b>Sell lessons from the log:</b> Dome Petroleum bought at 78, sold at 98 — it later fell below $2; CMGI fell 165 ➜ 1. Pic ’N’ Save was sold at 15 and bought back at 18–19. If a sell decision proves too early, you may have to buy back higher.</li>
+</ul>
+<h3>Chart gallery (1952–2009) — what the 50 charts show</h3>
+<div class="tw"><table>
+<tr><th>Base type</th><th>Examples (time to the gain, approx.)</th></tr>
+<tr><td>Cup with handle (charts 14-1…28)</td><td>Telex (+283%, 27 wks), Houston Oil (+1,004%, 54 wks), Waste Management-type long climbers (+1,180%, 242 wks), Storage Technology (+371%, 52 wks), Macromedia (+486%, 49 wks), Amazon (+3,805%, 70 wks), Qlogic (+803%, 44 wks), Triquint (+1,078%, 41 wks)</td></tr>
+<tr><td>Cup without handle (14-29…34)</td><td>PMC-Sierra (+1,949%, 70 wks), PE Celera (+2,281%, 32 wks)</td></tr>
+<tr><td>Double bottom (14-35…40)</td><td>Sun Microsystems (+701%, 74 wks), Chicago Mercantile Exchange (+177% in 44 wks / +208% in 132 wks)</td></tr>
+<tr><td>Flat base (14-41…46)</td><td>Handleman (+328%, 139 wks); the group also includes gains of +232%, +447%, +814% and +730%</td></tr>
+<tr><td>Base on base (14-47…50)</td><td>Prime Computer (+1,564%, 169 wks); others +1,632%, +1,957%, +517%</td></tr>
+</table></div>
+<p class="sub">Each chart is marked with the buy point and shows the same ingredients: a prior uptrend, a base with a tight handle or flat area, volume drying up near the low, a rising relative-strength line, then a volume surge at the breakout.</p>
+</section>
+
+<section class="sec" id="c15-groups" data-nav="Ch.15 · Industry groups" data-track>
+<h2>🏭 Strong industry groups breed superstars <span class="tag">Ch.15 · <span class="zh">強勢行業孕育超級牛股</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>About <b>37%</b> of a stock's move is explained by its industry group and another <b>12%</b> by the wider sector — roughly half the price action comes from the group. Buy leaders of leading groups.</p></div>
+<ul>
+<li><b>Sector ➜ group ➜ sub-group.</b> The paper tracks <b>197 industry groups</b> (finer than most services) because stocks in one industry don't move alike; you need the group's winners vs. mediocre names.</li>
+<li><b>Ranking tools:</b> group strength ranks (A+ to E; top ≈24% are “A”s), a table of sectors by number of new highs, and top-performing sector funds (e.g. Fidelity sector funds) as a second view. Aim for stocks in the top ≈6 groups on the new-high table or the top ≈10% of the 197.</li>
+<li><b>New sub-groups lead cycles.</b> 1971: traditional building stocks lagged, but the mobile-home sub-group entered the top 100 groups and led. Computers: new makers of minicomputers, word processors (Wang), software and peripherals outran the old mainframe names (IBM, Sperry Rand, Control Data). 2003–07: Google and Priceline led while the 1998–99 stars AOL and Yahoo did not. Only <b>1 in 8</b> bull-market leaders repeats as a leader in the next bull.</li>
+<li><b>Confirm with other exchanges:</b> if one NYSE stock and two Nasdaq stocks in the same group break out together (Coach, Urban Outfitters, Deckers, Feb–Apr 2003) a new group leadership is probably starting.</li>
+<li><b>Leaders pull groups — and drag them down.</b> When one or two key stocks crack, the rest follow (Feb 1973 building stocks). In 2008 the author's firm put Schlumberger (then ≈$100) on its sell/avoid list on 3 July after it closed below its 10-week line. In 2000 only ≈1% of analysts said to sell high-tech stocks.</li>
+<li><b>Follow-on and “relative” stocks.</b> A breakthrough in one industry lifts related ones — Boeing's jet sales in the mid-1960s ➜ its supplier Monogram +1,000%.</li>
+<li><b>Know the risks:</b> high-tech stocks are ≈2.5× as volatile as consumer stocks; if you're concentrated there, size positions accordingly.</li>
+<li><b>Defensive leadership is a warning.</b> If after ≈2 years of bull market the best groups are gold, silver, tobacco, food, utilities, the rally may be late (gold in Feb 1973).</li>
+<li><b>Old cyclical groups past their peak by 2000:</b> steel, copper, aluminium, gold, silver, building materials, autos, oil, containers, chemicals, appliances, paper, rail, utilities, tobacco, airlines. New/future groups the book lists: medical devices, software, internet/e-commerce, lasers, defence electronics, telecom, new retail concepts, specialty services, education. Nearly two-thirds of the best stocks of 1953–93 were products of industry advance.</li>
+</ul>
+</section>
+
+<section class="sec" id="c16-ibd" data-nav="Ch.16 · Screening tools (IBD)" data-track>
+<h2>🧰 Finding leaders with ready-made rankings <span class="tag">Ch.16 · <span class="zh">如何運用《投資者商業日報》</span></span></h2>
+<p class="sub">This chapter is a manual for the author's own newspaper (IBD) — useful as a model of <i>what data to look for</i>, even if you use a different screener. Treat it as a product tutorial, not extra theory.</p>
+<div class="tw"><table>
+<tr><th>Tool</th><th>What it measures</th><th>Use</th></tr>
+<tr><td><b>EPS Rating</b> (1–99)</td><td>3-year earnings growth and stability, weighted to the latest quarters, vs. ~10,000 stocks</td><td>Want ≥80 (ideally 90+)</td></tr>
+<tr><td><b>RS Rating</b> (1–99)</td><td>12-month price performance vs. all stocks</td><td>Winners average 87 at breakout; &lt;70 is a warning; combine with EPS ≥80</td></tr>
+<tr><td><b>SMR</b> (A–E)</td><td>Sales growth + profit margin + ROE; A = top 20%</td><td>Prefer A/B; avoid D/E</td></tr>
+<tr><td><b>Accumulation/Distribution</b> (A–E)</td><td>Price/volume proxy for institutional buying (A heavy buying … E heavy selling)</td><td>Avoid D/E; funds take weeks to build or exit positions</td></tr>
+<tr><td><b>Composite Rating</b></td><td>Blend of EPS, RS, group, SMR, A/D; EPS and RS count double</td><td>Quick summary</td></tr>
+<tr><td><b>Volume % change</b></td><td>Today's volume vs. 3-month average</td><td>A big jump in volume on a small price move can flag institutional activity</td></tr>
+<tr><td><b>Industry group rank</b> (1–197)</td><td>Group strength, with 3-week, 6-week, 7-month history</td><td>Never buy from the bottom 20 groups</td></tr>
+<tr><td>New-highs lists, “leaders” tables, fund holdings &amp; new buys</td><td>Where strength and sponsorship are</td><td>Starting points for chart work</td></tr>
+<tr><td>Market-direction page</td><td>Daily index charts with accumulation/distribution</td><td>Count distribution days (Ch.9)</td></tr></table></div>
+<div class="co tip"><b class="h">Weekly routine suggested by the chapter</b><p>① Scan screens for stocks with EPS ≥80, RS ≥80, strong group. ② Page through a weekly chart book; list stocks forming sound bases with their pivots. ③ Carry that list daily. ④ Buy only when price hits the pivot on volume ≥50% above average <i>and</i> the market is in an uptrend.</p></div>
+<p class="sub">The “success stories” and motivational pages in the paper are not part of the method.</p>
+</section>
+
+<section class="sec" id="c17-market" data-nav="Ch.17 · Acting with the market" data-track>
+<h2>🧭 Acting in step with the market <span class="tag">Ch.17 · <span class="zh">緊跟大盤採取行動</span></span></h2>
+<ul>
+<li><b>Make a buy list, then wait.</b> Each week list stocks with sound bases and their pivots; carry it daily. When one nears its pivot, buy only on a ≥50%-above-average-volume breakout and a healthy market. If it has run too far past the pivot, leave it.</li>
+<li><b>Chapter focus on traps:</b> mistrust tips and inside information; “buy on bad news” is a favourite institutional story that often fails; if a stock looks obviously cheap to everyone, nearly everyone who could buy it already has — the majority is usually wrong.</li>
+<li>The remainder of the chapter is an author's essay: media and political bias, comparisons of the 2000–02 Nasdaq bubble with 1929 and tulip mania, and opinion columns on economic policy and security. It carries market-history context but <b>no new trading rules</b>; a useful takeaway is to filter news and opinions through your own price/volume evidence.</li>
+</ul>
+</section>
+
+<section class="sec" id="c18-funds" data-nav="Ch.18 · Mutual funds" data-track>
+<h2>🏦 Mutual funds — the slow route to wealth <span class="tag">Ch.18 · <span class="zh">共同基金成為百萬富翁</span></span></h2>
+<div class="co core"><b class="h">Core idea</b><p>A diversified US growth fund held through several market cycles and fed regularly can compound dramatically — but only if you stay in for years. The method suits people with little time to manage stocks.</p></div>
+<div class="co num"><b class="h">How to do it</b><table>
+<tr><th>Step</th><th>Detail</th></tr>
+<tr><td>Pick</td><td>A diversified domestic growth fund in the top ≈25% of all funds over 3 and 5 years and also strong in the last 12 months</td></tr>
+<tr><td>Compounding</td><td>At ≈15%/yr, $10,000 doubles every ≈5 years — ≈$1.28 million after 35 years; the book shows adding $2,000 a year grows it much further (illustrative history, not a promise)</td></tr>
+<tr><td>Timing</td><td>Start now and invest regularly; use dollar-cost averaging — unlike individual stocks, averaging <i>down</i> in a good diversified fund recovers</td></tr>
+<tr><td>Recovery data</td><td>Even lump-sum buyers at the 1929 top broke even in ≈14 years (inflation-adjusted) and at the 1973 top in ≈11; with regular purchases about half that — ≈7 years even in the worst case</td></tr>
+<tr><td>Mix</td><td>Large portfolios: use funds with different management styles (e.g. growth, aggressive growth, small-cap); fund families let you switch cheaply</td></tr>
+<tr><td>Costs</td><td>High turnover isn't bad per se (Magellan averaged 350% in its three best years)</td></tr></table></div>
+<ul>
+<li>Prefer open-end funds (closed-end funds trade at discounts). Avoid sector funds for long-term holding (they can collapse and most investors never sell); conservative investors may choose index funds.</li>
+<li><b>Mistakes:</b> chasing last year's top fund; switching too often and at the wrong time; neglecting to hold long enough for compounding.</li>
+<li><b>ETFs:</b> the author prefers picking leading stocks; ETFs trade like stocks, cost less but are not “safe” (a financial-sector ETF fell 57% in 2008). IBD ranks ~350 ETFs by relative strength.</li>
+</ul>
+</section>
+
+<section class="sec" id="c19-pros" data-nav="Ch.19 · How the pros work" data-track>
+<h2>🏛 Inside professional money management <span class="tag">Ch.19 · <span class="zh">熟悉專業機構的投資管理</span></span></h2>
+<ul>
+<li><b>Institutions dominate volume</b> and buy with cash (not 90% margin as the public did in 1929). Their buying is what pushes big moves, so follow their footprints in price and volume.</li>
+<li><b>Be early.</b> Buy when a stock's potential isn't yet widely known; when research reports flood in, selling may be near. The book's examples include Dome Petroleum (1977; EPS up ≈5× and a new institutional buyer) and Pic ’N’ Save, bought on 285 separate days.</li>
+<li><b>Size isn't the issue.</b> Many institutions restrict themselves to big, liquid or approved-list stocks, require dividends, rely on analysts' targets or top-down forecasts, or buy declines. That limits returns. “Bottom fishing” puts you in worsening stocks; P/E-obsessed analysts missed the big winners of fifty years.</li>
+<li><b>Benchmarks:</b> successful growth managers returned ≈25–30% a year over cycles, vs. ≈15–20% for the most successful value managers. A good small/mid-cap growth manager should reach ≈1.25–1.5× the S&amp;P 500 over a few years; a well-prepared individual can also reach 25%+. Value funds hold up better in down years, though in 2008 some fell with growth funds.</li>
+<li><b>Analyst weaknesses:</b> industry-by-industry coverage forces recommendations in dull groups; in 2000 analysts kept saying “buy” on collapsing tech; only ≈1 in 10 reports suggests selling; roughly ⅔ of one group's star-analyst picks failed to beat the market or their industry.</li>
+<li><b>Data advantage:</b> the firm's WONDA database service gives institutions direct access to 3,000+ technical and fundamental items on 8,000+ US stocks. Over 30 years to 2008 its picks beat its “avoid” list by 300×+ (and the S&amp;P 500 stocks by 40×+); the avoid list returned just ≈19% in total.</li>
+<li><b>Choosing a manager:</b> don't simply pick the cheapest — a better manager is worth more than a small fee saving.</li>
+</ul>
+</section>
+
+<section class="sec" id="c20-rules" data-nav="Ch.20 · Rules to remember" data-track>
+<h2>📌 Rules to remember <span class="tag">Ch.20 · <span class="zh">謹記重要的投資法則</span></span></h2>
+<p class="sub">The closing checklist — 23 numbered rules, restated in my own words and grouped by theme.</p>
+<div class="tw"><table>
+<tr><th>#</th><th>Rule</th></tr>
+<tr><td>1</td><td>Avoid cheap stocks: aim for roughly $15–300 on Nasdaq and $20–300 on the NYSE; many winners start from ≈$30 bases; skip anything under $10</td></tr>
+<tr><td>2</td><td>Growth: annual EPS up ≥25% in each of the last 3 years, with consensus estimates of ≥25% for next year; annual cash flow is often 20%+ above EPS</td></tr>
+<tr><td>3</td><td>Latest 2–3 quarters of EPS must be sharply up: screen for +25–30%; in bull markets look for +40% to +500%</td></tr>
+<tr><td>4</td><td>Sales growth accelerating over the last 3 quarters, or last quarter up ≥25%</td></tr>
+<tr><td>5</td><td>ROE ≥17% (stars often 25–50%)</td></tr>
+<tr><td>6</td><td>Latest after-tax margin rising and near its prior peak</td></tr>
+<tr><td>7</td><td>Most picks from the top ≈6 sectors on the new-highs table, or the top ≈10% of 197 sub-groups</td></tr>
+<tr><td>8</td><td>Don't buy for dividends or P/E — buy the #1 company in its niche on earnings, sales, ROE, margins or product edge</td></tr>
+<tr><td>9</td><td>RS Rating ≥85</td></tr>
+<tr><td>10</td><td>Any account size works, but most of your money should sit in stocks trading well over 100,000 shares a day</td></tr>
+<tr><td>11</td><td>Learn to read daily/weekly (and long-term monthly) charts; buy decisively as a stock breaks out of a sound base on volume ≥50% above normal</td></tr>
+<tr><td>12</td><td>Raise your average cost carefully — never average down; cut any stock 7–8% below your buy price, no exceptions</td></tr>
+<tr><td>13</td><td>Write your sell rules and profit-taking rules down</td></tr>
+<tr><td>14</td><td>Make sure one or two better funds bought it in the last reported period and that sponsorship has been rising over recent quarters</td></tr>
+<tr><td>15</td><td>The company needs an excellent new product or service with strong current sales, a large market and repeat-sales potential</td></tr>
+<tr><td>16</td><td>Market trend must be up (and favour small or large caps) — read the daily market column if you can't read the indexes</td></tr>
+<tr><td>17</td><td>Don't waste time on options, foreign stocks, bonds, preferreds or commodities; avoid options entirely or cap them at 5–10% of the portfolio; don't become a jack-of-all-trades</td></tr>
+<tr><td>18</td><td>Top management should own stock</td></tr>
+<tr><td>19</td><td>Seek entrepreneurial companies with new products from the last 8–10 years (the author points to the newspaper's “New America” page) rather than slow old names</td></tr>
+<tr><td>20</td><td>Drop ego: the market doesn't care what you think; intelligence or degrees don't protect you; don't try to prove the market wrong</td></tr>
+<tr><td>21</td><td>Study the tops and bottoms of the charts of companies you own or plan to own, and learn their story</td></tr>
+<tr><td>22</td><td>Look for companies announcing buybacks of 5–10%+ of shares, and for new managers and where they came from</td></tr>
+<tr><td>23</td><td>Don't buy a stock still building a base or in a downtrend; don't lower your average cost (if bought at $40, don't add at $35 or $30)</td></tr></table></div>
+<div class="co bad"><b class="h">Why people miss the big winners</b><ul>
+<li><b>Distrust, fear and lack of knowledge:</b> most winners are newer companies (IPO'd within ≈8–10 years); people know Sears and GM, not the hundreds of new names each year.</li>
+<li><b>Loving low P/Es:</b> the best stocks rarely trade at low P/Es — like top athletes with top pay, top companies carry higher multiples; using P/E as a filter blocks most big winners.</li>
+<li><b>Misunderstanding leaders:</b> they start big runs at or near <i>new highs</i>, not near lows; bargain hunters buy stocks in downtrends and feel clever.</li>
+<li><b>Selling badly:</b> too soon (you can buy back higher if needed, which is psychologically hard) or too late — turning small losses into disasters by ignoring the 8% rule.</li></ul></div>
+<p>Closing advice: you can reach financial independence with proper saving and investing. Have courage, stay engaged and don't give up — opportunities come every year.</p>
+</section>
+
+<section class="sec" id="appx" data-nav="Appendix · Reader success stories" data-track>
+<h2>🌱 Appendix — reader success stories <span class="tag"><span class="zh">投資領域的成功範例</span></span></h2>
+<p>About 12 pages of testimonials from readers of every age and background. They aren't a method, but the repeated themes are useful reminders:</p>
+<ul>
+<li>Sell rules and cash saved many readers in 2008 — some ended the year +4%, +10%, even higher while the market fell ≈35–50%.</li>
+<li>Typical habits mentioned: losses held within 8%, profits taken at 20–25%, average cost raised (never lowered), buying only at proper breakout points, learning to read charts and the daily market, and attending workshops.</li>
+<li>Failures usually followed breaking the rules (“the only time I lost was when I trusted myself over the rules”).</li>
+<li>The last pages are publisher adverts for other investing titles.</li>
+</ul>
+<p class="sub">Individual claims are the readers' own and are not verified here.</p>
+</section>
+<section class="sec" id="quick" data-nav="Master checklist" data-grp="Reference & Self-Test" data-track>
+<h2>✅ Master checklist — the whole book <span class="tag">Tick as you practise</span></h2>
+<p class="sub">Ticks are saved in your browser (this file only). Use it as a pre-trade routine on real chart examples.</p>
+<div class="grid2">
+<div><h3>① Stock screen (C-A-N-S-L-I)</h3><ul class="chk">
+<li><label><input type="checkbox" data-ck="c1">C: latest-quarter EPS up ≥25% (best: 40%+, accelerating) and sales up ≥25%</label></li>
+<li><label><input type="checkbox" data-ck="c2">A: annual EPS up ≥25% for 3 years; ROE ≥17%</label></li>
+<li><label><input type="checkbox" data-ck="c3">N: new product, management or a new price high</label></li>
+<li><label><input type="checkbox" data-ck="c4">S: small float / buy-backs; heavy volume on up days</label></li>
+<li><label><input type="checkbox" data-ck="c5">L: leader in a top group; RS Rating ≥80–85</label></li>
+<li><label><input type="checkbox" data-ck="c6">I: some quality funds own it and sponsorship is rising; not over-owned</label></li>
+<li><label><input type="checkbox" data-ck="c7">Price ≥$15–20 (avoid under $10); liquid (100k+ shares a day)</label></li></ul></div>
+<div><h3>② Market & group (M)</h3><ul class="chk">
+<li><label><input type="checkbox" data-ck="m1">Market in a confirmed uptrend (follow-through day, fewer than ≈4–5 distribution days)</label></li>
+<li><label><input type="checkbox" data-ck="m2">Stock sits in a top-ranked industry group (top ≈10% of 197, or top-6 sector)</label></li>
+<li><label><input type="checkbox" data-ck="m3">Other stocks in the group are also strong</label></li>
+<li><label><input type="checkbox" data-ck="m4">Leaders (not just the index) are breaking out successfully</label></li></ul></div>
+<div><h3>③ Chart & buy point</h3><ul class="chk">
+<li><label><input type="checkbox" data-ck="b1">Base is a recognised shape — not one of the four flaws</label></li>
+<li><label><input type="checkbox" data-ck="b2">Prior uptrend ≥30%; base long enough (cup 7–65 weeks; handle ≥1–2 weeks)</label></li>
+<li><label><input type="checkbox" data-ck="b3">Handle in upper half, above the 10-week line, drifting down on drying volume</label></li>
+<li><label><input type="checkbox" data-ck="b4">First- or second-stage base (avoid 3rd/4th)</label></li>
+<li><label><input type="checkbox" data-ck="b5">Price through the pivot on volume ≥40–50% above average</label></li>
+<li><label><input type="checkbox" data-ck="b6">Buying within ≈5% of the pivot — not chasing</label></li></ul></div>
+<div><h3>④ Risk & sizing</h3><ul class="chk">
+<li><label><input type="checkbox" data-ck="r1">Stop ≈7–8% under purchase price set before buying</label></li>
+<li><label><input type="checkbox" data-ck="r2">Few positions (2–5 for small accounts, 6–7 for big ones)</label></li>
+<li><label><input type="checkbox" data-ck="r3">Scale in only as a stock proves itself — average up, never down</label></li>
+<li><label><input type="checkbox" data-ck="r4">No margin, shorts or options until experienced; limited to a small share if used</label></li></ul></div>
+<div><h3>⑤ Sell & protect</h3><ul class="chk">
+<li><label><input type="checkbox" data-ck="s1">Loss reaches 7–8% ➜ sell, no exceptions</label></li>
+<li><label><input type="checkbox" data-ck="s2">Sell plan written down: stop price + profit zone</label></li>
+<li><label><input type="checkbox" data-ck="s3">+20% in ≤3 weeks ➜ hold ≥8 weeks</label></li>
+<li><label><input type="checkbox" data-ck="s4">Climax run, heavy volume with no progress, or close under the 10-week line on volume ➜ reduce/sell</label></li>
+<li><label><input type="checkbox" data-ck="s5">Market distribution days building ➜ raise cash (≈25%+ at first signs)</label></li></ul></div>
+<div><h3>⑥ Mistakes to audit</h3><ul class="chk">
+<li><label><input type="checkbox" data-ck="x1">Not holding a loser hoping it returns</label></li>
+<li><label><input type="checkbox" data-ck="x2">Not buying cheap/low-priced or on tips; no limit-order haggling</label></li>
+<li><label><input type="checkbox" data-ck="x3">No ego: market decides, not me; objective, no hope</label></li>
+<li><label><input type="checkbox" data-ck="x4">Log last 10 trades vs. the 21 mistakes</label></li></ul></div>
+</div>
+<button id="resetchk" style="margin-top:8px">Reset ticks</button>
+<h3>Pattern cheat-sheet</h3>
+<div class="tw"><table>
+<tr><th>Pattern</th><th>Buy point</th><th>Red flag</th></tr>
+<tr><td>Cup with handle</td><td>High of the handle</td><td>V-shape, lower-half or wedging handle</td></tr>
+<tr><td>Cup without handle</td><td>Left-rim high</td><td>Deep/wide, volume on declines</td></tr>
+<tr><td>Saucer with handle</td><td>Handle high</td><td>Weak volume on the way up</td></tr>
+<tr><td>Double bottom</td><td>Middle peak of the “W”</td><td>2nd low doesn't undercut/match 1st</td></tr>
+<tr><td>Flat base</td><td>Top of the box</td><td>Wide weekly ranges, volume on down weeks</td></tr>
+<tr><td>High tight flag</td><td>Top of the flag</td><td>Pole built slowly; flag drops &gt;25%</td></tr>
+<tr><td>Ascending base</td><td>Peak after the last pullback</td><td>Pullback undercuts prior low</td></tr>
+</table></div>
+<h3>Key numbers at a glance</h3>
+<div class="tw"><table><tr><th>Number</th><th>What it is</th></tr>
+<tr><td>≥25%</td><td>Min. quarterly &amp; annual EPS growth to look for; sales ≥25%</td></tr>
+<tr><td>≥17%</td><td>Return on equity</td></tr>
+<tr><td>RS ≥85 · EPS ≥80</td><td>Relative-strength and EPS ratings to prefer</td></tr>
+<tr><td>≈30%</td><td>Minimum advance before a base</td></tr>
+<tr><td>7–65 wks</td><td>Cup length</td></tr>
+<tr><td>≥40–50%</td><td>Breakout-day volume vs. average</td></tr>
+<tr><td>7–8%</td><td>Maximum loss (≈5–6% average)</td></tr>
+<tr><td>20–25%</td><td>Typical profit-taking target (≈3:1 vs. loss)</td></tr>
+<tr><td>20% in 3 wks ➜ 8 wks</td><td>Hold rule</td></tr>
+<tr><td>3–5 distribution days</td><td>Market-top warning cluster in ≈4–5 weeks</td></tr>
+<tr><td>Day 4–7, ≥1.5–2% on higher volume</td><td>Follow-through day</td></tr>
+<tr><td>37% / 12%</td><td>Share of a stock's move tied to its industry group / sector</td></tr>
+<tr><td>$15–300 · $20–300</td><td>Price range preferred on Nasdaq · NYSE</td></tr></table></div>
+</section>
+<section class="sec" id="quiz" data-nav="Self-test (32 questions)" data-track>
+<h2>🧠 Self-test <span class="tag">Click to reveal</span></h2>
+<details><summary>1. Why buy strength (near highs) rather than “cheap” stocks?</summary><p>Leaders break out from bases to new highs under heavy institutional buying; stocks sliding below their 10-week lines succeed far less often.</p></details>
+<details><summary>2. What do the seven letters C-A-N-S-L-I-M stand for?</summary><p>Current earnings, Annual earnings, New, Supply &amp; demand, Leader, Institutional sponsorship, Market direction.</p></details>
+<details><summary>3. How long is a cup, and how deep is a normal one?</summary><p>7–65 weeks; usually ≈12–15% deep, sometimes up to ≈33%.</p></details>
+<details><summary>4. Where should the handle sit?</summary><p>In the upper half of the base, above the 10-week line, drifting down on drying volume.</p></details>
+<details><summary>5. What should come before any base?</summary><p>An advance of ≥30%, with improving relative strength.</p></details>
+<details><summary>6. What breakout-day volume is the minimum?</summary><p>At least ≈40–50% above the stock's average; true leaders often show far more.</p></details>
+<details><summary>7. Where does the pivot usually sit?</summary><p>Top of the handle / middle peak of the W — roughly 5–10% below the pattern's absolute high.</p></details>
+<details><summary>8. What does the C screen require?</summary><p>Latest-quarter EPS growth ≥25% (never below ≈18–20%), best 40%+ and accelerating, plus sales growth ≥25%.</p></details>
+<details><summary>9. Why does one good quarter not suffice?</summary><p>It may be a fluke — leaders also show several years of rising annual EPS (≥25% a year, ROE ≥17%).</p></details>
+<details><summary>10. What does N cover?</summary><p>New products/services, new management, and a new price high — most big winners begin their moves at new highs.</p></details>
+<details><summary>11. Why does a small supply of shares matter (S)?</summary><p>A tight float with heavy volume on up days means demand easily overwhelms supply; buy-backs reduce supply.</p></details>
+<details><summary>12. What does L (leader) measure?</summary><p>Relative strength vs. all stocks; aim for RS ≥80–85 and a top-ranked industry group.</p></details>
+<details><summary>13. What should you check on institutional sponsorship (I)?</summary><p>Some quality owners, rising numbers lately, and not so many that everyone already owns it.</p></details>
+<details><summary>14. About what share of stocks move with the general market?</summary><p>Roughly three-quarters — so the M step matters.</p></details>
+<details><summary>15. What is a distribution day?</summary><p>A major index falls ≥0.2% on higher volume than the prior day (or churns on heavy volume with little gain).</p></details>
+<details><summary>16. How many distribution days warn of a top?</summary><p>Typically ≈3–5 in a 4–5-week span on several indexes.</p></details>
+<details><summary>17. What is a follow-through day?</summary><p>Day ≈4–7 of a rally attempt when a major index rises ≈1.5–2%+ on higher volume — the first sign of a new uptrend.</p></details>
+<details><summary>18. What is the maximum loss you accept on a position?</summary><p>7–8% below your buy price, no exceptions (ideal average loss ≈5–6%).</p></details>
+<details><summary>19. A stock falls 33%. What gain is needed to break even?</summary><p>+50% (20% ➜ +25%; 25% ➜ +33%).</p></details>
+<details><summary>20. When do you hold a winner longer than usual?</summary><p>If it gains 20% in ≤3 weeks, hold at least 8 weeks.</p></details>
+<details><summary>21. Which signals say a run is ending?</summary><p>Climax run above the channel, heavy volume without progress, close below the 10-week line on volume, slowing EPS growth.</p></details>
+<details><summary>22. How many stocks for a ≈$5,000–20,000 account?</summary><p>About three at most; larger portfolios 4–7 — over-diversification is a cover for not knowing.</p></details>
+<details><summary>23. What is the rule for averaging?</summary><p>Average up (add to winners in smaller steps), never down.</p></details>
+<details><summary>24. What does the book say about short selling and options?</summary><p>Keep them small and only for experienced investors; never short in a bull market; options are highly speculative.</p></details>
+<details><summary>25. Name five of the 21 mistakes.</summary><p>e.g. holding losers, averaging down, no sell plan, buying cheap stocks, tips/rumours, limit-order haggling, ego/hope, indecision.</p></details>
+<details><summary>26. How much of a stock's move comes from its industry group?</summary><p>About 37% from the group, 12% from the broader sector.</p></details>
+<details><summary>27. What do EPS Rating and RS Rating measure?</summary><p>Earnings growth/stability and 12-month price performance relative to all stocks (1–99); want EPS ≥80, RS ≥85.</p></details>
+<details><summary>28. How should a mutual-fund investor choose?</summary><p>A diversified US growth fund in the top ≈25% over 3–5 years and strong lately; invest regularly and hold through cycles.</p></details>
+<details><summary>29. Why is “bottom fishing” criticised in Ch.19?</summary><p>It buys deteriorating stocks; analysts and value-style managers lag growth leaders over cycles.</p></details>
+<details><summary>30. Give four reasons people miss big winners (Ch.20).</summary><p>Fear/lack of knowledge of new companies; P/E fixation; not realising leaders start at new highs; selling too soon or too late.</p></details>
+<details><summary>31. What price range does Ch.20 prefer?</summary><p>≈$15–300 on Nasdaq, $20–300 on the NYSE; skip under $10.</p></details>
+<details><summary>32. How should you treat tips and news?</summary><p>Distrust them; rely on your own price/volume evidence.</p></details>
+</section>
+<section class="sec" id="coverage" data-nav="Coverage & scan notes" data-track>
+<h2>🧾 Coverage &amp; scan notes <span class="tag">Proof of what was read</span></h2>
+<p>The FlipHTML5 volume “笑傲股市 第四版 高清 2010版” holds <b>469 page images</b>. It is image-only (no text layer), so every page was downloaded and machine-read (OCR), then spot-checked against the page images.</p>
+<div class="tw"><table>
+<tr><th>Scan pages</th><th>Content</th><th>Notes</th></tr>
+<tr><td>1–3</td><td>Cover, blank, title page</td><td>—</td></tr>
+<tr><td>4–10</td><td>Translator's note, forewords, contents</td><td>Covers all 3 parts, 20 chapters</td></tr>
+<tr><td>11–18</td><td>Part I divider, Introduction</td><td>—</td></tr>
+<tr><td>19–119</td><td>Ch.1 (100 charts)</td><td>Chart pages: titles and numbers only</td></tr>
+<tr><td>120–163</td><td>Ch.2 charts &amp; bases</td><td>Part-1 notes + new sections</td></tr>
+<tr><td>164–252</td><td>Ch.3–9 (C, A, N, S, L, I, M)</td><td>—</td></tr>
+<tr><td>253–327</td><td>Part II: Ch.10–13</td><td>—</td></tr>
+<tr><td>328</td><td>Blank (footer only)</td><td>Nothing to read</td></tr>
+<tr><td>329–360</td><td>Part III divider, Ch.14–15</td><td>Ch.14 is mostly charts (50 more winners)</td></tr>
+<tr><td>361–403</td><td>Ch.16</td><td>Newspaper tool tutorial — summarised</td></tr>
+<tr><td>404–449</td><td>Ch.17–19</td><td>Ch.17 political essays summarised, not rules</td></tr>
+<tr><td>450–453</td><td>Ch.20</td><td>All 23 rules legible</td></tr>
+<tr><td>454–465</td><td>Appendix: reader stories</td><td>Testimonials — themes only</td></tr>
+<tr><td>466–469</td><td>Publisher adverts, feedback card</td><td>Not study content</td></tr>
+</table></div>
+<p class="sub"><b>Edition difference:</b> the cup-length range is printed as 7–56 weeks on scan p.123 (Simplified edition) but 7–65 weeks in the Traditional edition used for Part-1 notes; this guide uses 65 and treats 56 as a probable misprint — verify against your own copy.</p>
+<p class="sub">OCR on chart pages is noisy (axis numbers, company names). Where a company name or figure was unclear it was left out or stated generally. No text of the book is reproduced — this is an independent study companion written in original words.</p>
+</section>
+
+<div id="nores">No sections match that search.</div>
+
+<p class="sub" style="text-align:center">Independent study companion written in original words. Not affiliated with the publisher or author. Educational use only — not investment advice.</p>
+</main>
+<script>
+(function(){
+var KEY='oneil_complete_done',TK='oneil_complete_theme',CK='oneil_complete_chk';
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var done=load(KEY,{}),chk=load(CK,{});
+var secs=[].slice.call(document.querySelectorAll('.sec[data-nav]'));
+var side=document.getElementById('side');
+var prog=document.createElement('div');prog.id='prog';side.appendChild(prog);
+var lastGrp='';
+secs.forEach(function(s){
+  var g=s.getAttribute('data-grp');
+  if(g&&g!==lastGrp){var d=document.createElement('div');d.className='grp';d.textContent=g;side.appendChild(d);lastGrp=g}
+  var a=document.createElement('a');a.href='#'+s.id;a.setAttribute('data-id',s.id);
+  a.innerHTML='<span class="ck"></span><span class="t"></span>';
+  a.querySelector('.t').textContent=s.getAttribute('data-nav');
+  side.appendChild(a);
+  var h=s.querySelector('h2');
+  if(h&&s.hasAttribute('data-track')){
+    var l=document.createElement('label');l.className='mark';
+    var c=document.createElement('input');c.type='checkbox';c.checked=!!done[s.id];
+    l.appendChild(c);l.appendChild(document.createTextNode('Mark as read'));
+    c.addEventListener('change',function(){done[s.id]=c.checked;if(!c.checked)delete done[s.id];save(KEY,done);paint()});
+    h.appendChild(l);
+  }
+});
+function paint(){
+  var tr=secs.filter(function(s){return s.hasAttribute('data-track')});
+  var n=tr.filter(function(s){return done[s.id]}).length;
+  prog.textContent='Read: '+n+' / '+tr.length+' sections';
+  document.getElementById('bar').style.width=(tr.length?100*n/tr.length:0)+'%';
+  [].forEach.call(side.querySelectorAll('a[data-id]'),function(a){
+    var ok=!!done[a.getAttribute('data-id')];a.classList.toggle('done',ok);a.querySelector('.ck').textContent=ok?'✓':'';
+  });
+}
+paint();
+[].forEach.call(document.querySelectorAll('input[data-ck]'),function(i){
+  var k=i.getAttribute('data-ck');i.checked=!!chk[k];
+  i.addEventListener('change',function(){chk[k]=i.checked;if(!i.checked)delete chk[k];save(CK,chk)});
+});
+var rb=document.getElementById('resetchk');
+if(rb)rb.addEventListener('click',function(){chk={};save(CK,chk);[].forEach.call(document.querySelectorAll('input[data-ck]'),function(i){i.checked=false})});
+/* theme */
+var root=document.documentElement;
+var th=load(TK,null)||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function setTheme(t){root.setAttribute('data-theme',t);save(TK,t);document.getElementById('theme').textContent=t==='dark'?'☀ Light':'🌙 Dark'}
+setTheme(th);
+document.getElementById('theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+document.getElementById('menu').addEventListener('click',function(){side.classList.toggle('open')});
+side.addEventListener('click',function(e){if(e.target.closest('a'))side.classList.remove('open')});
+/* scroll spy */
+var links={};[].forEach.call(side.querySelectorAll('a[data-id]'),function(a){links[a.getAttribute('data-id')]=a});
+function spy(){
+  var y=window.scrollY+90,cur=null;
+  secs.forEach(function(s){if(!s.classList.contains('hide')&&s.offsetTop<=y)cur=s.id});
+  Object.keys(links).forEach(function(k){links[k].classList.toggle('act',k===cur)});
+}
+window.addEventListener('scroll',spy,{passive:true});spy();
+/* search */
+var inp=document.getElementById('search'),nores=document.getElementById('nores');
+function clearMarks(){[].forEach.call(document.querySelectorAll('mark[data-s]'),function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()})}
+function markIn(el,q){
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE'||p==='SVG'||n.parentNode.closest('svg'))return NodeFilter.FILTER_REJECT;
+    return n.nodeValue.toLowerCase().indexOf(q)>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  var nodes=[],n;while((n=w.nextNode()))nodes.push(n);
+  nodes.slice(0,200).forEach(function(t){
+    var v=t.nodeValue,lo=v.toLowerCase(),i=lo.indexOf(q);if(i<0)return;
+    var f=document.createDocumentFragment(),last=0;
+    while(i>-1){f.appendChild(document.createTextNode(v.slice(last,i)));var m=document.createElement('mark');m.setAttribute('data-s','1');m.textContent=v.slice(i,i+q.length);f.appendChild(m);last=i+q.length;i=lo.indexOf(q,last)}
+    f.appendChild(document.createTextNode(v.slice(last)));t.parentNode.replaceChild(f,t);
+  });
+}
+function doSearch(){
+  clearMarks();
+  var q=inp.value.trim().toLowerCase(),shown=0;
+  secs.forEach(function(s){
+    var hit=!q||s.textContent.toLowerCase().indexOf(q)>-1;
+    s.classList.toggle('hide',!hit);if(hit)shown++;
+    if(hit&&q)markIn(s,q);
+    if(links[s.id])links[s.id].classList.toggle('hide',!hit);
+  });
+  nores.style.display=shown?'none':'block';
+}
+var tm;inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(doSearch,150)});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==inp&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();inp.focus()}});
+/* winners table: filter + sort */
+var tb=document.getElementById('winners');
+if(tb){
+  var body=tb.tBodies[0],rows=[].slice.call(body.rows),fi=document.getElementById('wfilter');
+  fi.addEventListener('input',function(){var q=fi.value.trim().toLowerCase();rows.forEach(function(r){r.classList.toggle('hide',q&&r.textContent.toLowerCase().indexOf(q)<0)})});
+  var dir={};
+  [].forEach.call(tb.tHead.rows[0].cells,function(th,ci){
+    th.addEventListener('click',function(){
+      dir[ci]=!dir[ci];var num=th.hasAttribute('data-n');
+      rows.sort(function(a,b){var x=a.cells[ci].getAttribute('data-v')||a.cells[ci].textContent,y=b.cells[ci].getAttribute('data-v')||b.cells[ci].textContent;
+        if(num){x=parseFloat(x);y=parseFloat(y);return dir[ci]?x-y:y-x}
+        return dir[ci]?x.localeCompare(y):y.localeCompare(x)});
+      rows.forEach(function(r){body.appendChild(r)});
+    });
+  });
+}
+})();
+</script><a id="pwa-all-guides" href="./" aria-label="Back to all study guides">← All Guides</a>
+<style>
+#pwa-all-guides{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:35;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#7c3a06;background:rgba(255,250,243,.95);border:1px solid #e6d3bf;border-radius:999px;padding:7px 11px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.14);opacity:.92}
+#pwa-all-guides:hover,#pwa-all-guides:focus-visible{opacity:1}
+@media (prefers-color-scheme:dark){#pwa-all-guides{color:#f6d7b0;background:rgba(40,32,26,.95);border-color:#5a4638}}
+@media print{#pwa-all-guides{display:none}}
+</style>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
+</body></html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Agent Mastery — Step-by-Step (MiniMax Code + Anthropic Always-On Agents)</title><style>
+
+:root{
+ --bg:#fff8ee; --panel:#ffffff; --ink:#1e1b2e; --mut:#5f5a70; --line:#efe3d3;
+ --tok:#ff6b2c; --tok2:#fff0e6; --att:#0891b2; --att2:#e0f7fb; --lev:#65a30d; --lev2:#f0fadc;
+ --on:#e11d74; --on2:#ffe6f1; --play:#7c3aed; --play2:#f1eafe; --gold:#f5b400; --gold2:#fff6d6;
+ --bad:#e11d48; --bad2:#ffe8ee; --good:#16a34a; --good2:#e6f9ec;
+ --shadow:0 6px 18px rgba(60,30,10,.08); --radius:18px;
+ --font:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC","Noto Sans TC",system-ui,sans-serif;
+}
+[data-theme=dark]{--bg:#16131f;--panel:#211d2e;--ink:#f3eefb;--mut:#b3acc6;--line:#342e45;--tok2:#3a2418;--att2:#0f2f38;--lev2:#23330f;--on2:#3a1530;--play2:#2a1f45;--gold2:#3a3010;--bad2:#3a1420;--good2:#12301c;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);background-image:radial-gradient(circle at 12% 8%,rgba(255,107,44,.10),transparent 30%),radial-gradient(circle at 90% 20%,rgba(8,145,178,.10),transparent 32%),radial-gradient(circle at 70% 90%,rgba(225,29,116,.08),transparent 30%)}
+button{font:inherit;cursor:pointer}
+a{color:var(--att)}
+/* top bar */
+#top{position:fixed;inset:0 0 auto 0;height:60px;display:flex;align-items:center;gap:12px;padding:0 16px;background:linear-gradient(90deg,#ff6b2c,#ff3d77 45%,#7c3aed);color:#fff;z-index:40;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+#top h1{font-size:17px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top h1 span{font-weight:400;opacity:.85}
+#menu{display:none;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:6px 10px}
+.spacer{flex:1}
+.xpbox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.xpbox .lvl{background:var(--gold);color:#3a2a00;border-radius:99px;padding:1px 9px;font-size:12px}
+#search{width:200px;padding:7px 12px;border-radius:99px;border:0;font:inherit;font-size:14px;background:rgba(255,255,255,.92);color:#1e1b2e}
+.iconbtn{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:6px 10px;font-size:14px}
+#barwrap{position:fixed;top:60px;left:0;right:0;height:8px;background:rgba(0,0,0,.08);z-index:39}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#f5b400,#a3e635,#22d3ee);transition:width .6s cubic-bezier(.2,.8,.2,1);border-radius:0 6px 6px 0}
+/* sidebar */
+#side{position:fixed;top:68px;bottom:0;left:0;width:290px;overflow:auto;padding:14px 12px 40px;background:var(--panel);border-right:1px solid var(--line)}
+#side .prog{font-size:13px;color:var(--mut);margin:2px 8px 8px}
+#side .grp{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;margin:14px 8px 6px;color:var(--mut)}
+.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:7px 9px;border-radius:12px;font-size:14px;line-height:1.3;transition:transform .15s,background .15s}
+.navitem:hover{transform:translateX(3px);background:var(--bg)}
+.navitem.act{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c,var(--tok));font-weight:700}
+.navitem .num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;background:var(--c,var(--tok));color:#fff;transition:transform .3s}
+.navitem.done .num{background:var(--good)}
+.navitem.done .num::after{content:"✓"}
+.navitem.done .num span{display:none}
+.navitem.hide{display:none}
+/* main */
+main{margin-left:290px;padding:92px 28px 60px;max-width:1100px}
+.step{display:none;animation:slidein .35s ease}
+.step.show{display:block}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{border-radius:24px;padding:26px 28px;color:#fff;background:linear-gradient(120deg,var(--c,var(--tok)),color-mix(in srgb,var(--c,var(--tok)) 60%,#000));box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:18px}
+.hero::after{content:attr(data-emoji);position:absolute;right:18px;top:50%;transform:translateY(-50%) rotate(-8deg);font-size:96px;opacity:.28}
+.hero .kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.hero h2{margin:4px 0 6px;font-size:30px;line-height:1.2;max-width:80%}
+.hero p{margin:0;max-width:80%;opacity:.95}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:0 0 16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+.card h4{margin:14px 0 6px;font-size:15.5px}
+.blk{border-radius:14px;padding:12px 16px;margin:12px 0;border-left:6px solid}
+.blk .lbl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
+.blk.why{background:var(--gold2);border-color:var(--gold)} .blk.why .lbl{color:#9a6b00}
+[data-theme=dark] .blk.why .lbl{color:#f5c542}
+.blk.how{background:var(--att2);border-color:var(--att)} .blk.how .lbl{color:var(--att)}
+.blk.src{background:var(--play2);border-color:var(--play)} .blk.src .lbl{color:var(--play)}
+.blk.warn{background:var(--bad2);border-color:var(--bad)} .blk.warn .lbl{color:var(--bad)}
+.blk ul,.blk ol{margin:4px 0 0 18px;padding:0}
+.tpl{position:relative;background:#151226;color:#f1ecff;border-radius:14px;padding:14px 16px 14px;margin:12px 0;font-family:"DejaVu Sans Mono","Liberation Mono",monospace;font-size:13.5px;white-space:pre-wrap;line-height:1.5;border:2px solid #2c2650}
+.tpl .lbl{display:block;font-family:var(--font);font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#f5c542;margin-bottom:6px}
+.copy{position:absolute;top:9px;right:9px;border:0;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:800;background:linear-gradient(90deg,#f5b400,#ff8a3d);color:#2a1a00;transition:transform .15s}
+.copy:hover{transform:scale(1.07)}
+.copy.ok{background:var(--good);color:#fff;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;margin:10px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--c,var(--tok));color:#fff;font-weight:700}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 70%,var(--panel))}
+.tw{overflow-x:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.tile{border-radius:16px;padding:14px;color:#fff;background:var(--c,var(--tok));box-shadow:var(--shadow);transition:transform .2s}
+.tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.tile b{display:block;font-size:26px;line-height:1.1}
+.tile span{font-size:13px;opacity:.95}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--bg);border:1.5px solid var(--line);margin:2px 3px 2px 0}
+.pill.tok{background:var(--tok2);border-color:var(--tok);color:var(--tok)}
+.pill.att{background:var(--att2);border-color:var(--att);color:var(--att)}
+.pill.lev{background:var(--lev2);border-color:var(--lev);color:#4d7c0f}
+[data-theme=dark] .pill.lev{color:#bef264}
+.pill.on{background:var(--on2);border-color:var(--on);color:var(--on)}
+/* checklist */
+.chk{list-style:none;margin:6px 0;padding:0}
+.chk li{margin:6px 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border-radius:12px;background:var(--bg);transition:background .2s}
+.chk label:hover{filter:brightness(.98)}
+.chk input{appearance:none;flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:2.5px solid var(--c,var(--tok));margin:2px 0 0;display:grid;place-items:center;transition:.2s;background:var(--panel)}
+.chk input:checked{background:var(--good);border-color:var(--good);animation:pop .3s}
+.chk input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:14px}
+.chk input:checked + span{text-decoration:line-through;opacity:.65}
+/* bad vs good */
+.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.bg{border-radius:14px;padding:12px 14px;border:2px solid;transition:.25s}
+.bg.bad{background:var(--bad2);border-color:var(--bad)}
+.bg.good{background:var(--good2);border-color:var(--good)}
+.bg .t{font-weight:800;font-size:13px;margin-bottom:4px}
+.bg.bad .t{color:var(--bad)} .bg.good .t{color:var(--good)}
+.bg .why{font-size:13px;color:var(--mut);margin-top:6px}
+.cmp{position:relative}
+.cmp .toggle{display:inline-flex;background:var(--bg);border-radius:99px;padding:4px;border:1px solid var(--line);margin:6px 0}
+.cmp .toggle button{border:0;background:transparent;padding:6px 14px;border-radius:99px;font-weight:700;color:var(--mut)}
+.cmp .toggle button.on{color:#fff}
+.cmp .toggle button.on[data-v=bad]{background:var(--bad)}
+.cmp .toggle button.on[data-v=good]{background:var(--good)}
+.cmp .toggle button.on[data-v=both]{background:var(--play)}
+.cmp[data-mode=bad] .good{display:none}.cmp[data-mode=good] .bad{display:none}
+.cmp[data-mode=bad] .bg-grid,.cmp[data-mode=good] .bg-grid{grid-template-columns:1fr}
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0}
+.flip{perspective:900px;height:210px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.flipped .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);border:2px solid var(--line);background:var(--panel)}
+.flip .back{transform:rotateY(180deg);background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;border:0}
+.flip .q{font-weight:700}
+.flip .hint{font-size:12px;color:var(--mut);margin-top:8px}
+.flip .back .hint{color:#eafff5}
+/* quiz */
+.quiz{border-radius:16px;border:2px dashed var(--c,var(--tok));padding:14px 16px;margin:14px 0;background:var(--panel)}
+.quiz .qt{font-weight:800;margin-bottom:8px}
+.quiz .opts{display:grid;gap:8px}
+.quiz .opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;transition:.15s}
+.quiz .opt:hover{transform:translateX(3px);border-color:var(--c,var(--tok))}
+.quiz .opt.right{background:var(--good2);border-color:var(--good)}
+.quiz .opt.wrong{background:var(--bad2);border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.quiz .fb{margin-top:8px;font-size:14px;min-height:20px}
+/* details */
+details{border:1px solid var(--line);border-radius:12px;padding:9px 13px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:700}
+/* footer nav */
+.stepnav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 10px;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:11px 20px;font-weight:800;color:#fff;background:var(--c,var(--tok));box-shadow:var(--shadow);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+.btn.donebtn{background:linear-gradient(90deg,#16a34a,#65a30d)}
+.btn.donebtn.isdone{background:var(--good2);color:var(--good);box-shadow:none;border:2px solid var(--good)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer;transition:.2s}
+.dots i.done{background:var(--good)} .dots i.cur{transform:scale(1.5);background:var(--c,var(--tok))}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.badge{border-radius:16px;padding:14px 10px;text-align:center;background:var(--bg);border:2px dashed var(--line);filter:grayscale(1);opacity:.55;transition:.4s}
+.badge.got{filter:none;opacity:1;border-style:solid;border-color:var(--gold);background:var(--gold2);animation:pop .5s}
+.badge .em{font-size:38px;display:block}
+.badge b{display:block;font-size:14px}
+.badge span{font-size:12px;color:var(--mut)}
+/* toast & confetti */
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#151226;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+mark{background:#ffe66d;color:#1e1b2e;border-radius:3px}
+#nores{display:none;padding:30px;text-align:center;color:var(--mut)}
+.kbd{font-family:monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:13px}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--bg);padding:1px 5px;border-radius:5px}
+@media(max-width:920px){
+ #side{transform:translateX(-100%);transition:.25s;z-index:45;width:280px;box-shadow:var(--shadow)}
+ #side.open{transform:none}
+ main{margin-left:0;padding:86px 14px 50px}
+ #menu{display:inline-block}
+ #search{width:120px}
+ .hero h2{font-size:24px}.hero::after{font-size:64px}
+ .bg-grid{grid-template-columns:1fr}
+ #top h1 span{display:none}
+}
+@media(max-width:560px){#search{display:none}.xpbox .lvlname{display:none}}
+@media print{#top,#side,#barwrap,.stepnav{display:none}.step{display:block!important}main{margin:0;padding:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.flip .back{visibility:hidden;transition:visibility 0s linear .3s}
+.flip.flipped .back{visibility:visible}
+.flip.flipped .front,.flip.flipped .face:not(.back){visibility:hidden;transition:visibility 0s linear .3s}
+/* robust flip: crossfade instead of 3D (3D backface rendering glitched in some Chromium builds) */
+.flip .inner{transform:none!important;transition:none}
+.flip .face{transition:opacity .35s ease}
+.flip .back{transform:none;visibility:visible;opacity:0;pointer-events:none}
+.flip.flipped .back{opacity:1;pointer-events:auto}
+.flip.flipped .face:not(.back){visibility:visible;opacity:0}
+.flip .face{top:0;right:0;bottom:0;left:0}
+</style><link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<meta name="theme-color" content="#b45309">
+</head><body>
+
+<div id="top">
+  <button id="menu" aria-label="Menu">☰</button>
+  <h1>🧠✨ AI Agent Mastery <span>· Step-by-Step</span></h1>
+  <div class="spacer"></div>
+  <input id="search" type="search" placeholder="Search… ( / )" aria-label="Search">
+  <div class="xpbox" title="Earn XP by completing steps, checklists, quizzes and flip cards"><span>⚡ <span id="xp">0</span> XP</span><span class="lvl" id="lvl">Lv 1</span><span class="lvlname" id="lvlname">Rookie</span></div>
+  <button class="iconbtn" id="theme" aria-label="Toggle theme">🌙</button>
+</div>
+<div id="barwrap"><div id="bar"></div></div>
+<nav id="side" aria-label="Steps"></nav>
+<main id="main">
+
+<!-- ============ STEP 0 ============ -->
+<section class="step" id="s0" data-grp="🚀 Start" data-nav="Start here" data-c="tok" data-emoji="🚀">
+  <div class="hero" data-emoji="🚀"><div class="kicker">Welcome, T</div><h2>AI Agent Mastery — the fun way</h2><p>Two big reads turned into one playful, step-by-step path: MiniMax Code's efficiency report + Anthropic's always-on agents guide.</p></div>
+  <div class="card">
+    <h3>📚 What you're learning from</h3>
+    <div class="tiles">
+      <div class="tile" style="--c:var(--tok)"><b>53</b><span>pages · MiniMax Code: Harness Engineering for Agent Efficiency (arXiv:2612.13801)</span></div>
+      <div class="tile" style="--c:var(--on)"><b>13</b><span>pages · Anthropic "Building always-on agents" (William Hu, 13 Nov 2026)</span></div>
+      <div class="tile" style="--c:var(--att)"><b>3</b><span>efficiency pillars: Token · Attention · Leverage</span></div>
+      <div class="tile" style="--c:var(--lev)"><b>5</b><span>always-on primitives: Inbox · Timers · Memory · Permissions · Outbox</span></div>
+    </div>
+    <h3>🎮 How to play</h3>
+    <ol>
+      <li>Go step by step with <b>Next ▶</b> (or click the sidebar). Use <b>← →</b> arrow keys too.</li>
+      <li>Each step has <b>Why this matters</b>, <b>What to do</b>, a <b>copyable template</b>, and a mini challenge.</li>
+      <li>Tick checklists, answer quizzes and flip cards to earn <b>XP ⚡</b> and unlock <b>badges 🏅</b>.</li>
+      <li>Press <b>✅ Complete step</b> when done. Your progress is saved in this browser automatically.</li>
+      <li>Finish at the <b>Cheat sheet &amp; Trophy room</b>.</li>
+    </ol>
+    <div class="blk src"><span class="lbl">Grounded in the sources</span>Every number and quote here comes from the two PDFs. Advice written for your own setup (Big Brain, Cursor, Remotion, routines) is tagged <span class="pill">Applied to T</span>.</div>
+  </div>
+  <div class="card">
+    <h3>🗺️ Your journey</h3>
+    <table><thead><tr><th>Stage</th><th>Steps</th><th>You'll be able to…</th></tr></thead><tbody>
+      <tr><td>🧭 Foundations</td><td>1–3</td><td>See how both documents fit into one mental model, and judge when a "saving" is real</td></tr>
+      <tr><td>🪙 Token Efficiency</td><td>4–6</td><td>Keep context lean: fewer tools loaded, batched work, stable instructions, smart compaction</td></tr>
+      <tr><td>👀 Attention Efficiency</td><td>7–8</td><td>Brief once, get interrupted less, and know when one bot beats many</td></tr>
+      <tr><td>♻️ Leverage Efficiency</td><td>9</td><td>Turn repeated work into reusable skills — and prune what doesn't earn its place</td></tr>
+      <tr><td>🌙 Always-On Agents</td><td>10–13</td><td>Design quiet, event-driven routines with memory and approval gates</td></tr>
+      <tr><td>🛠️ Playbook &amp; Trophy room</td><td>14–15</td><td>Apply it all to websites, videos, research and daily routines</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<!-- ============ STEP 1 ============ -->
+<section class="step" id="s1" data-grp="🧭 Stage 1 · Foundations" data-nav="1 · Why efficiency beats raw power" data-c="play" data-emoji="🧭">
+  <div class="hero" data-emoji="🧭"><div class="kicker">Stage 1 · Foundations · Step 1</div><h2>Why efficiency beats raw power</h2><p>Once AI can finish the job, the real question becomes: what does each finished job cost?</p></div>
+  <div class="card">
+    <div class="blk why"><span class="lbl">Why this matters</span>MiniMax ran the <b>same M4 model</b> inside <b>8 coding harnesses</b> on <b>230 tasks</b>. The top six scored within <b>1.31 points</b> of each other (56.87%–58.18%) — but spent up to <b>2.3×</b> different tokens per task (20.68M vs 48.23M), and <b>2.8×</b> across all eight. The model sets <i>capability</i>; the setup around it (the <b>harness</b>) governs <i>cost</i>.</div>
+    <div class="tiles">
+      <div class="tile" style="--c:var(--tok)"><b>57%</b><span>fewer tokens: MiniMax Code matched Claude Code's frontier quality (57.59% vs 58.18%)</span></div>
+      <div class="tile" style="--c:var(--att)"><b>+19%</b><span>longer: early-2025 AI tools slowed experienced maintainers in a randomized trial — though they believed AI sped them up</span></div>
+      <div class="tile" style="--c:var(--on)"><b>78%</b><span>cheaper per solved task: Opus 5.5 vs Opus 5 on one long-horizon coding benchmark (40% on typical workloads)</span></div>
+    </div>
+    <h3>💸 The three ways AI work gets expensive (MiniMax §1.1)</h3>
+    <div class="tiles">
+      <div class="tile" style="--c:#f97316"><b>🪙 Expensive</b><span>in tokens and turns: a task can take a hundred requests, each re-reading a growing context. 162 MCP tools ≈ 46k tokens per request before work starts.</span></div>
+      <div class="tile" style="--c:#0891b2"><b>😮‍💨 Tiring</b><span>for you: restating constraints, checking progress, relaying context between sessions.</span></div>
+      <div class="tile" style="--c:#65a30d"><b>🔁 Repetitive</b><span>a good workflow stays trapped in one session; the next project starts over.</span></div>
+    </div>
+    <blockquote style="margin:10px 0;padding:10px 14px;border-left:5px solid var(--gold);background:var(--gold2);border-radius:8px">“An agent that saves compute by exhausting its user merely shifts the bill into a human attention tax.” <b>— MiniMax abstract</b></blockquote>
+    <div class="blk how"><span class="lbl">What to do</span>When you judge an AI tool or workflow, don't only ask “did it work?”. Ask three more questions: <b>How many tokens/usage did it burn? How much of my attention did it eat? Can I reuse what worked?</b></div>
+  </div>
+  <div class="quiz" data-q="s1q1" data-answer="1"><div class="qt">🧩 Quick quiz: What did MiniMax's 8-harness test mainly show?</div><div class="opts">
+    <button class="opt">A) Some harnesses were far smarter than others</button>
+    <button class="opt">B) Top harnesses had similar quality but very different token costs</button>
+    <button class="opt">C) Token cost doesn't matter if the answer is right</button></div><div class="fb"></div><div class="ex" hidden>The top six were within 1.31 points in score but up to 2.3× apart in tokens per task.</div></div>
+</section>
+
+<!-- ============ STEP 2 ============ -->
+<section class="step" id="s2" data-grp="🧭 Stage 1 · Foundations" data-nav="2 · One mental model: 3 budgets + 5 pipes" data-c="play" data-emoji="🧩">
+  <div class="hero" data-emoji="🧩"><div class="kicker">Stage 1 · Foundations · Step 2</div><h2>One mental model: 3 budgets + 5 pipes</h2><p>MiniMax tells you what you spend. Anthropic tells you how the agent runs while you're away.</p></div>
+  <div class="card">
+    <h3>🏦 The three budgets (MiniMax)</h3>
+    <table><thead><tr><th>Pillar</th><th>Who pays</th><th>Typical waste</th></tr></thead><tbody>
+      <tr><td><span class="pill tok">🪙 Token Efficiency</span></td><td>The machine (tokens)</td><td>Unused tool definitions; full tool outputs pasted back; prompt changes that miss the cache</td></tr>
+      <tr><td><span class="pill att">👀 Attention Efficiency</span></td><td>You (your focus)</td><td>Restating constraints; relaying between sessions; polling progress; avoidable rework</td></tr>
+      <tr><td><span class="pill lev">♻️ Leverage Efficiency</span></td><td>The team (reusable know-how)</td><td>Know-how stays in one session; installed tools add context cost on every request</td></tr>
+    </tbody></table>
+    <p>Gains flow forward: <b>leaner context → longer runs without you</b> → <b>freed attention → time to package workflows</b> → <b>reuse → cheaper future tasks</b>.</p>
+    <h3>🌙 The always-on cycle (Anthropic)</h3>
+    <p>An always-on agent is <b>not actually “always on”</b> — that only describes how it feels to you. It sleeps for long stretches (<b>no tokens spent</b>), then does a brief <b>run</b>: an event arrives → a session starts → the agent loop works → it writes back to stored state → sleep again.</p>
+    <h3>🔗 How the five primitives protect the three budgets</h3>
+    <table><thead><tr><th>Primitive (Anthropic)</th><th>What it controls</th><th>Budget it protects</th></tr></thead><tbody>
+      <tr><td>📥 Event inbox</td><td>When work starts, without losing or duplicating events</td><td><span class="pill tok">Tokens</span><span class="pill att">Attention</span></td></tr>
+      <tr><td>⏰ Timers</td><td>Proactive wake-ups: follow-ups and schedules</td><td><span class="pill tok">Tokens</span><span class="pill att">Attention</span></td></tr>
+      <tr><td>🧠 Memory</td><td>What carries over between runs</td><td><span class="pill tok">Tokens</span><span class="pill att">Attention</span><span class="pill lev">Leverage</span></td></tr>
+      <tr><td>🔐 Permissions</td><td>Proceed / block / wait for your approval</td><td><span class="pill att">Attention</span> + safety</td></tr>
+      <tr><td>📤 Outbox</td><td>What reaches you, and when</td><td><span class="pill att">Attention</span></td></tr>
+    </tbody></table>
+    <div class="blk how"><span class="lbl">What to do</span>For any AI setup, sketch it as: <b>What wakes it? What does it remember? What may it do alone? What does it tell me?</b> Then check each of the three budgets.</div>
+  </div>
+  <div class="card"><h3>🃏 Flip cards: match the job to the piece</h3><div class="flips">
+    <div class="flip" data-flip="f2a"><div class="inner"><div class="face"><div class="q">“Stop making me re-explain my preferences every session.”</div><div class="hint">Tap to flip 👆</div></div><div class="face back"><div class="q">🧠 Memory — user instructions &amp; user notes, loaded at the start of every run.</div><div class="hint">Anthropic · Memory</div></div></div></div>
+    <div class="flip" data-flip="f2b"><div class="inner"><div class="face"><div class="q">“I keep checking 4 chat tabs to see who's done.”</div><div class="hint">Tap to flip 👆</div></div><div class="face back"><div class="q">👀 Attention — one coordinator thread that merges reports (MiniMax's “Bunny”).</div><div class="hint">MiniMax §4.1</div></div></div></div>
+    <div class="flip" data-flip="f2c"><div class="inner"><div class="face"><div class="q">“Every new video starts from zero.”</div><div class="hint">Tap to flip 👆</div></div><div class="face back"><div class="q">♻️ Leverage — package the proven workflow as a skill/template.</div><div class="hint">MiniMax §5</div></div></div></div>
+  </div></div>
+</section>
+
+<!-- ============ STEP 3 ============ -->
+<section class="step" id="s3" data-grp="🧭 Stage 1 · Foundations" data-nav="3 · The quality gate" data-c="play" data-emoji="⚖️">
+  <div class="hero" data-emoji="⚖️"><div class="kicker">Stage 1 · Foundations · Step 3</div><h2>The quality gate: when a “saving” is real</h2><p>Cheaper is only better if the result is still good.</p></div>
+  <div class="card">
+    <div class="blk why"><span class="lbl">Why this matters</span>A system can look efficient by <b>abandoning hard tasks</b>. MiniMax therefore requires every efficiency claim to pass a <b>non-inferiority gate</b>: quality must stay within <b>ε = 0.05</b> (5 points) of the baseline, fixed <i>before</i> testing. Also, rejected runs add <b>zero</b> to accepted work but their <b>full cost</b> — so failing cheaply never looks efficient.</div>
+    <table><thead><tr><th>Quality vs before</th><th>Cost</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td>Better</td><td>Not higher</td><td>✅ Real improvement</td></tr>
+      <tr><td>About the same (within margin)</td><td>Lower</td><td>✅ Real optimization</td></tr>
+      <tr><td>Better</td><td>Higher</td><td>⚖️ Trade-off — decide on purpose</td></tr>
+      <tr><td>Worse (outside margin)</td><td>Lower</td><td>⚖️ Cheaper but worse — not an optimization</td></tr>
+      <tr><td>Unclear / not tested</td><td>Lower</td><td>❓ Inconclusive — test more</td></tr>
+    </tbody></table>
+    <div class="blk src"><span class="lbl">Honest example from the paper</span>Programmatic tool calling cut GDPval tokens by <b>44%</b>, but the score moved <b>−1.7 points</b> and no margin was fixed in advance — so MiniMax reports it as a <b>cost-saving quality trade-off</b>, not a proven optimization.</div>
+    <div class="blk how"><span class="lbl">What to do</span><span class="pill">Applied to T</span> Before accepting a “faster/cheaper” change to a bot, prompt or workflow, compare quality with before. A cheaper video draft that fails QA is not an upgrade.</div>
+  </div>
+  <div class="quiz" data-q="s3q1" data-answer="2"><div class="qt">🧩 A new prompt halves usage, but the output now misses key facts. Verdict?</div><div class="opts">
+    <button class="opt">A) Great optimization — keep it</button>
+    <button class="opt">B) Neutral</button>
+    <button class="opt">C) Cost–quality trade-off: cheaper but worse, not an optimization</button></div><div class="fb"></div><div class="ex" hidden>Lower cost with quality outside the margin is a trade-off, not a valid optimization.</div></div>
+</section>
+
+<!-- ============ STEP 4 ============ -->
+<section class="step" id="s4" data-grp="🪙 Stage 2 · Token Efficiency" data-nav="4 · The invisible context tax" data-c="tok" data-emoji="🪙">
+  <div class="hero" data-emoji="🪙"><div class="kicker">Stage 2 · Token Efficiency · Step 4</div><h2>The invisible context tax</h2><p>The AI pays for its context on every request — not once.</p></div>
+  <div class="card">
+    <div class="blk why"><span class="lbl">Why this matters</span>Each request reads: <b>system prompt + tool definitions + conversation history + new input</b>. Over N requests, the fixed parts are paid <b>N times</b>, and history grows <b>quadratically</b>. Cached reads are cheaper but <b>not free</b> (the paper prices cached input at 0.2× uncached).</div>
+    <h3>🎯 Five fixes, each aimed at one part of the bill (MiniMax §3)</h3>
+    <table><thead><tr><th>Fix</th><th>Attacks</th><th>Headline result</th></tr></thead><tbody>
+      <tr><td>🔎 <b>Tool Search</b></td><td>Tool definitions re-sent every request</td><td>162 tools deferred: input tokens halved (1,016k → 545k), est. cost −43.8%</td></tr>
+      <tr><td>📦 <b>PTC</b> (programmatic tool calling)</td><td>Number of round trips + bulky outputs</td><td>Tokens/run −23% (coding) and −44% (GDPval)</td></tr>
+      <tr><td>🧊 <b>Prefix freeze</b></td><td>Cache broken by early prompt changes</td><td>Uncached input after a tool change −95.9%</td></tr>
+      <tr><td>🗜️ <b>Compaction + memory</b></td><td>History piling up</td><td>Main-request cost −28% at unchanged score (with retrieval)</td></tr>
+      <tr><td>🖥️ <b>Compact perception</b></td><td>Huge page/screen dumps</td><td>Browser −40% tokens; computer use −51%</td></tr>
+    </tbody></table>
+    <div class="blk how"><span class="lbl">What to do</span><span class="pill">Applied to T</span> Treat every extra paragraph, tool and pasted output as something the AI re-reads again and again. Shorter, cleaner context = cheaper and often more focused runs.</div>
+  </div>
+  <div class="quiz" data-q="s4q1" data-answer="1"><div class="qt">🧩 Why does a long chat get expensive?</div><div class="opts">
+    <button class="opt">A) The AI charges per message you type</button>
+    <button class="opt">B) Every new request re-reads the growing history, so cost compounds</button>
+    <button class="opt">C) Long chats disable caching completely</button></div><div class="fb"></div><div class="ex" hidden>History is re-read on every request and grows roughly quadratically with the number of requests.</div></div>
+</section>
+
+<!-- ============ STEP 5 ============ -->
+<section class="step" id="s5" data-grp="🪙 Stage 2 · Token Efficiency" data-nav="5 · Load only what the job needs" data-c="tok" data-emoji="🔎">
+  <div class="hero" data-emoji="🔎"><div class="kicker">Stage 2 · Token Efficiency · Step 5</div><h2>Load only what the job needs</h2><p>Tool Search + stable instructions: stop paying for things you aren't using.</p></div>
+  <div class="card">
+    <h3>🔎 Tool Search (MiniMax §3.2)</h3>
+    <ul>
+      <li>Core file, search and shell tools stay loaded. Extension tools (MCP servers, plugins) are <b>deferred</b> once their schemas exceed <b>27.5k tokens</b> or <b>64 tools</b>; the agent searches for them when needed.</li>
+      <li>With all 162 tools inline, tool schemas were ~<b>60%</b> of input tokens and ~<b>40%</b> of weighted cost.</li>
+      <li>Trade-off: finding a tool takes about one extra request, and requests per session rose 13.3 → 16.8 — yet total input still halved.</li>
+    </ul>
+    <h3>🧊 Keep standing instructions stable (MiniMax §3.4)</h3>
+    <ul>
+      <li>A prefix cache matches only up to the <b>first differing byte</b>. Changing something early in the prompt forces everything after it to be re-processed.</li>
+      <li>MiniMax freezes catalogs per compaction window; mid-window changes arrive as a short trailing notice (140–296 tokens) instead of rewriting the prompt.</li>
+      <li>Without freezing, changing skills on a 150k history added about <b>120k weighted tokens</b>.</li>
+      <li>Skill catalog budget: every skill listed by name, descriptions capped at min(2% of window, 5,000) tokens. From 25 → 2,000 skills the catalog grew only 3.1k → 9.6k tokens.</li>
+    </ul>
+    <div class="blk how"><span class="lbl">What to do</span><span class="pill">Applied to T</span>
+      <ul><li>Use only the skills/connectors a task needs (your skill-router rule already does this).</li>
+      <li>Keep permanent rules short and stable; put changing details in the current message.</li>
+      <li>Store pointers (“see file X”), not raw dumps, in memory.</li></ul></div>
+    <div class="tpl"><span class="lbl">📋 Copyable template — lean task start</span><button class="copy">Copy</button>Task: [what you want]
+Use only: [the 1–2 skills/tools this needs]
+Sources: [file paths or links]
+Done when: [clear check]
+Avoid: [things not to do]
+Put any temporary details here, not in standing rules.</div>
+  </div>
+  <div class="card"><h3>🕵️ Spot the wasteful setup (flip to reveal)</h3><div class="flips">
+    <div class="flip" data-flip="f5a"><div class="inner"><div class="face"><div class="q">Setup A: “Load every connector and all 80 skills, just in case.”</div><div class="hint">Wasteful or lean? Tap 👆</div></div><div class="face back"><div class="q">😵 Wasteful — every loaded definition is re-read on each request, even on turns that never use it.</div></div></div></div>
+    <div class="flip" data-flip="f5b"><div class="inner"><div class="face"><div class="q">Setup B: “For this poster, use only the static-design skills.”</div><div class="hint">Wasteful or lean? Tap 👆</div></div><div class="face back"><div class="q">✅ Lean — only relevant skills are in play; matches your 3-category skill rule.</div></div></div></div>
+  </div></div>
+</section>
+
+<!-- ============ STEP 6 ============ -->
+<section class="step" id="s6" data-grp="🪙 Stage 2 · Token Efficiency" data-nav="6 · Batch, compact, remember" data-c="tok" data-emoji="📦">
+  <div class="hero" data-emoji="📦"><div class="kicker">Stage 2 · Token Efficiency · Step 6</div><h2>Batch, compact, remember</h2><p>Fewer round trips, smaller outputs, and nothing important lost.</p></div>
+  <div class="card">
+    <h3>📦 Programmatic tool calling (MiniMax §3.3)</h3>
+    <p>The model writes a small program that calls several tools, loops and filters; big intermediate outputs stay inside the sandbox and only the result enters history. Example: collecting 25 product records took <b>3 program requests (14 total)</b> vs <b>69 single-step requests (93 total)</b>. A Zulip coding task fell from <b>134 → 64 requests</b>.</p>
+    <h3>🗜️ Compaction + memory (MiniMax §3.5)</h3>
+    <ul>
+      <li>Work is split into isolated task sessions; the coordinator compacts in the background once input passes <b>0.6 × max</b>.</li>
+      <li>Constraints live in a <b>ledger</b> (≤ 500 tokens of active constraints passed to tasks), not in summaries — so rebuilding context doesn't drop them.</li>
+      <li>On a long-conversation test, compacting earlier <b>with retrieval</b> cut main-request cost 28% at unchanged score; <b>turning retrieval off dropped the score from 0.65 to 0.47</b>.</li>
+    </ul>
+    <div class="blk warn"><span class="lbl">Pitfall</span>Summaries lose detail. Anthropic says the same: compacting or starting a new session both lose detail, so save what must persist to memory along the way.</div>
+    <div class="bg-grid">
+      <div class="bg bad"><div class="t">❌ Costly</div>“Check page 1.” … “Now page 2.” … “Now page 3.” … “Now page 4.”<div class="why">Four round trips; the whole conversation is re-read each time.</div></div>
+      <div class="bg good"><div class="t">✅ Batched</div>“Check pages 1–4 in one pass and give me one combined list of issues.”<div class="why">One round trip, one combined answer.</div></div>
+    </div>
+    <div class="tpl"><span class="lbl">📋 Copyable template — continue a long project safely</span><button class="copy">Copy</button>Before we continue, write/update progress/[task].md with:
+- Goal and done-check
+- Decisions and constraints so far (keep these exact)
+- Done / In progress / Next
+Then continue from the first unfinished step.</div>
+  </div>
+  <div class="quiz" data-q="s6q1" data-answer="0"><div class="qt">🧩 Compaction lowered cost, but what kept quality up in MiniMax's test?</div><div class="opts">
+    <button class="opt">A) On-demand retrieval of older details (+ constraints kept in a ledger)</button>
+    <button class="opt">B) Deleting the whole history</button>
+    <button class="opt">C) Using a bigger model</button></div><div class="fb"></div><div class="ex" hidden>With retrieval off, the score fell from 0.65 to 0.47 at the same compaction line.</div></div>
+</section>
+
+<!-- ============ STEP 7 ============ -->
+<section class="step" id="s7" data-grp="👀 Stage 3 · Attention Efficiency" data-nav="7 · Brief once, one thread" data-c="att" data-emoji="👀">
+  <div class="hero" data-emoji="👀"><div class="kicker">Stage 3 · Attention Efficiency · Step 7</div><h2>Brief once, use one thread</h2><p>Your attention is the scarcest resource — protect it.</p></div>
+  <div class="card">
+    <div class="blk why"><span class="lbl">Why this matters</span>MiniMax splits your attention into <b>reading</b>, <b>writing</b>, and <b>recap</b> (re-orienting after switching, polling who's done, relaying between sessions). Recap is pure overhead a better setup can absorb.</div>
+    <h3>🐰 Bunny: one coordinator thread (MiniMax §4.1)</h3>
+    <ul>
+      <li>You talk to <b>one persistent conversation</b>; Bunny splits work into isolated task sessions, tracks them, reviews results and reports back in one place.</li>
+      <li>A persistent <b>constraint ledger</b> stores your corrections, active constraints and open questions; up to 500 tokens of active constraints go to every dispatched task.</li>
+      <li>Results: with 3 concurrent tasks, converted attention fell to <b>0.352×</b> for the Flash coordinator setup (60 vs 171 min); the reduction held across all 45 rate settings tested.</li>
+      <li>Dumping several tasks into <b>one shared session</b> was unreliable: at 3 tasks it <b>more than doubled</b> attention (2.055×) because outputs were concatenated verbosely.</li>
+    </ul>
+    <div class="cmp" data-mode="both"><h4>🔀 Bad vs Good brief — try the toggle</h4>
+      <div class="toggle"><button data-v="bad">❌ Bad only</button><button data-v="good">✅ Good only</button><button class="on" data-v="both">Both</button></div>
+      <div class="bg-grid">
+        <div class="bg bad"><div class="t">❌ Bad</div>“make a promo video”<div class="why">Missing goal, length, format, assets, done-check → several rounds of restating constraints.</div></div>
+        <div class="bg good"><div class="t">✅ Good</div>“Make a 30 s vertical promo for [product]. Goal: [one sentence]. Done when: [checks]. Avoid: [list]. Assets: [folder]. Style refs: [links].”<div class="why">One complete brief; constraints written down once.</div></div>
+      </div></div>
+    <div class="tpl"><span class="lbl">📋 Copyable template — locked brief</span><button class="copy">Copy</button>GOAL: [what success looks like]
+DONE WHEN: [checklist the result must pass]
+AVOID: [things you don't want]
+SOURCES/ASSETS: [paths or links]
+CONSTRAINTS: [brand rules, budget $0, format, length]
+OUTPUT: [format + where to save]
+If something essential is missing, ask me once with all questions together.</div>
+  </div>
+</section>
+
+<!-- ============ STEP 8 ============ -->
+<section class="step" id="s8" data-grp="👀 Stage 3 · Attention Efficiency" data-nav="8 · Fewer interruptions, smart delegation" data-c="att" data-emoji="🔕">
+  <div class="hero" data-emoji="🔕"><div class="kicker">Stage 3 · Attention Efficiency · Step 8</div><h2>Fewer interruptions, smart delegation</h2><p>Interrupt only for decisions only you can make — and delegate only when it's worth it.</p></div>
+  <div class="card">
+    <h3>🔕 Selective interruption (MiniMax §4.1)</h3>
+    <ul>
+      <li>Bunny interrupts only when progress is blocked on a decision <b>only the person can make</b>; other questions wait for the next consolidated report.</li>
+      <li>For browser/computer tasks, escalation is limited to <b>login, payment, and submission</b> (anything irreversible or externally visible: publishing, sending, purchasing, deleting).</li>
+      <li>Up to <b>20 concurrent tasks</b> queue automatically; completions arriving mid-turn are merged into one delivery.</li>
+      <li>Before delivery, results are checked against item-by-item criteria; long replies are trimmed to head + tail with a pointer to the full transcript.</li>
+    </ul>
+    <h3>🤝 The 90/10 rule &amp; when to use one agent (MiniMax §4.4, Anthropic)</h3>
+    <ul>
+      <li>In delegated work, workers use ~<b>90%</b> of tokens; the coordinator uses ~<b>10%</b> but controls constraints, verification and interruptions.</li>
+      <li>Strong coordinator + cheaper workers cut price-weighted cost by <b>55%–77%</b> across 111 tasks. Reversing it (weak coordinator, strong workers) raised cost to <b>1.08×</b> and dropped quality to 0.654.</li>
+      <li>With only <b>one task</b>, a coordinator is pure overhead. Anthropic: “Most agents should start as a single agent, and only split work across multiple agents when the task is broad enough to justify the extra tokens.”</li>
+    </ul>
+    <table><thead><tr><th>Situation</th><th>Best choice</th></tr></thead><tbody>
+      <tr><td>One tightly coupled task</td><td>✅ One agent</td></tr>
+      <tr><td>Small errand</td><td>✅ One agent, no helpers</td></tr>
+      <tr><td>Several independent tasks at once</td><td>One coordinator thread + helpers, if broad enough</td></tr>
+      <tr><td>Judgment-heavy planning + routine execution</td><td>Strong model plans/reviews; cheaper helpers execute</td></tr>
+    </tbody></table>
+    <div class="blk how"><span class="lbl">What to do</span><span class="pill">Applied to T</span> Matches your default: Big Brain alone, and specialist bots only when the scope justifies the extra tokens. Ask for <b>one consolidated report</b>, and require approval only for high-stakes actions.</div>
+  </div>
+  <div class="quiz" data-q="s8q1" data-answer="2"><div class="qt">🧩 Which setup failed in MiniMax's pairing study?</div><div class="opts">
+    <button class="opt">A) Strong coordinator + cheaper workers</button>
+    <button class="opt">B) Strong model working solo on tightly coupled work</button>
+    <button class="opt">C) Weaker coordinator + strong workers</button></div><div class="fb"></div><div class="ex" hidden>The reversed assignment cost 1.08× and dropped quality to 0.654 — judgment belongs at the coordinator.</div></div>
+</section>
+
+<!-- ============ STEP 9 ============ -->
+<section class="step" id="s9" data-grp="♻️ Stage 4 · Leverage Efficiency" data-nav="9 · Package once, prune wisely" data-c="lev" data-emoji="♻️">
+  <div class="hero" data-emoji="♻️"><div class="kicker">Stage 4 · Leverage Efficiency · Step 9</div><h2>Package once, prune wisely</h2><p>Save what worked — but every saved thing has a holding cost.</p></div>
+  <div class="card">
+    <div class="blk why"><span class="lbl">Why this matters</span>A skill, plugin or template is paid for once (build + upkeep) and saves effort on every reuse. Break-even reuses ≈ <b>(build + upkeep) ÷ saving per use</b>. Two enemies: capabilities nobody can <b>find</b> (never reused), and capabilities that add <b>context cost on every request</b>, even when unused.</div>
+    <h3>📦 Holding-cost paradox (MiniMax §5.3)</h3>
+    <p>Declaring 162 MCP tools inline taxes every request by ~46k tokens. Deferring schemas cut the average footprint from ~<b>285 → ~12 tokens per tool</b>, lowering the reuse rate a tool needs to pay for itself about <b>23-fold</b>: in the paper's example, from about 1 in 18 requests to about 1 in 400.</p>
+    <h3>🎬 Case study: shared project surface (MiniMax Video)</h3>
+    <p>In chat-only review, even a small title tweak must be described in words, run on a new turn, and re-checked in a re-exported file. With a shared editable timeline, the person edits the opening title directly, then asks the agent to apply the same style to the other five cards in one reviewable draft.</p>
+    <div class="blk src"><span class="lbl">Honest limit</span>MiniMax does not report measured leverage ratios — savings per reuse are hard to measure fairly.</div>
+    <div class="blk how"><span class="lbl">What to do</span><span class="pill">Applied to T</span>
+      <ul><li>When you fix the same thing twice, save the fix as a rule, skill or template.</li>
+      <li>Keep each skill short and discoverable (clear name + when to use).</li>
+      <li>Prune skills nobody uses — like removing the 13 unused <code>ecc-*</code> skills.</li></ul></div>
+    <div class="tpl"><span class="lbl">📋 Copyable template — turn a repeated fix into a rule</span><button class="copy">Copy</button>We fixed "[problem]" again. Please draft a short reusable rule:
+- When it applies: [trigger]
+- Do: [the fix]
+- Don't: [common mistake]
+- Where to save: [skill / project rule / prompt vault]
+Keep it under 8 lines.</div>
+    <h3>✅ Skill audit checklist</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-ck="lev1"><span>List skills used in the last month</span></label></li>
+      <li><label><input type="checkbox" data-ck="lev2"><span>Mark duplicates/overlaps</span></label></li>
+      <li><label><input type="checkbox" data-ck="lev3"><span>Prune or park unused ones (backup first)</span></label></li>
+      <li><label><input type="checkbox" data-ck="lev4"><span>Save one repeated fix as a reusable rule</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ STEP 10 ============ -->
+<section class="step" id="s10" data-grp="🌙 Stage 5 · Always-On Agents" data-nav="10 · Wake on events, not polling" data-c="on" data-emoji="📥">
+  <div class="hero" data-emoji="📥"><div class="kicker">Stage 5 · Always-On Agents · Step 10</div><h2>Wake on events, not polling</h2><p>Event inbox + timers: the agent runs when something happens or is due.</p></div>
+  <div class="card">
+    <h3>📥 Event inbox (Anthropic)</h3>
+    <p>A durable list every event source writes to, so one worker starts runs <b>without losing or duplicating events</b>. Letting each source call the agent directly risks <b>competing runs</b> and <b>lost events</b> after a crash.</p>
+    <ul>
+      <li>Three parts: a durable list (usually a database table), a handler (usually an HTTP endpoint), and a worker (usually a background service).</li>
+      <li>Replies that continue earlier work resume the existing session; other events start a new one.</li>
+      <li>Best practices: acknowledge quickly (deep checks like prompt-injection screening happen during the run); the inbox is the source of truth; <b>one active worker per inbox</b>; <b>batch</b> pending events (several messages in a row → one reply).</li>
+    </ul>
+    <h3>⏰ Timers (Anthropic)</h3>
+    <ul>
+      <li><b>Follow-up</b>: a deadline the agent sets for itself (e.g., check in on a reply).</li>
+      <li><b>Schedule</b>: a recurring task on a known cadence (e.g., a daily newsletter).</li>
+      <li>Timers live separately from the inbox. A scheduler checks what's due, marks follow-ups done or moves schedules to the next occurrence, then adds an event to the inbox.</li>
+    </ul>
+    <div class="bg-grid">
+      <div class="bg bad"><div class="t">❌ Noisy</div>“Check prices every 5 minutes and tell me.”<div class="why">Constant wake-ups and messages, mostly “no change”.</div></div>
+      <div class="bg good"><div class="t">✅ Event/threshold + quiet</div>“Alert me only when GOOGL ≤ $245 (re-arm at $255); otherwise stay silent.”<div class="why">One run when it matters; silence otherwise.</div></div>
+    </div>
+    <div class="tpl"><span class="lbl">📋 Copyable template — routine brief</span><button class="copy">Copy</button>Set up a routine:
+TRIGGER: [event / threshold / schedule + time zone]
+EACH RUN: [what to check]
+TELL ME ONLY IF: [condition] — otherwise stay silent
+DELIVERY: [digest time / channel]
+NEVER WITHOUT MY APPROVAL: send, post, pay, delete, publish</div>
+  </div>
+</section>
+
+<!-- ============ STEP 11 ============ -->
+<section class="step" id="s11" data-grp="🌙 Stage 5 · Always-On Agents" data-nav="11 · Memory that carries over" data-c="on" data-emoji="🧠">
+  <div class="hero" data-emoji="🧠"><div class="kicker">Stage 5 · Always-On Agents · Step 11</div><h2>Memory that carries over</h2><p>Remember what can't be looked up again — and keep the start-up load lean.</p></div>
+  <div class="card">
+    <blockquote style="margin:6px 0 12px;padding:10px 14px;border-left:5px solid var(--gold);background:var(--gold2);border-radius:8px">Rule of thumb: “memory should only hold what the agent can't look up again.” If it lives in another system, save a <b>pointer</b>. <b>— Anthropic</b></blockquote>
+    <table><thead><tr><th>Memory type</th><th>Holds</th><th>Loaded</th></tr></thead><tbody>
+      <tr><td>📜 User instructions</td><td>Your rules for how the agent behaves</td><td>Start of every run</td></tr>
+      <tr><td>🗒️ User notes</td><td>Role, preferences, corrections</td><td>Index at start; details when needed</td></tr>
+      <tr><td>💬 Past messages</td><td>What it already told you, so it doesn't repeat</td><td>Start of each run</td></tr>
+      <tr><td>📈 Task progress</td><td>What's done and what's left per task</td><td>Index at start; file when needed</td></tr>
+    </tbody></table>
+    <h3>🪟 Inside the context window</h3>
+    <p>Every run starts by loading the system prompt, tool definitions and memory files — a fixed <b>overhead</b> paid on every run. Keep it <b>lean</b> and use <b>prompt caching</b>. Long sessions get compacted or restarted; both lose detail, so persist important things to memory.</p>
+    <p><b>Dreaming</b> (optional): reviews past sessions to curate memories, replacing outdated entries and finding patterns across runs.</p>
+    <div class="tpl"><span class="lbl">📋 Copyable template — memory file starter</span><button class="copy">Copy</button>instructions.md  → my standing rules (short, stable)
+index.md         → one line per notes/progress file + what it covers
+reported.md      → what I've already been told (avoid repeats)
+notes/           → preferences & corrections, one topic per file
+progress/        → one file per ongoing task: done / next / blockers</div>
+    <h3>✅ Memory hygiene checklist</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-ck="mem1"><span>Standing rules are short and stable</span></label></li>
+      <li><label><input type="checkbox" data-ck="mem2"><span>Pointers used instead of copied data</span></label></li>
+      <li><label><input type="checkbox" data-ck="mem3"><span>Ongoing tasks have a progress note</span></label></li>
+      <li><label><input type="checkbox" data-ck="mem4"><span>Outdated notes removed or corrected</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ STEP 12 ============ -->
+<section class="step" id="s12" data-grp="🌙 Stage 5 · Always-On Agents" data-nav="12 · Permissions & safety gates" data-c="on" data-emoji="🔐">
+  <div class="hero" data-emoji="🔐"><div class="kicker">Stage 5 · Always-On Agents · Step 12</div><h2>Permissions &amp; safety gates</h2><p>Unattended + your access = the biggest risk. Gate it.</p></div>
+  <div class="card">
+    <blockquote style="margin:6px 0 12px;padding:10px 14px;border-left:5px solid var(--bad);background:var(--bad2);border-radius:8px">“Permissions are where always-on agents carry the most risk. A run holds the user's access and, by design, operates unattended.” <b>— Anthropic</b></blockquote>
+    <p>For each tool call the agent decides: <b>proceed</b>, <b>block</b>, or <b>wait for approval</b>.</p>
+    <table><thead><tr><th>Component</th><th>How it works</th></tr></thead><tbody>
+      <tr><td>🔑 Credential proxy</td><td>A proxy outside the agent adds credentials to outgoing requests; the agent never handles the real secrets</td></tr>
+      <tr><td>🛡️ Auto mode</td><td>Classifiers review higher-risk actions and block dangerous ones; your review is still needed for the most important decisions</td></tr>
+      <tr><td>⏸️ Deferred tool calls</td><td>The action pauses, the run ends and the session is saved; you answer (e.g., an approval card); your answer returns as an inbox event and the session resumes. Meanwhile other events can be handled</td></tr>
+    </tbody></table>
+    <div class="blk how"><span class="lbl">What to do</span><span class="pill">Applied to T</span> Keep the rule: nothing is sent, posted, paid, deleted or published without your explicit approval. Never paste passwords or keys into prompts.</div>
+    <div class="tpl"><span class="lbl">📋 Copyable template — approval gate</span><button class="copy">Copy</button>You may research, draft and prepare freely.
+Before any action that sends, posts, pays, deletes, publishes or changes an account:
+stop, show me exactly what will happen, and wait for my approval.</div>
+  </div>
+  <div class="quiz" data-q="s12q1" data-answer="1"><div class="qt">🧩 While a deferred tool call waits for your approval, the agent…</div><div class="opts">
+    <button class="opt">A) Is frozen and can't do anything else</button>
+    <button class="opt">B) Can pick up other events; your answer comes back as an inbox event</button>
+    <button class="opt">C) Approves itself after a timeout</button></div><div class="fb"></div><div class="ex" hidden>Anthropic: while the deferred call waits, the worker can pick up other events, so the agent isn't blocked.</div></div>
+</section>
+
+<!-- ============ STEP 13 ============ -->
+<section class="step" id="s13" data-grp="🌙 Stage 5 · Always-On Agents" data-nav="13 · Quiet outbox, clear outcomes" data-c="on" data-emoji="📤">
+  <div class="hero" data-emoji="📤"><div class="kicker">Stage 5 · Always-On Agents · Step 13</div><h2>Quiet outbox, clear outcomes</h2><p>You get the result — not a live stream of every step.</p></div>
+  <div class="card">
+    <p>A run can end in one of three ways:</p>
+    <div class="tiles">
+      <div class="tile" style="--c:#e11d74"><b>📨 Send</b><span>a message to the outbox</span></div>
+      <div class="tile" style="--c:#7c3aed"><b>🤐 Nothing</b><span>decides nothing needs to be sent</span></div>
+      <div class="tile" style="--c:#f59e0b"><b>🙋 Ask</b><span>deferred call requesting permission or input</span></div>
+    </div>
+    <ul>
+      <li>Most agents can use a simple “send” tool. A formal <b>outbox</b> + dispatcher is for <b>pacing</b> messages or <b>recovering from errors</b>.</li>
+      <li>Too many messages = noise; too few = missed things. Anthropic recommends <b>evals</b> to find the balance.</li>
+      <li>“It's better for the agent to <b>start quiet</b> and then earn more of the user's attention over time.”</li>
+    </ul>
+    <h3>🔄 The full cycle</h3>
+    <p>Event/timer → inbox → run (memory + permissions) → write back to memory → outbox → your reply returns as an inbox event, or the agent sets a follow-up timer → sleep.</p>
+    <div class="tpl"><span class="lbl">📋 Copyable template — outcome report</span><button class="copy">Copy</button>Report format:
+1) Outcome in one line
+2) What changed (max 3 bullets)
+3) Needs my decision? [yes/no + the question]
+4) Next step
+If nothing changed and no decision is needed, don't message me.</div>
+  </div>
+  <div class="card"><h3>🕵️ Noisy or quiet? (flip)</h3><div class="flips">
+    <div class="flip" data-flip="f13a"><div class="inner"><div class="face"><div class="q">“Checked inbox. Nothing new. Checked again. Nothing new.”</div><div class="hint">Tap 👆</div></div><div class="face back"><div class="q">📢 Noisy — should be silent when unchanged.</div></div></div></div>
+    <div class="flip" data-flip="f13b"><div class="inner"><div class="face"><div class="q">“Evening digest: 2 items need you — approve the draft? Pay bill by Friday?”</div><div class="hint">Tap 👆</div></div><div class="face back"><div class="q">🔕 Quiet &amp; useful — batched outcome with clear decisions.</div></div></div></div>
+  </div></div>
+</section>
+
+<!-- ============ STEP 14 ============ -->
+<section class="step" id="s14" data-grp="🛠️ Stage 6 · Playbook" data-nav="14 · Playbook for real projects" data-c="play" data-emoji="🛠️">
+  <div class="hero" data-emoji="🛠️"><div class="kicker">Stage 6 · Playbook · Step 14</div><h2>Playbook for real projects</h2><p><span class="pill">Applied to T</span> Turn the ideas into repeatable workflows.</p></div>
+  <div class="card">
+    <h3>🌟 Five daily habits</h3>
+    <ol>
+      <li><b>Brief once, completely</b> — goal, done-check, avoid-list, sources.</li>
+      <li><b>Keep context lean</b> — only needed skills/tools; stable standing rules.</li>
+      <li><b>Batch and delegate on purpose</b> — combine asks; split only when broad enough.</li>
+      <li><b>Verify before “done”</b> — quality gate.</li>
+      <li><b>Save what worked; prune what doesn't earn its place.</b></li>
+    </ol>
+    <div class="cmp" data-mode="both"><h4>🔀 Bad vs Good: fixing output</h4>
+      <div class="toggle"><button data-v="bad">❌ Bad only</button><button data-v="good">✅ Good only</button><button class="on" data-v="both">Both</button></div>
+      <div class="bg-grid">
+        <div class="bg bad"><div class="t">❌ Bad</div>“redo everything, make it better”<div class="why">The AI may rewrite parts that were already good.</div></div>
+        <div class="bg good"><div class="t">✅ Good</div>“Fix only the cut-off title in scene 3; keep everything else unchanged.”<div class="why">One fix per prompt — targeted and safe.</div></div>
+      </div></div>
+    <h3>🌐 Website (Cursor)</h3><ol><li>Lock brief (goal, pages, done-check, avoid-list, security gate).</li><li>Load only brand-website skills.</li><li>Build 2–3 sample sections; verify.</li><li>Full build; run the 14-check security gate on our own site.</li><li>Save repeated fixes as project rules.</li></ol>
+    <h3>🎬 Video</h3><ol><li>Pass the 6-part pre-production gate.</li><li>Draft shots at low resolution; review frames.</li><li>One fix per prompt.</li><li>HD render; video QA checklist.</li><li>Package the working workflow for reuse.</li></ol>
+    <h3>🔎 Research</h3><ol><li>Define the question and what “verified” means.</li><li>Gather primary sources; notes with links.</li><li>Separate facts from claims; flag unverified.</li><li>Deliver a short outcome, not the whole trail.</li></ol>
+    <h3>📅 Daily routines</h3><ol><li>Choose trigger: event, threshold or schedule.</li><li>Quiet rule: silent if nothing changed.</li><li>Define what may be sent and what needs approval.</li><li>Review after a week: too noisy or too quiet?</li></ol>
+  </div>
+  <div class="card"><h3>✅ Master checklist</h3>
+    <h4>Before a big task</h4>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-ck="m1"><span>Goal, done-check and avoid-list stated once</span></label></li>
+      <li><label><input type="checkbox" data-ck="m2"><span>Sources/files pointed to</span></label></li>
+      <li><label><input type="checkbox" data-ck="m3"><span>Only relevant skills/tools in play</span></label></li>
+      <li><label><input type="checkbox" data-ck="m4"><span>Related asks batched</span></label></li>
+      <li><label><input type="checkbox" data-ck="m5"><span>One agent, or broad enough for helpers?</span></label></li>
+    </ul>
+    <h4>Before “done”</h4>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-ck="m6"><span>Checked against the done-check</span></label></li>
+      <li><label><input type="checkbox" data-ck="m7"><span>If a shortcut was used, quality compared with before</span></label></li>
+      <li><label><input type="checkbox" data-ck="m8"><span>Visual work reviewed frame/page by frame</span></label></li>
+    </ul>
+    <h4>After</h4>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-ck="m9"><span>Repeated fix saved as rule/skill/template</span></label></li>
+      <li><label><input type="checkbox" data-ck="m10"><span>Unused skills flagged for pruning</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ STEP 15 ============ -->
+<section class="step" id="s15" data-grp="🛠️ Stage 6 · Playbook" data-nav="15 · Cheat sheet & Trophy room" data-c="play" data-emoji="🏆">
+  <div class="hero" data-emoji="🏆"><div class="kicker">Stage 6 · Playbook · Step 15</div><h2>Cheat sheet &amp; Trophy room</h2><p>Quick reference, troubleshooting, final challenge, and your badges.</p></div>
+  <div class="card"><h3>🏅 Your badges</h3><div class="badges" id="badges"></div><p id="badgenote" style="color:var(--mut);font-size:14px"></p></div>
+  <div class="card"><h3>📌 10 rules cheat sheet</h3>
+    <div class="tiles">
+      <div class="tile" style="--c:#7c3aed"><b>1</b><span>Brief once: goal, done-check, avoid-list</span></div>
+      <div class="tile" style="--c:#ff6b2c"><b>2</b><span>Load only what the task needs</span></div>
+      <div class="tile" style="--c:#ff6b2c"><b>3</b><span>Keep standing instructions stable &amp; short</span></div>
+      <div class="tile" style="--c:#ff6b2c"><b>4</b><span>Batch related asks</span></div>
+      <div class="tile" style="--c:#0891b2"><b>5</b><span>Save constraints &amp; progress outside the chat</span></div>
+      <div class="tile" style="--c:#e11d74"><b>6</b><span>Wake on events/timers, not polling</span></div>
+      <div class="tile" style="--c:#e11d74"><b>7</b><span>Report outcomes, not every step; start quiet</span></div>
+      <div class="tile" style="--c:#e11d74"><b>8</b><span>Approval for high-stakes actions</span></div>
+      <div class="tile" style="--c:#7c3aed"><b>9</b><span>Judge savings only if quality holds</span></div>
+      <div class="tile" style="--c:#65a30d"><b>10</b><span>Package repeated work; prune unused packages</span></div>
+    </div>
+  </div>
+  <div class="card"><h3>🧯 Troubleshooting map</h3>
+    <table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+      <tr><td>Usage runs out fast</td><td>Bloated context, too many tools/skills, many small round trips</td><td>Lean brief, fewer tools, batch asks, fresh session with progress notes</td></tr>
+      <tr><td>Agent forgets earlier constraints</td><td>Long session compacted/restarted without saved constraints</td><td>Keep a constraints/progress file</td></tr>
+      <tr><td>Too many notifications</td><td>Polling, per-step updates</td><td>Event/threshold triggers, digests, “silent if unchanged”</td></tr>
+      <tr><td>Agent did something risky</td><td>No approval gate</td><td>Require approval for send/post/pay/delete/publish</td></tr>
+      <tr><td>Cheaper but worse output</td><td>Saving without quality check</td><td>Apply the quality gate</td></tr>
+      <tr><td>Skills piling up</td><td>No pruning</td><td>Audit reuse; prune or defer unused skills</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card"><h3>🏁 Final challenge</h3>
+    <div class="quiz" data-q="fq1" data-answer="1"><div class="qt">1. Which is NOT one of Anthropic's five always-on primitives?</div><div class="opts"><button class="opt">A) Timers</button><button class="opt">B) Leaderboard</button><button class="opt">C) Outbox</button></div><div class="fb"></div><div class="ex" hidden>The five are event inbox, timers, memory, permissions, outbox.</div></div>
+    <div class="quiz" data-q="fq2" data-answer="0"><div class="qt">2. MiniMax's three efficiency layers are…</div><div class="opts"><button class="opt">A) Token, Attention, Leverage</button><button class="opt">B) Speed, Accuracy, Cost</button><button class="opt">C) Input, Output, Cache</button></div><div class="fb"></div><div class="ex" hidden>Token (machine), Attention (human), Leverage (reusable capability).</div></div>
+    <div class="quiz" data-q="fq3" data-answer="2"><div class="qt">3. Best default for a small, single task?</div><div class="opts"><button class="opt">A) Five helper bots</button><button class="opt">B) A coordinator plus workers</button><button class="opt">C) One agent</button></div><div class="fb"></div><div class="ex" hidden>Coordinator overhead is pure cost at one task; start single.</div></div>
+    <div class="quiz" data-q="fq4" data-answer="0"><div class="qt">4. Anthropic recommends an agent should…</div><div class="opts"><button class="opt">A) Start quiet and earn more attention over time</button><button class="opt">B) Report every step live</button><button class="opt">C) Message hourly</button></div><div class="fb"></div><div class="ex" hidden>Start quiet, then earn attention.</div></div>
+  </div>
+  <div class="card"><h3>🔁 Start over</h3><p>Want to replay? This clears saved progress, XP, checklists and quiz answers in this browser.</p><button class="btn ghost" id="reset">Reset my progress</button></div>
+</section>
+
+<div id="nores">No steps match your search.</div>
+<div class="stepnav" id="stepnav">
+  <button class="btn ghost" id="prev">◀ Previous</button>
+  <div class="dots" id="dots"></div>
+  <button class="btn donebtn" id="complete">✅ Complete step · +20 XP</button>
+  <button class="btn" id="next">Next ▶</button>
+</div>
+</main>
+<div id="toast"></div>
+<script>
+
+(function(){
+var P='aim_mastery_';
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(P+k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}
+var steps=[].slice.call(document.querySelectorAll('.step'));
+var done=load('done',{}), chk=load('chk',{}), quiz=load('quiz',{}), flips=load('flips',{});
+var cur=Math.min(Math.max(load('cur',0),0),steps.length-1);
+var colors={tok:'var(--tok)',att:'var(--att)',lev:'var(--lev)',on:'var(--on)',play:'var(--play)'};
+var side=document.getElementById('side');
+var prog=document.createElement('div');prog.className='prog';side.appendChild(prog);
+var lastGrp='';
+steps.forEach(function(s,i){
+  var g=s.getAttribute('data-grp');
+  if(g!==lastGrp){var d=document.createElement('div');d.className='grp';d.textContent=g;side.appendChild(d);lastGrp=g}
+  var b=document.createElement('button');b.className='navitem';b.setAttribute('data-i',i);
+  b.style.setProperty('--c',colors[s.getAttribute('data-c')]);
+  b.innerHTML='<span class="num"><span>'+(i)+'</span></span><span class="t"></span>';
+  b.querySelector('.t').textContent=s.getAttribute('data-nav');
+  b.addEventListener('click',function(){go(i);side.classList.remove('open')});
+  side.appendChild(b);
+  s.style.setProperty('--c',colors[s.getAttribute('data-c')]);
+});
+var dots=document.getElementById('dots');
+steps.forEach(function(s,i){var d=document.createElement('i');d.title=s.getAttribute('data-nav');d.addEventListener('click',function(){go(i)});dots.appendChild(d)});
+
+function go(i){
+  cur=Math.min(Math.max(i,0),steps.length-1);save('cur',cur);
+  steps.forEach(function(s,k){s.classList.toggle('show',k===cur)});
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').textContent=cur===steps.length-1?'🏁 Finish':'Next ▶';
+  document.getElementById('next').style.visibility=cur===steps.length-1?'hidden':'visible';
+  paint();window.scrollTo({top:0,behavior:'smooth'});
+}
+function xpCalc(){
+  var xp=0;
+  steps.forEach(function(s){if(done[s.id])xp+=20});
+  Object.keys(chk).forEach(function(k){if(chk[k])xp+=5});
+  Object.keys(quiz).forEach(function(k){if(quiz[k])xp+=10});
+  Object.keys(flips).forEach(function(k){if(flips[k])xp+=3});
+  return xp;
+}
+var levels=[[0,'Rookie'],[60,'Explorer'],[140,'Optimizer'],[230,'Coordinator'],[320,'Architect'],[420,'AI Master 🏆']];
+function stageDone(ids){return ids.every(function(id){return done[id]})}
+var badges=[
+ {em:'🧭',name:'Map Maker',desc:'Finish Foundations (steps 1–3)',ok:function(){return stageDone(['s1','s2','s3'])}},
+ {em:'🪙',name:'Token Saver',desc:'Finish Token steps 4–6',ok:function(){return stageDone(['s4','s5','s6'])}},
+ {em:'👀',name:'Focus Keeper',desc:'Finish Attention steps 7–8',ok:function(){return stageDone(['s7','s8'])}},
+ {em:'♻️',name:'Reuse Builder',desc:'Finish Leverage step 9',ok:function(){return stageDone(['s9'])}},
+ {em:'🌙',name:'Always-On Pro',desc:'Finish Always-On steps 10–13',ok:function(){return stageDone(['s10','s11','s12','s13'])}},
+ {em:'🛠️',name:'Playbook Pro',desc:'Finish Playbook step 14',ok:function(){return stageDone(['s14'])}},
+ {em:'🃏',name:'Card Flipper',desc:'Flip all 7 cards',ok:function(){return document.querySelectorAll('.flip').length>0&&Object.keys(flips).filter(function(k){return flips[k]}).length>=document.querySelectorAll('.flip').length}},
+ {em:'🧩',name:'Quiz Whiz',desc:'Answer all quizzes correctly',ok:function(){var q=document.querySelectorAll('.quiz').length;return q>0&&Object.keys(quiz).filter(function(k){return quiz[k]}).length>=q}},
+ {em:'✅',name:'Checklist Hero',desc:'Tick every checklist item',ok:function(){var c=document.querySelectorAll('input[data-ck]').length;return c>0&&Object.keys(chk).filter(function(k){return chk[k]}).length>=c}},
+ {em:'🏆',name:'AI Master',desc:'Complete every step',ok:function(){return steps.every(function(s){return done[s.id]})}}
+];
+var prevBadges=load('badges',{});
+function paint(){
+  var n=steps.filter(function(s){return done[s.id]}).length;
+  prog.textContent='Completed: '+n+' / '+steps.length+' steps';
+  document.getElementById('bar').style.width=(100*n/steps.length)+'%';
+  [].forEach.call(side.querySelectorAll('.navitem'),function(b){var i=+b.getAttribute('data-i');b.classList.toggle('act',i===cur);b.classList.toggle('done',!!done[steps[i].id])});
+  [].forEach.call(dots.children,function(d,i){d.classList.toggle('cur',i===cur);d.classList.toggle('done',!!done[steps[i].id])});
+  var cb=document.getElementById('complete');var isd=!!done[steps[cur].id];
+  cb.classList.toggle('isdone',isd);cb.textContent=isd?'✔ Completed (click to undo)':'✅ Complete step · +20 XP';
+  var xp=xpCalc();document.getElementById('xp').textContent=xp;
+  var li=0;levels.forEach(function(l,k){if(xp>=l[0])li=k});
+  document.getElementById('lvl').textContent='Lv '+(li+1);document.getElementById('lvlname').textContent=levels[li][1];
+  var box=document.getElementById('badges');
+  if(box){box.innerHTML='';var got=0;
+    badges.forEach(function(b){var ok=b.ok();if(ok)got++;var d=document.createElement('div');d.className='badge'+(ok?' got':'');
+      d.innerHTML='<span class="em"></span><b></b><span class="dsc"></span>';d.querySelector('.em').textContent=b.em;d.querySelector('b').textContent=b.name;d.querySelector('.dsc').textContent=b.desc;box.appendChild(d)});
+    document.getElementById('badgenote').textContent=got+' / '+badges.length+' badges unlocked';
+  }
+  var newly=[];badges.forEach(function(b){var ok=b.ok();if(ok&&!prevBadges[b.name])newly.push(b);if(ok)prevBadges[b.name]=true;else delete prevBadges[b.name]});
+  save('badges',prevBadges);
+  if(newly.length){toast('🏅 Badge unlocked: '+newly.map(function(b){return b.em+' '+b.name}).join(', '));confetti(60)}
+}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('show')},2200)}
+function confetti(n){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cols=['#ff6b2c','#f5b400','#65a30d','#0891b2','#e11d74','#7c3aed'];
+  for(var k=0;k<n;k++){var c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[k%cols.length];c.style.animationDuration=(1.6+Math.random()*1.4)+'s';c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);(function(el){setTimeout(function(){el.remove()},3200)})(c)}
+}
+document.getElementById('complete').addEventListener('click',function(){
+  var id=steps[cur].id;
+  if(done[id]){delete done[id]}else{done[id]=true;toast('✅ Step complete! +20 XP');if(steps.every(function(s){return done[s.id]}))confetti(120)}
+  save('done',done);paint();
+});
+document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);
+  if(e.key==='/'){e.preventDefault();document.getElementById('search').focus()}
+});
+/* checklists */
+[].forEach.call(document.querySelectorAll('input[data-ck]'),function(i){
+  var k=i.getAttribute('data-ck');i.checked=!!chk[k];
+  i.addEventListener('change',function(){chk[k]=i.checked;if(!i.checked)delete chk[k];save('chk',chk);if(i.checked)toast('+5 XP ✅');paint()});
+});
+/* quiz */
+[].forEach.call(document.querySelectorAll('.quiz'),function(q){
+  var k=q.getAttribute('data-q'),ans=+q.getAttribute('data-answer'),opts=[].slice.call(q.querySelectorAll('.opt')),fb=q.querySelector('.fb'),ex=q.querySelector('.ex').textContent;
+  function mark(){opts[ans].classList.add('right');fb.textContent='🎉 Correct! +10 XP — '+ex}
+  if(quiz[k])mark();
+  opts.forEach(function(o,i){o.addEventListener('click',function(){
+    if(quiz[k])return;
+    if(i===ans){quiz[k]=true;save('quiz',quiz);mark();paint()}
+    else{o.classList.add('wrong');fb.textContent='🤔 Not quite — try again!';setTimeout(function(){o.classList.remove('wrong')},600)}
+  })});
+});
+/* flips */
+[].forEach.call(document.querySelectorAll('.flip'),function(f){
+  var k=f.getAttribute('data-flip');if(flips[k])f.classList.add('seen');
+  f.addEventListener('click',function(){f.classList.toggle('flipped');if(!flips[k]){flips[k]=true;save('flips',flips);paint()}});
+});
+/* comparer */
+[].forEach.call(document.querySelectorAll('.cmp'),function(c){
+  [].forEach.call(c.querySelectorAll('.toggle button'),function(b){b.addEventListener('click',function(){
+    [].forEach.call(c.querySelectorAll('.toggle button'),function(x){x.classList.remove('on')});b.classList.add('on');c.setAttribute('data-mode',b.getAttribute('data-v'))})});
+});
+/* copy */
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}
+function selectTpl(tpl){try{var r=document.createRange();r.selectNodeContents(tpl);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r)}catch(e){}}
+[].forEach.call(document.querySelectorAll('.copy'),function(b){
+  b.addEventListener('click',function(){
+    var tpl=b.parentNode,clone=tpl.cloneNode(true);[].forEach.call(clone.querySelectorAll('.copy,.lbl'),function(x){x.remove()});
+    var text=clone.textContent.trim();
+    function ok(){b.classList.add('ok');b.textContent='Copied! 🎉';toast('📋 Copied to clipboard');setTimeout(function(){b.classList.remove('ok');b.textContent='Copy'},1600)}
+    function manual(){selectTpl(tpl);toast('Text selected — press Ctrl+C (⌘C) to copy')}
+    if(fallbackCopy(text)){ok();return}
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,manual)}
+    else manual();
+  });
+});
+/* theme */
+var root=document.documentElement;
+var th=load('theme',null)||'light';
+function setTheme(t){root.setAttribute('data-theme',t);save('theme',t);document.getElementById('theme').textContent=t==='dark'?'☀️':'🌙'}
+setTheme(th);
+document.getElementById('theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+document.getElementById('menu').addEventListener('click',function(){side.classList.toggle('open')});
+/* search: filter sidebar steps, jump to first match */
+var inp=document.getElementById('search');
+inp.addEventListener('input',function(){
+  var q=inp.value.trim().toLowerCase(),shown=0,first=-1;
+  steps.forEach(function(s,i){var hit=!q||s.textContent.toLowerCase().indexOf(q)>-1||s.getAttribute('data-nav').toLowerCase().indexOf(q)>-1;
+    side.querySelector('.navitem[data-i="'+i+'"]').classList.toggle('hide',!hit);if(hit){shown++;if(first<0)first=i}});
+  [].forEach.call(side.querySelectorAll('.grp'),function(g){var n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('grp')){if(n.classList.contains('navitem')&&!n.classList.contains('hide'))any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+  document.getElementById('nores').style.display=shown?'none':'block';
+  if(q&&first>=0&&steps[first].textContent.toLowerCase().indexOf(q)>-1){ if(!steps[cur].textContent.toLowerCase().includes(q)) {cur=first;steps.forEach(function(s,k){s.classList.toggle('show',k===cur)});save('cur',cur);paint();} }
+});
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var q=inp.value.trim().toLowerCase();if(!q)return;for(var i=0;i<steps.length;i++){if(steps[i].textContent.toLowerCase().indexOf(q)>-1){go(i);break}}inp.blur()}});
+/* reset */
+var rb=document.getElementById('reset');
+rb.addEventListener('click',function(){
+  if(!confirm('Reset all progress, XP, checklists and quizzes?'))return;
+  ['done','chk','quiz','flips','cur','badges'].forEach(function(k){try{localStorage.removeItem(P+k)}catch(e){}});
+  location.reload();
+});
+go(cur);
+})();
+</script><a id="pwa-all-guides" href="./" aria-label="Back to all study guides">← All Guides</a>
+<style>
+#pwa-all-guides{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:35;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#7c3a06;background:rgba(255,250,243,.95);border:1px solid #e6d3bf;border-radius:999px;padding:7px 11px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.14);opacity:.92}
+#pwa-all-guides:hover,#pwa-all-guides:focus-visible{opacity:1}
+@media (prefers-color-scheme:dark){#pwa-all-guides{color:#f6d7b0;background:rgba(40,32,26,.95);border-color:#5a4638}}
+@media print{#pwa-all-guides{display:none}}
+</style>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
+</body></html>
