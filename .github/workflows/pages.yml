@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # verify-pwa --check-bump needs HEAD~1
       - name: Build site (decode PNG icons)
         run: |
           mkdir -p _site
@@ -26,6 +28,12 @@ jobs:
           base64 -d assets-src/icon-512.png.b64 > _site/icon-512.png
           sha256sum _site/icon-192.png _site/icon-512.png
           ls -la _site
+      - name: Verify PWA offline cache (pass/fail gate)
+        run: |
+          # Icons live as base64 in assets-src; decode them so local icon references resolve.
+          base64 -d assets-src/icon-192.png.b64 > icon-192.png
+          base64 -d assets-src/icon-512.png.b64 > icon-512.png
+          node verify-pwa.mjs --check-bump
       - uses: actions/configure-pages@v5
         with:
           enablement: true
