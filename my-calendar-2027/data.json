@@ -1,0 +1,1529 @@
+{
+ "year": 2027,
+ "title": "跑马日历 2027",
+ "source": {
+  "calendar": "https://kalendarmalaysia.com/zh/calendar/2027/",
+  "publicHolidays": "https://kalendarmalaysia.com/zh/public-holidays/2027/",
+  "schoolHolidays": "https://kalendarmalaysia.com/zh/school-holidays/2027/",
+  "observances": "https://kalendarmalaysia.com/zh/observances/2027/",
+  "extracted": "2026-12-30"
+ },
+ "states": [
+  {
+   "id": "johor",
+   "zh": "柔佛",
+   "en": "Johor"
+  },
+  {
+   "id": "kedah",
+   "zh": "吉打",
+   "en": "Kedah"
+  },
+  {
+   "id": "kelantan",
+   "zh": "吉兰丹",
+   "en": "Kelantan"
+  },
+  {
+   "id": "melaka",
+   "zh": "马六甲",
+   "en": "Melaka"
+  },
+  {
+   "id": "negeri-sembilan",
+   "zh": "森美兰",
+   "en": "Negeri Sembilan"
+  },
+  {
+   "id": "pahang",
+   "zh": "彭亨",
+   "en": "Pahang"
+  },
+  {
+   "id": "penang",
+   "zh": "槟城",
+   "en": "Penang"
+  },
+  {
+   "id": "perak",
+   "zh": "霹雳",
+   "en": "Perak"
+  },
+  {
+   "id": "perlis",
+   "zh": "玻璃市",
+   "en": "Perlis"
+  },
+  {
+   "id": "sabah",
+   "zh": "沙巴",
+   "en": "Sabah"
+  },
+  {
+   "id": "sarawak",
+   "zh": "砂拉越",
+   "en": "Sarawak"
+  },
+  {
+   "id": "selangor",
+   "zh": "雪兰莪",
+   "en": "Selangor"
+  },
+  {
+   "id": "terengganu",
+   "zh": "登嘉楼",
+   "en": "Terengganu"
+  },
+  {
+   "id": "kuala-lumpur",
+   "zh": "吉隆坡",
+   "en": "Kuala Lumpur"
+  },
+  {
+   "id": "labuan",
+   "zh": "纳闽",
+   "en": "Labuan"
+  },
+  {
+   "id": "putrajaya",
+   "zh": "布城",
+   "en": "Putrajaya"
+  }
+ ],
+ "schoolGroups": {
+  "A": {
+   "labelZh": "A组（Kumpulan A）",
+   "statesZh": "吉打、吉兰丹和登嘉楼",
+   "states": [
+    "kedah",
+    "kelantan",
+    "terengganu"
+   ]
+  },
+  "B": {
+   "labelZh": "B组（Kumpulan B）",
+   "statesZh": "柔佛、马六甲、森美兰、彭亨、霹雳、玻璃市、槟城、沙巴、砂拉越、雪兰莪，以及吉隆坡、纳闽和布城",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  }
+ },
+ "publicHolidays": [
+  {
+   "date": "2027-01-01",
+   "dayZh": "星期五",
+   "nameZh": "新年元旦",
+   "nameEn": "New Year",
+   "nameMs": "Tahun Baru",
+   "scopeZh": "全国（柔佛、吉打、吉兰丹、玻璃市和登嘉楼除外）",
+   "states": [
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "perlis",
+    "terengganu"
+   ],
+   "slug": "new-year"
+  },
+  {
+   "date": "2027-01-06",
+   "dayZh": "星期三",
+   "nameZh": "夜行登霄",
+   "nameEn": "Israk & Mikraj",
+   "nameMs": "Israk dan Mikraj",
+   "scopeZh": "吉打、森美兰、玻璃市和登嘉楼",
+   "states": [
+    "kedah",
+    "negeri-sembilan",
+    "perlis",
+    "terengganu"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "israk-mikraj"
+  },
+  {
+   "date": "2027-01-14",
+   "dayZh": "星期四",
+   "nameZh": "森美兰元首诞辰",
+   "nameEn": "YDPB Negeri Sembilan's Birthday",
+   "nameMs": "Hari Keputeraan YDPB Negeri Sembilan",
+   "scopeZh": "森美兰",
+   "states": [
+    "negeri-sembilan"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "ydpb-negeri-sembilan-s-birthday"
+  },
+  {
+   "date": "2027-01-22",
+   "dayZh": "星期五",
+   "nameZh": "大宝森节",
+   "nameEn": "Thaipusam",
+   "nameMs": "Thaipusam",
+   "scopeZh": "柔佛、吉隆坡、森美兰、槟城、霹雳、布城和雪兰莪",
+   "states": [
+    "johor",
+    "kuala-lumpur",
+    "negeri-sembilan",
+    "penang",
+    "perak",
+    "putrajaya",
+    "selangor"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "thaipusam"
+  },
+  {
+   "date": "2027-02-01",
+   "dayZh": "星期一",
+   "nameZh": "联邦直辖区日",
+   "nameEn": "Federal Territory Day",
+   "nameMs": "Hari Wilayah Persekutuan",
+   "scopeZh": "吉隆坡、纳闽和布城",
+   "states": [
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "federal-territory-day"
+  },
+  {
+   "date": "2027-02-06",
+   "dayZh": "星期六",
+   "nameZh": "农历新年",
+   "nameEn": "Chinese New Year",
+   "nameMs": "Tahun Baru Cina",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "chinese-new-year"
+  },
+  {
+   "date": "2027-02-07",
+   "dayZh": "星期日",
+   "nameZh": "农历新年第二天",
+   "nameEn": "Chinese New Year",
+   "nameMs": "Tahun Baru Cina (hari kedua)",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "chinese-new-year"
+  },
+  {
+   "date": "2027-02-08",
+   "dayZh": "星期一",
+   "nameZh": "斋戒月首日",
+   "nameEn": "Awal Ramadan",
+   "nameMs": "Awal Ramadan",
+   "scopeZh": "柔佛、吉打",
+   "states": [
+    "johor",
+    "kedah"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "awal-ramadan"
+  },
+  {
+   "date": "2027-02-20",
+   "dayZh": "星期六",
+   "nameZh": "宣布独立日",
+   "nameEn": "Independence Declaration Day",
+   "nameMs": "Hari Pengisytiharan Kemerdekaan",
+   "scopeZh": "马六甲",
+   "states": [
+    "melaka"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "independence-declaration-day"
+  },
+  {
+   "date": "2027-02-24",
+   "dayZh": "星期三",
+   "nameZh": "可兰经降世日",
+   "nameEn": "Hari Nuzul Al-Quran",
+   "nameMs": "Hari Nuzul Al-Quran",
+   "scopeZh": "全国（柔佛、吉打、马六甲、森美兰、沙巴和砂拉越除外）",
+   "states": [
+    "kelantan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [
+    "johor",
+    "kedah",
+    "melaka",
+    "negeri-sembilan",
+    "sabah",
+    "sarawak"
+   ],
+   "slug": "hari-nuzul-al-quran"
+  },
+  {
+   "date": "2027-03-04",
+   "dayZh": "星期四",
+   "nameZh": "登嘉楼苏丹登基日",
+   "nameEn": "Sultan of Terengganu's Installation Day",
+   "nameMs": "Hari Pertabalan Sultan Terengganu",
+   "scopeZh": "登嘉楼",
+   "states": [
+    "terengganu"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-terengganu-s-installation-day"
+  },
+  {
+   "date": "2027-03-10",
+   "dayZh": "星期三",
+   "nameZh": "开斋节",
+   "nameEn": "Hari Raya Aidilfitri",
+   "nameMs": "Hari Raya Aidilfitri",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "hari-raya-aidilfitri"
+  },
+  {
+   "date": "2027-03-11",
+   "dayZh": "星期四",
+   "nameZh": "开斋节第二天",
+   "nameEn": "Hari Raya Aidilfitri",
+   "nameMs": "Hari Raya Aidilfitri (hari kedua)",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "hari-raya-aidilfitri"
+  },
+  {
+   "date": "2027-03-12",
+   "dayZh": "星期五",
+   "nameZh": "开斋节",
+   "nameEn": "Hari Raya Aidilfitri",
+   "nameMs": "Hari Raya Aidilfitri",
+   "scopeZh": "马六甲",
+   "states": [
+    "melaka"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "hari-raya-aidilfitri"
+  },
+  {
+   "date": "2027-03-23",
+   "dayZh": "星期二",
+   "nameZh": "柔佛苏丹诞辰",
+   "nameEn": "Sultan of Johor's Birthday",
+   "nameMs": "Hari Keputeraan Sultan Johor",
+   "scopeZh": "柔佛",
+   "states": [
+    "johor"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-johor-s-birthday"
+  },
+  {
+   "date": "2027-03-26",
+   "dayZh": "星期五",
+   "nameZh": "耶稣受难日",
+   "nameEn": "Good Friday",
+   "nameMs": "Good Friday",
+   "scopeZh": "沙巴和砂拉越",
+   "states": [
+    "sabah",
+    "sarawak"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "good-friday"
+  },
+  {
+   "date": "2027-03-30",
+   "dayZh": "星期二",
+   "nameZh": "沙巴元首诞辰",
+   "nameEn": "Sabah Governor's Birthday",
+   "nameMs": "Hari Jadi TYT Sabah",
+   "scopeZh": "沙巴",
+   "states": [
+    "sabah"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sabah-governor-s-birthday"
+  },
+  {
+   "date": "2027-04-26",
+   "dayZh": "星期一",
+   "nameZh": "登嘉楼苏丹诞辰",
+   "nameEn": "Sultan of Terengganu's Birthday",
+   "nameMs": "Hari Keputeraan Sultan Terengganu",
+   "scopeZh": "登嘉楼",
+   "states": [
+    "terengganu"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-terengganu-s-birthday"
+  },
+  {
+   "date": "2027-05-01",
+   "dayZh": "星期六",
+   "nameZh": "劳动节",
+   "nameEn": "Labour Day",
+   "nameMs": "Hari Pekerja",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "labour-day"
+  },
+  {
+   "date": "2027-05-16",
+   "dayZh": "星期日",
+   "nameZh": "阿拉法特日",
+   "nameEn": "Hari Arafah",
+   "nameMs": "Hari Arafah",
+   "scopeZh": "登嘉楼和吉兰丹",
+   "states": [
+    "terengganu",
+    "kelantan"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "hari-arafah"
+  },
+  {
+   "date": "2027-05-17",
+   "dayZh": "星期一",
+   "nameZh": "哈芝节",
+   "nameEn": "Hari Raya Haji",
+   "nameMs": "Hari Raya Haji",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "hari-raya-haji"
+  },
+  {
+   "date": "2027-05-17",
+   "dayZh": "星期一",
+   "nameZh": "玻璃市拉惹诞辰",
+   "nameEn": "Raja Perlis' Birthday",
+   "nameMs": "Hari Keputeraan Raja Perlis",
+   "scopeZh": "玻璃市",
+   "states": [
+    "perlis"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "raja-perlis-birthday"
+  },
+  {
+   "date": "2027-05-18",
+   "dayZh": "星期二",
+   "nameZh": "哈芝节第二天",
+   "nameEn": "Hari Raya Haji",
+   "nameMs": "Hari Raya Haji (hari kedua)",
+   "scopeZh": "吉打、吉兰丹、玻璃市和登嘉楼",
+   "states": [
+    "kedah",
+    "kelantan",
+    "perlis",
+    "terengganu"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "hari-raya-haji"
+  },
+  {
+   "date": "2027-05-20",
+   "dayZh": "星期四",
+   "nameZh": "卫塞节",
+   "nameEn": "Wesak Day",
+   "nameMs": "Hari Wesak",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "wesak-day"
+  },
+  {
+   "date": "2027-05-22",
+   "dayZh": "星期六",
+   "nameZh": "彭亨祭祀日",
+   "nameEn": "Hari Hol Pahang",
+   "nameMs": "Hari Hol Pahang",
+   "scopeZh": "彭亨",
+   "states": [
+    "pahang"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "hari-hol-pahang"
+  },
+  {
+   "date": "2027-05-30",
+   "dayZh": "星期日",
+   "nameZh": "丰收节",
+   "nameEn": "Harvest Festival",
+   "nameMs": "Pesta Kaamatan",
+   "scopeZh": "沙巴和纳闽",
+   "states": [
+    "sabah",
+    "labuan"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "harvest-festival"
+  },
+  {
+   "date": "2027-05-31",
+   "dayZh": "星期一",
+   "nameZh": "丰收节",
+   "nameEn": "Harvest Festival",
+   "nameMs": "Pesta Kaamatan",
+   "scopeZh": "沙巴和纳闽",
+   "states": [
+    "sabah",
+    "labuan"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "harvest-festival"
+  },
+  {
+   "date": "2027-06-01",
+   "dayZh": "星期二",
+   "nameZh": "达雅节",
+   "nameEn": "Gawai Dayak Festival",
+   "nameMs": "Pesta Gawai Dayak",
+   "scopeZh": "砂拉越",
+   "states": [
+    "sarawak"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "gawai-dayak-festival"
+  },
+  {
+   "date": "2027-06-02",
+   "dayZh": "星期三",
+   "nameZh": "达雅节",
+   "nameEn": "Gawai Dayak Festival",
+   "nameMs": "Pesta Gawai Dayak",
+   "scopeZh": "砂拉越",
+   "states": [
+    "sarawak"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "gawai-dayak-festival"
+  },
+  {
+   "date": "2027-06-06",
+   "dayZh": "星期日",
+   "nameZh": "回历元旦",
+   "nameEn": "Awal Muharram",
+   "nameMs": "Awal Muharram",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "awal-muharram"
+  },
+  {
+   "date": "2027-06-07",
+   "dayZh": "星期一",
+   "nameZh": "最高元首诞辰",
+   "nameEn": "Agong's Birthday",
+   "nameMs": "Hari Keputeraan Yang di-Pertuan Agong",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "agong-birthday"
+  },
+  {
+   "date": "2027-06-20",
+   "dayZh": "星期日",
+   "nameZh": "吉打苏丹诞辰",
+   "nameEn": "Sultan of Kedah's Birthday",
+   "nameMs": "Hari Keputeraan Sultan Kedah",
+   "scopeZh": "吉打",
+   "states": [
+    "kedah"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-kedah-s-birthday"
+  },
+  {
+   "date": "2027-07-07",
+   "dayZh": "星期三",
+   "nameZh": "乔治市世界遗产日",
+   "nameEn": "Georgetown World Heritage City Day",
+   "nameMs": "Hari Bandar Warisan Dunia Georgetown",
+   "scopeZh": "槟城",
+   "states": [
+    "penang"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "georgetown-world-heritage-city-day"
+  },
+  {
+   "date": "2027-07-10",
+   "dayZh": "星期六",
+   "nameZh": "槟城元首诞辰",
+   "nameEn": "Penang Governor's Birthday",
+   "nameMs": "Hari Jadi TYT Pulau Pinang",
+   "scopeZh": "槟城",
+   "states": [
+    "penang"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "penang-governor-s-birthday"
+  },
+  {
+   "date": "2027-07-11",
+   "dayZh": "星期日",
+   "nameZh": "柔佛已故苏丹忌日",
+   "nameEn": "Hari Hol Almarhum Sultan Iskandar",
+   "nameMs": "Hari Hol Almarhum Sultan Iskandar",
+   "scopeZh": "柔佛",
+   "states": [
+    "johor"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "hari-hol-almarhum-sultan-iskandar"
+  },
+  {
+   "date": "2027-07-22",
+   "dayZh": "星期四",
+   "nameZh": "砂拉越日",
+   "nameEn": "Sarawak Day",
+   "nameMs": "Hari Sarawak",
+   "scopeZh": "砂拉越",
+   "states": [
+    "sarawak"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sarawak-day"
+  },
+  {
+   "date": "2027-07-30",
+   "dayZh": "星期五",
+   "nameZh": "彭亨苏丹诞辰",
+   "nameEn": "Sultan of Pahang's Birthday",
+   "nameMs": "Hari Keputeraan Sultan Pahang",
+   "scopeZh": "彭亨",
+   "states": [
+    "pahang"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-pahang-s-birthday"
+  },
+  {
+   "date": "2027-08-15",
+   "dayZh": "星期日",
+   "nameZh": "先知穆罕默德诞辰",
+   "nameEn": "Maulidur Rasul",
+   "nameMs": "Maulidur Rasul",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "maulidur-rasul"
+  },
+  {
+   "date": "2027-08-24",
+   "dayZh": "星期二",
+   "nameZh": "马六甲元首诞辰",
+   "nameEn": "Melaka Governor's Birthday",
+   "nameMs": "Hari Jadi TYT Melaka",
+   "scopeZh": "马六甲",
+   "states": [
+    "melaka"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "melaka-governor-s-birthday"
+  },
+  {
+   "date": "2027-08-31",
+   "dayZh": "星期二",
+   "nameZh": "国庆日",
+   "nameEn": "Merdeka Day",
+   "nameMs": "Hari Merdeka",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "merdeka-day"
+  },
+  {
+   "date": "2027-09-16",
+   "dayZh": "星期四",
+   "nameZh": "马来西亚日",
+   "nameEn": "Malaysia Day",
+   "nameMs": "Hari Malaysia",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "malaysia-day"
+  },
+  {
+   "date": "2027-09-29",
+   "dayZh": "星期三",
+   "nameZh": "吉兰丹苏丹诞辰",
+   "nameEn": "Sultan of Kelantan's Birthday",
+   "nameMs": "Hari Keputeraan Sultan Kelantan",
+   "scopeZh": "吉兰丹",
+   "states": [
+    "kelantan"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-kelantan-s-birthday"
+  },
+  {
+   "date": "2027-09-30",
+   "dayZh": "星期四",
+   "nameZh": "吉兰丹苏丹诞辰",
+   "nameEn": "Sultan of Kelantan's Birthday",
+   "nameMs": "Hari Keputeraan Sultan Kelantan",
+   "scopeZh": "吉兰丹",
+   "states": [
+    "kelantan"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-kelantan-s-birthday"
+  },
+  {
+   "date": "2027-10-09",
+   "dayZh": "星期六",
+   "nameZh": "砂拉越元首诞辰",
+   "nameEn": "Sarawak Governor's Birthday",
+   "nameMs": "Hari Jadi TYT Sarawak",
+   "scopeZh": "砂拉越",
+   "states": [
+    "sarawak"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sarawak-governor-s-birthday"
+  },
+  {
+   "date": "2027-10-28",
+   "dayZh": "星期四",
+   "nameZh": "屠妖节",
+   "nameEn": "Deepavali",
+   "nameMs": "Deepavali",
+   "scopeZh": "全国（砂拉越除外）",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [
+    "sarawak"
+   ],
+   "slug": "deepavali"
+  },
+  {
+   "date": "2027-11-05",
+   "dayZh": "星期五",
+   "nameZh": "霹雳苏丹诞辰",
+   "nameEn": "Sultan of Perak's Birthday",
+   "nameMs": "Hari Keputeraan Sultan Perak",
+   "scopeZh": "霹雳",
+   "states": [
+    "perak"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-perak-s-birthday"
+  },
+  {
+   "date": "2027-12-11",
+   "dayZh": "星期六",
+   "nameZh": "雪兰莪苏丹诞辰",
+   "nameEn": "Sultan of Selangor's Birthday",
+   "nameMs": "Hari Keputeraan Sultan Selangor",
+   "scopeZh": "雪兰莪",
+   "states": [
+    "selangor"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "sultan-of-selangor-s-birthday"
+  },
+  {
+   "date": "2027-12-24",
+   "dayZh": "星期五",
+   "nameZh": "平安夜",
+   "nameEn": "Christmas Eve",
+   "nameMs": "Malam Krismas",
+   "scopeZh": "沙巴",
+   "states": [
+    "sabah"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "christmas-eve"
+  },
+  {
+   "date": "2027-12-25",
+   "dayZh": "星期六",
+   "nameZh": "圣诞节",
+   "nameEn": "Christmas Day",
+   "nameMs": "Hari Krismas",
+   "scopeZh": "全国",
+   "states": [
+    "johor",
+    "kedah",
+    "kelantan",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "terengganu",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ],
+   "nationwide": true,
+   "exceptStates": [],
+   "slug": "christmas-day"
+  },
+  {
+   "date": "2027-12-26",
+   "dayZh": "星期日",
+   "nameZh": "夜行登霄",
+   "nameEn": "Israk & Mikraj",
+   "nameMs": "Israk dan Mikraj",
+   "scopeZh": "吉打、森美兰、玻璃市和登嘉楼",
+   "states": [
+    "kedah",
+    "negeri-sembilan",
+    "perlis",
+    "terengganu"
+   ],
+   "nationwide": false,
+   "exceptStates": [],
+   "slug": "israk-mikraj"
+  }
+ ],
+ "schoolHolidays": [
+  {
+   "group": "A",
+   "groupLabelZh": "A组（Kumpulan A）",
+   "nameZh": "农历新年假期",
+   "nameEn": "Chinese New Year holidays",
+   "start": "2027-02-06",
+   "end": "2027-02-11",
+   "startTextZh": "2027年2月6日星期六",
+   "endTextZh": "2027年2月11日星期四",
+   "states": [
+    "kedah",
+    "kelantan",
+    "terengganu"
+   ]
+  },
+  {
+   "group": "A",
+   "groupLabelZh": "A组（Kumpulan A）",
+   "nameZh": "第一学期及开斋节假期",
+   "nameEn": "Term 1 & Hari Raya Aidilfitri holidays",
+   "start": "2027-03-05",
+   "end": "2027-03-14",
+   "startTextZh": "2027年3月5日星期五",
+   "endTextZh": "2027年3月14日星期日",
+   "states": [
+    "kedah",
+    "kelantan",
+    "terengganu"
+   ]
+  },
+  {
+   "group": "A",
+   "groupLabelZh": "A组（Kumpulan A）",
+   "nameZh": "哈芝节假期",
+   "nameEn": "Hari Raya Haji holidays",
+   "start": "2027-05-16",
+   "end": "2027-05-19",
+   "startTextZh": "2027年5月16日星期日",
+   "endTextZh": "2027年5月19日星期三",
+   "states": [
+    "kedah",
+    "kelantan",
+    "terengganu"
+   ]
+  },
+  {
+   "group": "A",
+   "groupLabelZh": "A组（Kumpulan A）",
+   "nameZh": "年中假期",
+   "nameEn": "Mid-year holidays",
+   "start": "2027-05-20",
+   "end": "2027-06-05",
+   "startTextZh": "2027年5月20日星期四",
+   "endTextZh": "2027年6月5日星期六",
+   "states": [
+    "kedah",
+    "kelantan",
+    "terengganu"
+   ]
+  },
+  {
+   "group": "A",
+   "groupLabelZh": "A组（Kumpulan A）",
+   "nameZh": "第二学期假期",
+   "nameEn": "Term 2 holidays",
+   "start": "2027-08-27",
+   "end": "2027-09-04",
+   "startTextZh": "2027年8月27日星期五",
+   "endTextZh": "2027年9月4日星期六",
+   "states": [
+    "kedah",
+    "kelantan",
+    "terengganu"
+   ]
+  },
+  {
+   "group": "A",
+   "groupLabelZh": "A组（Kumpulan A）",
+   "nameZh": "屠妖节假期",
+   "nameEn": "Deepavali holidays",
+   "start": "2027-10-27",
+   "end": "2027-10-28",
+   "startTextZh": "2027年10月27日星期三",
+   "endTextZh": "2027年10月28日星期四",
+   "states": [
+    "kedah",
+    "kelantan",
+    "terengganu"
+   ]
+  },
+  {
+   "group": "A",
+   "groupLabelZh": "A组（Kumpulan A）",
+   "nameZh": "2027学年年终假期",
+   "nameEn": "End of school year holidays 2027",
+   "start": "2027-12-03",
+   "end": "2027-12-31",
+   "startTextZh": "2027年12月3日星期五",
+   "endTextZh": "2027年12月31日星期五",
+   "states": [
+    "kedah",
+    "kelantan",
+    "terengganu"
+   ]
+  },
+  {
+   "group": "B",
+   "groupLabelZh": "B组（Kumpulan B）",
+   "nameZh": "农历新年假期",
+   "nameEn": "Chinese New Year holidays",
+   "start": "2027-02-05",
+   "end": "2027-02-12",
+   "startTextZh": "2027年2月5日星期五",
+   "endTextZh": "2027年2月12日星期五",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  },
+  {
+   "group": "B",
+   "groupLabelZh": "B组（Kumpulan B）",
+   "nameZh": "第一学期及开斋节假期",
+   "nameEn": "Term 1 & Hari Raya Aidilfitri holidays",
+   "start": "2027-03-06",
+   "end": "2027-03-14",
+   "startTextZh": "2027年3月6日星期六",
+   "endTextZh": "2027年3月14日星期日",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  },
+  {
+   "group": "B",
+   "groupLabelZh": "B组（Kumpulan B）",
+   "nameZh": "哈芝节假期",
+   "nameEn": "Hari Raya Haji holidays",
+   "start": "2027-05-17",
+   "end": "2027-05-19",
+   "startTextZh": "2027年5月17日星期一",
+   "endTextZh": "2027年5月19日星期三",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  },
+  {
+   "group": "B",
+   "groupLabelZh": "B组（Kumpulan B）",
+   "nameZh": "卫塞节假期",
+   "nameEn": "Wesak holidays",
+   "start": "2027-05-20",
+   "end": "2027-05-21",
+   "startTextZh": "2027年5月20日星期四",
+   "endTextZh": "2027年5月21日星期五",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  },
+  {
+   "group": "B",
+   "groupLabelZh": "B组（Kumpulan B）",
+   "nameZh": "年中假期",
+   "nameEn": "Mid-year holidays",
+   "start": "2027-05-22",
+   "end": "2027-06-06",
+   "startTextZh": "2027年5月22日星期六",
+   "endTextZh": "2027年6月6日星期日",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  },
+  {
+   "group": "B",
+   "groupLabelZh": "B组（Kumpulan B）",
+   "nameZh": "第二学期假期",
+   "nameEn": "Term 2 holidays",
+   "start": "2027-08-28",
+   "end": "2027-09-05",
+   "startTextZh": "2027年8月28日星期六",
+   "endTextZh": "2027年9月5日星期日",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  },
+  {
+   "group": "B",
+   "groupLabelZh": "B组（Kumpulan B）",
+   "nameZh": "屠妖节假期",
+   "nameEn": "Deepavali holidays",
+   "start": "2027-10-27",
+   "end": "2027-10-29",
+   "startTextZh": "2027年10月27日星期三",
+   "endTextZh": "2027年10月29日星期五",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  },
+  {
+   "group": "B",
+   "groupLabelZh": "B组（Kumpulan B）",
+   "nameZh": "2027学年年终假期",
+   "nameEn": "End of school year holidays 2027",
+   "start": "2027-12-04",
+   "end": "2027-12-31",
+   "startTextZh": "2027年12月4日星期六",
+   "endTextZh": "2027年12月31日星期五",
+   "states": [
+    "johor",
+    "melaka",
+    "negeri-sembilan",
+    "pahang",
+    "penang",
+    "perak",
+    "perlis",
+    "sabah",
+    "sarawak",
+    "selangor",
+    "kuala-lumpur",
+    "labuan",
+    "putrajaya"
+   ]
+  }
+ ],
+ "observances": [
+  {
+   "date": "2027-02-04",
+   "dayZh": "星期四",
+   "nameZh": "立春",
+   "nameEn": "Beginning of Spring"
+  },
+  {
+   "date": "2027-02-14",
+   "dayZh": "星期日",
+   "nameZh": "情人节",
+   "nameEn": "Valentine's Day"
+  },
+  {
+   "date": "2027-02-20",
+   "dayZh": "星期六",
+   "nameZh": "元宵节",
+   "nameEn": "Chap Goh Mei"
+  },
+  {
+   "date": "2027-03-08",
+   "dayZh": "星期一",
+   "nameZh": "三八妇女节",
+   "nameEn": "Women's Day"
+  },
+  {
+   "date": "2027-03-26",
+   "dayZh": "星期五",
+   "nameZh": "观音诞",
+   "nameEn": "Guanyin Birthday"
+  },
+  {
+   "date": "2027-04-01",
+   "dayZh": "星期四",
+   "nameZh": "愚人节",
+   "nameEn": "April Fool"
+  },
+  {
+   "date": "2027-04-05",
+   "dayZh": "星期一",
+   "nameZh": "清明节",
+   "nameEn": "Qing Ming Festival"
+  },
+  {
+   "date": "2027-05-08",
+   "dayZh": "星期六",
+   "nameZh": "回历十二月初一",
+   "nameEn": "Awal Zulhijjah"
+  },
+  {
+   "date": "2027-05-09",
+   "dayZh": "星期日",
+   "nameZh": "母亲节",
+   "nameEn": "Mother's Day"
+  },
+  {
+   "date": "2027-05-16",
+   "dayZh": "星期日",
+   "nameZh": "教师节",
+   "nameEn": "Teachers' Day"
+  },
+  {
+   "date": "2027-06-09",
+   "dayZh": "星期三",
+   "nameZh": "端午节",
+   "nameEn": "Dragon Boat Festival"
+  },
+  {
+   "date": "2027-06-20",
+   "dayZh": "星期日",
+   "nameZh": "父亲节",
+   "nameEn": "Father's Day"
+  },
+  {
+   "date": "2027-07-04",
+   "dayZh": "星期日",
+   "nameZh": "双亲节",
+   "nameEn": "Parent's Day"
+  },
+  {
+   "date": "2027-07-22",
+   "dayZh": "星期四",
+   "nameZh": "观音诞",
+   "nameEn": "Guanyin Birthday"
+  },
+  {
+   "date": "2027-08-08",
+   "dayZh": "星期日",
+   "nameZh": "七夕节",
+   "nameEn": "Chinese Valentine's Day"
+  },
+  {
+   "date": "2027-08-15",
+   "dayZh": "星期日",
+   "nameZh": "盂兰节",
+   "nameEn": "Hungry Ghost Festival"
+  },
+  {
+   "date": "2027-09-15",
+   "dayZh": "星期三",
+   "nameZh": "中秋节",
+   "nameEn": "Mid-Autumn Festival"
+  },
+  {
+   "date": "2027-10-08",
+   "dayZh": "星期五",
+   "nameZh": "重阳节",
+   "nameEn": "Double-Ninth Festival"
+  },
+  {
+   "date": "2027-10-18",
+   "dayZh": "星期一",
+   "nameZh": "观音诞",
+   "nameEn": "Guanyin Birthday"
+  },
+  {
+   "date": "2027-10-31",
+   "dayZh": "星期日",
+   "nameZh": "万圣节",
+   "nameEn": "Halloween"
+  },
+  {
+   "date": "2027-12-22",
+   "dayZh": "星期三",
+   "nameZh": "冬至",
+   "nameEn": "Winter Solstice"
+  }
+ ],
+ "notes": {
+  "replacementHolidays": "kalendarmalaysia.com 的 2027 页面（中/英/马来文）没有列出任何补假（cuti ganti）。",
+  "schoolShading": "月历图片中的黄色格子对应 B组 学校假期。"
+ }
+}

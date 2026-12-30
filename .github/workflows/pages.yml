@@ -26,6 +26,10 @@ jobs:
           cp index.html finance-guide.html ai-agent-mastery.html ai-skill-tree-2027.html manifest.json sw.js .nojekyll _site/
           base64 -d assets-src/icon-192.png.b64 > _site/icon-192.png
           base64 -d assets-src/icon-512.png.b64 > _site/icon-512.png
+          mkdir -p _site/my-calendar-2027
+          cp my-calendar-2027/index.html my-calendar-2027/styles.css my-calendar-2027/app.js my-calendar-2027/data.json my-calendar-2027/manifest.json my-calendar-2027/sw.js _site/my-calendar-2027/
+          base64 -d assets-src/mycal-icon-192.png.b64 > _site/my-calendar-2027/icon-192.png
+          base64 -d assets-src/mycal-icon-512.png.b64 > _site/my-calendar-2027/icon-512.png
           sha256sum _site/icon-192.png _site/icon-512.png
           ls -la _site
       - name: Verify PWA offline cache (pass/fail gate)

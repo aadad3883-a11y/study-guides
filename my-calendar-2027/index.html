@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>跑马日历 2027</title>
+<meta name="description" content="2027 年马来西亚跑马日历：全国与各州公共假期、学校假期与节日，可离线使用。">
+<meta name="theme-color" content="#c43b42">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="跑马日历 2027">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="banner">
+    <div><h1>跑马日历 2027</h1><div class="sub">马来西亚日历 · 公共假期 · 学校假期 · 节日</div></div>
+    <div class="sub" id="todayLabel"></div>
+  </header>
+
+  <div class="toolbar">
+    <label for="state">州属</label>
+    <select id="state" aria-label="选择州属"></select>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabMonth" aria-selected="true" aria-controls="monthView">月历</button>
+    <button type="button" role="tab" id="tabList" aria-selected="false" aria-controls="listView">全年列表</button>
+  </div>
+
+  <main id="monthView">
+    <div class="monthnav">
+      <button type="button" id="prev" aria-label="上一个月">‹</button>
+      <h2><span id="monthTitle">一月 2027</span><span class="grp" id="groupLabel"></span></h2>
+      <button type="button" id="next" aria-label="下一个月">›</button>
+    </div>
+    <table class="cal" aria-label="月历">
+      <thead><tr><th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr></thead>
+      <tbody id="grid"></tbody>
+    </table>
+    <div class="legend">
+      <h3>图例</h3>
+      <ul>
+        <li><span class="sw hol">1</span>公共假期（红色数字）</li>
+        <li><span class="sw school"></span>学校假期</li>
+        <li><span class="sw sun">3</span>星期日</li>
+        <li><span class="sw sat">2</span>星期六</li>
+        <li><span class="sw obs">节</span>节日 / 特别日子</li>
+        <li><span class="sw state">★</span>所选州属的假期</li>
+        <li><span class="sw today">今</span>今天</li>
+        <li><span class="sw past wd">9</span>已过去（打叉）</li>
+      </ul>
+    </div>
+  </main>
+
+  <main id="listView" class="list" hidden></main>
+
+  <p class="foot">资料来源：<a href="https://kalendarmalaysia.com/zh/calendar/2027/" rel="noopener">kalendarmalaysia.com 跑马日历 2027</a><br>已过去的日子在马来西亚时间每天 00:00 自动打叉。</p>
+</div>
+
+<dialog id="detail" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <header><h3 id="dlgTitle"></h3><button type="button" class="close" id="dlgClose" aria-label="关闭">×</button></header>
+    <div id="dlgBody"></div>
+  </div>
+</dialog>
+<script src="./app.js"></script>
+</body>
+</html>
