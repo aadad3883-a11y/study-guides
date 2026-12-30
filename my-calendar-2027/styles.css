@@ -164,3 +164,14 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 @media (prefers-color-scheme: light){
   .day.school.sun .n,.day.school.hol .n,.day.school .tag.h,.day.school .lunar{color:#b00008}
 }
+
+/* English holiday names and special-day icons */
+.day{height:100%}
+.day .tag.h{display:block;font-size:9px;line-height:1.15;overflow:visible;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.day .tag.o{display:block;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:19px;line-height:1.25;overflow:visible;margin-top:1px}
+.obs-icon{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.ev .secondary{font-size:.72rem;color:var(--muted)}
+.ev.other{border-left-color:var(--border)}
+.item.national-hol .nm,.item.state-hol .nm,.item.national-hol .dt b,.item.state-hol .dt b{color:var(--holiday)}
+.item.other-state .dt b,.item.other-state .nm{color:var(--muted)}
+.day .tag.h{width:calc(100% + 2px);max-width:none;padding:0;letter-spacing:-.25px;overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual}

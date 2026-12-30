@@ -38,6 +38,29 @@
   function observancesOn(iso) { return DATA.observances.filter(function (o) { return o.date === iso; }); }
   function schoolOn(iso, grp) { return DATA.schoolHolidays.filter(function (s) { return s.group === grp && s.start <= iso && iso <= s.end; }); }
   function appliesToState(h) { return h.states.indexOf(state) >= 0; }
+  function isStateOnly(h) { return !h.nationwide; }
+  var OBS_ICONS = {
+    'Beginning of Spring': '🌱',
+    "Valentine's Day": '💘',
+    'Chap Goh Mei': '🏮',
+    "Women's Day": '🌷',
+    'Guanyin Birthday': '🪷',
+    'April Fool': '🃏',
+    'Qing Ming Festival': '🌿',
+    'Awal Zulhijjah': '🌙',
+    "Mother's Day": '💐',
+    "Teachers' Day": '🍎',
+    'Dragon Boat Festival': '🐲',
+    "Father's Day": '👔',
+    "Parent's Day": '👨‍👩‍👧',
+    "Chinese Valentine's Day": '💕',
+    'Hungry Ghost Festival': '🪔',
+    'Mid-Autumn Festival': '🌕',
+    'Double-Ninth Festival': '🌼',
+    'Halloween': '🎃',
+    'Winter Solstice': '❄️'
+  };
+  function obsIcon(o) { return OBS_ICONS[o.nameEn] || '✨'; }
 
   // ---- Month view ----
   function renderMonth() {
@@ -58,7 +81,7 @@
     for (var d = 1; d <= n; d++) {
       var iso = isoOf(month, d);
       var wd = dow(iso);
-      var hs = holidaysOn(iso);
+      var hs = holidaysOn(iso).filter(appliesToState);
       var os = observancesOn(iso);
       var sch = schoolOn(iso, g);
       var cls = ['day'];
@@ -66,23 +89,22 @@
       if (wd === 6) cls.push('sat');
       if (hs.length) cls.push('hol');
       if (sch.length) cls.push('school');
-      var mine = hs.some(appliesToState);
-      if (mine) cls.push('state-hol');
-      else if (hs.length) cls.push('other-state');
+      if (hs.some(isStateOnly)) cls.push('state-hol');
       if (iso === today) cls.push('today');
       if (isPast(iso)) cls.push('past');
       var lu = DATA.lunar[iso];
       var lunarShort = lu.day === '初一' ? lu.month : lu.month + lu.day;
       var label = (+iso.slice(5, 7)) + '月' + d + '日 ' + WD[wd] + '，农历' + lu.month + lu.day;
       if (lu.solarTerm) label += '，' + lu.solarTerm;
-      if (hs.length) label += '，' + hs.map(function (h) { return h.nameZh; }).join('、');
+      if (hs.length) label += '，' + hs.map(function (h) { return h.nameEn; }).join(', ');
+      if (os.length) label += '，' + os.map(function (o) { return o.nameEn; }).join(', ');
       if (isPast(iso)) label += '，已过去';
       html += '<td><button type="button" class="' + cls.join(' ') + '" data-date="' + iso + '" aria-label="' + esc(label) + '">';
       html += '<span class="n">' + d + '</span>';
       html += '<span class="lunar' + (lu.day === '初一' ? ' first' : '') + (lunarShort.length > 5 ? ' long' : '') + '">' + esc(lunarShort) + '</span>';
-      if (hs.length) html += '<span class="tag h">' + esc(hs[0].nameZh) + (hs.length > 1 ? ' +' + (hs.length - 1) : '') + '</span>';
-      if (os.length) html += '<span class="tag o">' + esc(os[0].nameZh) + '</span>';
-      if (lu.solarTerm && !os.some(function (o) { return o.nameZh === lu.solarTerm || o.nameZh === lu.solarTerm + '节'; }))
+      hs.forEach(function (h) { html += '<span class="tag h">' + esc(h.nameEn) + '</span>'; });
+      os.forEach(function (o) { html += '<span class="tag o" role="img" aria-label="' + esc(o.nameEn) + '" title="' + esc(o.nameEn) + '">' + obsIcon(o) + '</span>'; });
+      if (lu.solarTerm && !os.some(function (o) { return o.nameZh === lu.solarTerm + '节'; }))
         html += '<span class="tag term">' + esc(lu.solarTerm) + '</span>';
       html += '</button></td>';
       col++;
@@ -101,11 +123,11 @@
     out += '<section><h3>公共假期 2027</h3>';
     DATA.publicHolidays.forEach(function (h) {
       var mine = appliesToState(h);
-      var cls = ['item', mine ? 'state-hol' : 'other-state'];
+      var cls = ['item', 'public', mine ? (isStateOnly(h) ? 'state-hol' : 'national-hol') : 'other-state'];
       if (isPast(h.date)) cls.push('past');
       out += '<button type="button" class="' + cls.join(' ') + '" data-date="' + h.date + '">' +
         '<span class="dt"><b>' + fmtZh(h.date) + '</b><small>' + h.dayZh + '</small></span>' +
-        '<span><span class="nm">' + esc(h.nameZh) + (mine ? '<span class="badge">' + esc(st) + '</span>' : '') + '</span>' +
+        '<span><span class="nm">' + esc(h.nameEn) + (mine ? '<span class="badge">' + esc(st) + '</span>' : '') + '</span>' +
         '<br><span class="sc">' + esc(h.scopeZh) + '</span></span></button>';
     });
     out += '</section>';
@@ -127,7 +149,7 @@
       if (isPast(o.date)) cls.push('past');
       out += '<button type="button" class="' + cls.join(' ') + '" data-date="' + o.date + '">' +
         '<span class="dt"><b>' + fmtZh(o.date) + '</b><small>' + o.dayZh + '</small></span>' +
-        '<span><span class="nm">' + esc(o.nameZh) + '</span></span></button>';
+        '<span><span class="nm">' + obsIcon(o) + ' ' + esc(o.nameEn) + '</span></span></button>';
     });
     out += '</section>';
     document.getElementById('listView').innerHTML = out;
@@ -150,13 +172,23 @@
     var lunarHtml = '<div class="lunar-detail">农历 ' + esc(lu.year + '(' + lu.zodiac + ')年 ') + esc(lu.month + lu.day) +
       (lu.solarTerm ? ' · 节气：' + esc(lu.solarTerm) : '') + '</div>';
     var hs = holidaysOn(iso);
-    hs.forEach(function (h) {
-      var mine = appliesToState(h);
-      b += '<div class="ev h"><div class="t">公共假期 · ' + esc(h.nameZh) + '</div>' +
-        '<div class="m">' + esc(h.nameEn) + ' · ' + esc(h.nameMs) + '</div>' +
+    hs.filter(appliesToState).forEach(function (h) {
+      b += '<div class="ev h"><div class="t">' + esc(h.nameEn) + '</div>' +
+        '<div class="secondary">' + esc(h.nameZh) + '</div>' +
+        '<div class="m">Public holiday · ' + esc(h.nameMs) + '</div>' +
         '<div class="m">适用地区：' + esc(h.scopeZh) + '</div>' +
-        '<div class="mine">' + (mine ? '✓ ' + esc(st) + '放假' : '✗ ' + esc(st) + '不放假') + '</div></div>';
+        '<div class="mine">✓ ' + esc(st) + '放假</div></div>';
     });
+    var others = '';
+    hs.filter(function (h) { return !appliesToState(h); }).forEach(function (h) {
+      var where = h.states.map(function (id) { return stateObj(id).en; }).join(', ');
+      others += '<div class="ev other"><div class="t">Other states: ' + esc(h.nameEn) + '</div>' +
+        '<div class="secondary">' + esc(h.nameZh) + '</div>' +
+        '<div class="m">' + esc(h.nationwide && h.exceptStates.length ?
+          'All states except ' + h.exceptStates.map(function (id) { return stateObj(id).en; }).join(', ') : where) + '</div>' +
+        '<div class="m">No public holiday in ' + esc(stateObj(state).en) + '</div></div>';
+    });
+    b += others;
     ['A', 'B'].forEach(function (grp) {
       schoolOn(iso, grp).forEach(function (s) {
         b += '<div class="ev s"><div class="t">学校假期 · ' + esc(s.nameZh) + '</div>' +
@@ -165,7 +197,7 @@
       });
     });
     observancesOn(iso).forEach(function (o) {
-      b += '<div class="ev o"><div class="t">节日 · ' + esc(o.nameZh) + '</div><div class="m">' + esc(o.nameEn) + '</div></div>';
+      b += '<div class="ev o"><div class="t"><span class="obs-icon" aria-hidden="true">' + obsIcon(o) + '</span> ' + esc(o.nameEn) + '</div><div class="secondary">' + esc(o.nameZh) + '</div></div>';
     });
     if (!b) b = '<p class="none">这一天没有列出的假期或节日。</p>';
     document.getElementById('dlgBody').innerHTML = lunarHtml + b;
