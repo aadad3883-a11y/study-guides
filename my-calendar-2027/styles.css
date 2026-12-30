@@ -85,7 +85,7 @@ select{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--border);border
 .item .dt small{color:var(--muted);font-size:.7rem}
 .item .nm{font-weight:600}
 .item .sc{font-size:.78rem;color:var(--muted)}
-.item.obs .dt b{color:var(--observance)}
+.item.obs .dt b,.item.obs .nm{color:var(--observance)}
 .item.school .dt b{color:var(--school-ink)}
 .item.school{border-left:6px solid var(--school)}
 .item.state-hol{box-shadow:inset 0 0 0 2px var(--state-ring)}
@@ -112,7 +112,7 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 /* v2: colours based on calendarmalaysia.com 2027 跑马日历 */
 :root{
   --banner:#d71920; --holiday:#d50f16; --sunday:#d50f16; --saturday:#111111; --weekday:#111111;
-  --lunar:#d50f16; --term:#166534; --observance:#432dd7; --school:#fdf100; --school-ink:#272264;
+  --lunar:#d50f16; --observance:#432dd7; --school:#fdf100; --school-ink:#272264;
   --d0:#fff8a7; --d1:#add477; --d2:#8bc9ee; --d3:#ac66ac; --d4:#f4789c; --d5:#ffc679; --d6:#918ec5;
 }
 .monthnav{gap:6px}
@@ -142,7 +142,6 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 .day .lunar.first{font-weight:800;background:#fde8d7;border-radius:3px;padding:0 3px}
 .day .lunar.long{white-space:normal;text-align:center}
 .day .tag{font-size:9px}
-.day .tag.term,.sw.term{color:var(--term)}
 .sw.lunar-sw{color:var(--lunar)}
 .day.past .lunar{opacity:.7}
 .item.school{border-left:4px solid #e0d000}
@@ -150,7 +149,7 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 @media (prefers-color-scheme: dark){
   :root{
     --holiday:#ff7b7b; --sunday:#ff7b7b; --saturday:#f5f5f5; --weekday:#f5f5f5;
-    --lunar:#ff9b9b; --term:#86efac; --observance:#b4b0ff; --school:#494310; --school-ink:#fef3a8;
+    --lunar:#ff9b9b; --observance:#b4b0ff; --school:#494310; --school-ink:#fef3a8;
   }
   .day{border-color:var(--border)}
   .day.empty{border-color:transparent}
@@ -165,11 +164,10 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
   .day.school.sun .n,.day.school.hol .n,.day.school .tag.h,.day.school .lunar{color:#b00008}
 }
 
-/* English holiday names and special-day icons */
+/* English holiday names and special-day labels */
 .day{height:100%}
 .day .tag.h{display:block;font-size:9px;line-height:1.15;overflow:visible;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
-.day .tag.o{display:block;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:19px;line-height:1.25;overflow:visible;margin-top:1px}
-.obs-icon{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.day .tag.o{display:block;width:calc(100% + 2px);max-width:none;padding:0;color:var(--observance);font-family:inherit;font-size:9px;font-weight:600;line-height:1.15;letter-spacing:-.25px;overflow:visible;overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual;margin-top:1px}
 .ev .secondary{font-size:.72rem;color:var(--muted)}
 .ev.other{border-left-color:var(--border)}
 .item.national-hol .nm,.item.state-hol .nm,.item.national-hol .dt b,.item.state-hol .dt b{color:var(--holiday)}

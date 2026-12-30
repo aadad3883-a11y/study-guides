@@ -1,5 +1,5 @@
 /* 跑马日历 2027 — offline service worker (own cache, separate from Study Guides) */
-const CACHE = 'my-calendar-2027-v3';
+const CACHE = 'my-calendar-2027-v4';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './data.json', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

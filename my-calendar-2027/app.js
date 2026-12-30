@@ -39,28 +39,28 @@
   function schoolOn(iso, grp) { return DATA.schoolHolidays.filter(function (s) { return s.group === grp && s.start <= iso && iso <= s.end; }); }
   function appliesToState(h) { return h.states.indexOf(state) >= 0; }
   function isStateOnly(h) { return !h.nationwide; }
-  var OBS_ICONS = {
-    'Beginning of Spring': '🌱',
-    "Valentine's Day": '💘',
-    'Chap Goh Mei': '🏮',
-    "Women's Day": '🌷',
-    'Guanyin Birthday': '🪷',
-    'April Fool': '🃏',
-    'Qing Ming Festival': '🌿',
-    'Awal Zulhijjah': '🌙',
-    "Mother's Day": '💐',
-    "Teachers' Day": '🍎',
-    'Dragon Boat Festival': '🐲',
-    "Father's Day": '👔',
-    "Parent's Day": '👨‍👩‍👧',
-    "Chinese Valentine's Day": '💕',
-    'Hungry Ghost Festival': '🪔',
-    'Mid-Autumn Festival': '🌕',
-    'Double-Ninth Festival': '🌼',
-    'Halloween': '🎃',
-    'Winter Solstice': '❄️'
+  var OBS_LABELS = {
+    "Beginning of Spring": "Spring Start",
+    "Valentine's Day": "Valentines",
+    "Chap Goh Mei": "Chap Goh Mei",
+    "Women's Day": "Women's Day",
+    "Guanyin Birthday": "Guanyin Day",
+    "April Fool": "April Fools",
+    "Qing Ming Festival": "Qingming",
+    "Awal Zulhijjah": "Zulhijjah",
+    "Mother's Day": "Mother's Day",
+    "Teachers' Day": "Teachers' Day",
+    "Dragon Boat Festival": "Dragon Boat",
+    "Father's Day": "Father's Day",
+    "Parent's Day": "Parent's Day",
+    "Chinese Valentine's Day": "Qixi",
+    "Hungry Ghost Festival": "Ghost Festival",
+    "Mid-Autumn Festival": "Mid-Autumn",
+    "Double-Ninth Festival": "Double Ninth",
+    "Halloween": "Halloween",
+    "Winter Solstice": "Dongzhi"
   };
-  function obsIcon(o) { return OBS_ICONS[o.nameEn] || '✨'; }
+  function obsLabel(o) { return OBS_LABELS[o.nameEn] || o.nameEn; }
 
   // ---- Month view ----
   function renderMonth() {
@@ -95,7 +95,6 @@
       var lu = DATA.lunar[iso];
       var lunarShort = lu.day === '初一' ? lu.month : lu.month + lu.day;
       var label = (+iso.slice(5, 7)) + '月' + d + '日 ' + WD[wd] + '，农历' + lu.month + lu.day;
-      if (lu.solarTerm) label += '，' + lu.solarTerm;
       if (hs.length) label += '，' + hs.map(function (h) { return h.nameEn; }).join(', ');
       if (os.length) label += '，' + os.map(function (o) { return o.nameEn; }).join(', ');
       if (isPast(iso)) label += '，已过去';
@@ -103,9 +102,7 @@
       html += '<span class="n">' + d + '</span>';
       html += '<span class="lunar' + (lu.day === '初一' ? ' first' : '') + (lunarShort.length > 5 ? ' long' : '') + '">' + esc(lunarShort) + '</span>';
       hs.forEach(function (h) { html += '<span class="tag h">' + esc(h.nameEn) + '</span>'; });
-      os.forEach(function (o) { html += '<span class="tag o" role="img" aria-label="' + esc(o.nameEn) + '" title="' + esc(o.nameEn) + '">' + obsIcon(o) + '</span>'; });
-      if (lu.solarTerm && !os.some(function (o) { return o.nameZh === lu.solarTerm + '节'; }))
-        html += '<span class="tag term">' + esc(lu.solarTerm) + '</span>';
+      os.forEach(function (o) { html += '<span class="tag o" title="' + esc(o.nameEn) + '">' + esc(obsLabel(o)) + '</span>'; });
       html += '</button></td>';
       col++;
       if (col === 7 && d !== n) { html += '</tr><tr>'; col = 0; }
@@ -149,7 +146,7 @@
       if (isPast(o.date)) cls.push('past');
       out += '<button type="button" class="' + cls.join(' ') + '" data-date="' + o.date + '">' +
         '<span class="dt"><b>' + fmtZh(o.date) + '</b><small>' + o.dayZh + '</small></span>' +
-        '<span><span class="nm">' + obsIcon(o) + ' ' + esc(o.nameEn) + '</span></span></button>';
+        '<span><span class="nm">' + esc(o.nameEn) + '</span></span></button>';
     });
     out += '</section>';
     document.getElementById('listView').innerHTML = out;
@@ -169,8 +166,7 @@
     document.getElementById('dlgTitle').textContent = '2027年' + fmtZh(iso) + ' ' + WD[dow(iso)] + (isPast(iso) ? '（已过去）' : (iso === klToday() ? '（今天）' : ''));
     var b = '';
     var lu = DATA.lunar[iso];
-    var lunarHtml = '<div class="lunar-detail">农历 ' + esc(lu.year + '(' + lu.zodiac + ')年 ') + esc(lu.month + lu.day) +
-      (lu.solarTerm ? ' · 节气：' + esc(lu.solarTerm) : '') + '</div>';
+    var lunarHtml = '<div class="lunar-detail">农历 ' + esc(lu.year + '(' + lu.zodiac + ')年 ') + esc(lu.month + lu.day) + '</div>';
     var hs = holidaysOn(iso);
     hs.filter(appliesToState).forEach(function (h) {
       b += '<div class="ev h"><div class="t">' + esc(h.nameEn) + '</div>' +
@@ -197,7 +193,8 @@
       });
     });
     observancesOn(iso).forEach(function (o) {
-      b += '<div class="ev o"><div class="t"><span class="obs-icon" aria-hidden="true">' + obsIcon(o) + '</span> ' + esc(o.nameEn) + '</div><div class="secondary">' + esc(o.nameZh) + '</div></div>';
+      b += '<div class="ev o"><div class="t">' + esc(o.nameEn) + '</div>' +
+        (o.nameZh === '立春' || o.nameZh === '冬至' ? '' : '<div class="secondary">' + esc(o.nameZh) + '</div>') + '</div>';
     });
     if (!b) b = '<p class="none">这一天没有列出的假期或节日。</p>';
     document.getElementById('dlgBody').innerHTML = lunarHtml + b;
