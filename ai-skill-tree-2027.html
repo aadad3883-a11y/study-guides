@@ -58,6 +58,28 @@ summary{cursor:pointer;font-weight:700;color:var(--acc);padding:6px 0}
 .check input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--acc);flex:none}
 .body-section{margin-bottom:14px}
 footer{margin-bottom:36px}
+
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+nav.jump a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;font-weight:600}
+.site-btn{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;text-decoration:none;padding:10px 16px;border-radius:12px;margin-top:8px}
+kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px}
+.note-box{background:var(--acc2);border-radius:12px;padding:12px 14px;margin-top:14px}
+.note-box p{font-size:14.5px}
+.note-box ul{margin:6px 0 0}
+.note-box li{font-size:14.5px;margin:4px 0}
+details.subject{border-top:1px solid var(--line)}
+details.subject summary{padding:12px 0;overflow-wrap:anywhere}
+.small{font-size:12.5px;font-weight:500;color:var(--mut);white-space:nowrap;display:inline-block;margin-left:4px}
+ul.skills{list-style:none;padding:0;margin:0 0 8px}
+ul.skills li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;margin:0;padding:8px 0;border-top:1px dashed var(--line)}
+.count{flex:none;max-width:40%;text-align:right;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.zero .count{color:var(--acc);font-weight:700}
+.body-section h3{font-size:17px;line-height:1.35;margin:22px 0 8px}
+ul.picks{list-style:none;padding:0}
+ul.picks li+li{border-top:1px solid var(--line);padding-top:10px}
+ul.picks a{font-weight:650}
+ul.picks p{margin:2px 0 0;color:var(--mut);font-size:14.5px}
+@media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.body-section{padding:14px}h1{font-size:26px}}
 </style>
 </head>
 <body>
@@ -65,12 +87,30 @@ footer{margin-bottom:36px}
   <a class="back" href="./index.html">← All Study Guides</a>
   <h1>🌳 AI Skill Tree 2027</h1>
   <p class="lead">Learn one useful AI skill at a time. Based on a post by @unicodef1wn from 30 Dec 2026 (Malaysia time).</p>
-  <div class="chips"><span class="chip">Beginner friendly</span><span class="chip">5-minute read</span><span class="chip">Offline guide</span></div>
+  <div class="chips"><span class="chip">Beginner friendly</span><span class="chip">17 subjects</span><span class="chip">76 skills</span><span class="chip">Offline guide</span></div>
+  <p style="margin:14px 0 0"><a class="site-btn" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">Open AI Skill Tree 2027 ↗</a></p>
+  <nav class="jump" aria-label="On this page"><a href="#how-to-use">How to use</a><a href="#map">Full map</a><a href="#top-picks">Top picks</a></nav>
 
   <section class="body-section">
     <h2>What it is</h2>
     <p>AI Skill Tree 2027 is a website that collects free AI lessons and projects in one place. An interactive wheel groups them into 17 subjects and 76 smaller skills.</p>
     <p>The post says the site has 33,480 free resources and replaces $3.6 million of paid courses. It is better treated as a directory: it helps you find something to learn, but it does not teach you by itself.</p>
+  </section>
+
+  <section class="body-section">
+    <h2>Real vs. hype</h2>
+    <p><b>Real:</b> The site and its demo video show an organized map of AI subjects, skills, lessons, and tools. The site displays 17 subjects, 76 skills, and 33,480 resources.</p>
+    <p><b>Hype:</b> Nobody needs all 33,480 resources to become good at AI, and having access to them does not make someone an expert. The $3,671,641 "tuition saved" figure is the site's own estimate; no explanation of how it was calculated was visible on the public page.</p>
+    <p>The site calls its lessons "verified", but we only checked that our selected links open; we did not review every lesson. Its search box also mentions "19,000+ materials", a different number from the 33,480 shown elsewhere.</p>
+  </section>
+
+  <section class="body-section">
+    <h2>The method</h2>
+    <ol>
+      <li><b>Pick one skill.</b> Choose something that solves a problem you have now.</li>
+      <li><b>Study one lesson.</b> Finish it before looking for another.</li>
+      <li><b>Practise.</b> Use what you learned on a small, non-private task, then mark the skill as learned.</li>
+    </ol>
   </section>
 
   <section class="body-section">
@@ -81,85 +121,248 @@ footer{margin-bottom:36px}
       <li><b>Learn skills separately from tools.</b> The Skills tab is about what you want to be able to do. The Tools tab groups software, such as video, image, audio, and automation tools.</li>
       <li><b>Track what you know.</b> Each skill has a checkbox so you can mark it as learned.</li>
     </ul>
-    <details>
-      <summary>See the 17 subjects shown in the video</summary>
-      <p><b>Understanding and building with AI:</b> AI Foundations; AI coding and development; Agents &amp; Automation; checking AI results and safety; using AI for professions.</p>
-      <p><b>Creating content:</b> AI Filmmaking; image generation and ComfyUI; Motion Design; 3D &amp; Spatial; Game Dev; Audio &amp; Voice; Content &amp; Creators.</p>
-      <p><b>Business and technical areas:</b> Ads, Growth &amp; E-commerce; Trading &amp; Finance; machine learning and research; AI that runs on your own device; Robotics &amp; Smart Home.</p>
+  </section>
+
+  <section class="body-section" id="how-to-use">
+    <h2>How to use the site</h2>
+    <ol>
+      <li><b>Open <a href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">AI Skill Tree 2027</a>.</b> Everything on the site is on this one page.</li>
+      <li><b>Unlock it.</b> Paste the link to the X post, then click "Follow on X". When we tried it, clicking the button was enough to unlock the site; actually following the author was not needed.</li>
+      <li><b>Find a skill.</b> Press <kbd>F</kbd> on a keyboard, or use Find, to search for a skill by name.</li>
+      <li><b>Filter the materials.</b> Choose All, Top, Video, Docs, Repo, Course or X.</li>
+    </ol>
+    <div class="note-box">
+      <p><b>Good to know</b></p>
+      <ul>
+        <li>The homepage claims 33,480 resources, but the search box says 19,000+. The site gives two different numbers.</li>
+        <li>"AI Agency &amp; Freelancing" and "AI E-commerce &amp; Shopify Automation" show 0 materials.</li>
+        <li>Some skills list materials that are not really about that skill, so check each one before spending time on it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="body-section" id="map">
+    <h2>The full map: 17 subjects, 76 skills</h2>
+    <p>Tap a subject to see its skills and how many materials each one has. Counts are as shown on the site on 30 Dec 2026.</p>
+    <details class="subject">
+      <summary><span>1. AI Foundations</span> <span class="small">5 skills</span></summary>
+      <ul class="skills">
+        <li><span>AI Basics &amp; Free Certificates</span><span class="count">230 materials</span></li>
+        <li><span>Prompting &amp; Context Design</span><span class="count">149 materials</span></li>
+        <li><span>AI for Learning &amp; Languages</span><span class="count">298 materials</span></li>
+        <li><span>Productivity &amp; Office Work</span><span class="count">276 materials</span></li>
+        <li><span>Health, Fitness &amp; Wellbeing</span><span class="count">257 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>2. Vibecoding &amp; Dev</span> <span class="small">5 skills</span></summary>
+      <ul class="skills">
+        <li><span>Vibecoding Foundations &amp; First App</span><span class="count">255 materials</span></li>
+        <li><span>AI Coding Assistants (Claude Code, Cursor)</span><span class="count">3,731 materials</span></li>
+        <li><span>Frontend, Full-Stack &amp; APIs</span><span class="count">121 materials</span></li>
+        <li><span>DevOps, Debugging &amp; Automated QA</span><span class="count">1,040 materials</span></li>
+        <li><span>AI SaaS, Startups &amp; Indie Hacking</span><span class="count">433 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>3. Agents &amp; Automation</span> <span class="small">4 skills</span></summary>
+      <ul class="skills">
+        <li><span>Agent Fundamentals &amp; Tool Calling</span><span class="count">210 materials</span></li>
+        <li><span>MCP Servers &amp; Workflow Automation</span><span class="count">462 materials</span></li>
+        <li><span>AI Sales &amp; Customer Support</span><span class="count">292 materials</span></li>
+        <li class="zero"><span>AI Agency &amp; Freelancing</span><span class="count">0 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>4. AI Filmmaking</span> <span class="small">5 skills</span></summary>
+      <ul class="skills">
+        <li><span>Story, Script &amp; Visual Look Dev</span><span class="count">160 materials</span></li>
+        <li><span>AI Video Models (Kling, Veo, Sora, Seedance)</span><span class="count">587 materials</span></li>
+        <li><span>AI Photo &amp; Video Editing</span><span class="count">113 materials</span></li>
+        <li><span>DaVinci Resolve &amp; Finishing</span><span class="count">389 materials</span></li>
+        <li><span>Open-Source Video &amp; Audio Models</span><span class="count">341 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>5. Image Gen &amp; ComfyUI</span> <span class="small">4 skills</span></summary>
+      <ul class="skills">
+        <li><span>Image Prompting &amp; Midjourney</span><span class="count">291 materials</span></li>
+        <li><span>Stable Diffusion, Flux &amp; LoRA Training</span><span class="count">1,213 materials</span></li>
+        <li><span>ComfyUI Workflows &amp; Custom Nodes</span><span class="count">1,108 materials</span></li>
+        <li><span>Fashion, Interior &amp; Architecture AI</span><span class="count">271 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>6. Motion Design</span> <span class="small">4 skills</span></summary>
+      <ul class="skills">
+        <li><span>Motion Principles &amp; After Effects</span><span class="count">215 materials</span></li>
+        <li><span>CSS, Web &amp; GSAP Animation</span><span class="count">86 materials</span></li>
+        <li><span>Remotion &amp; Video-as-Code</span><span class="count">43 materials</span></li>
+        <li><span>AI Motion Graphics &amp; Interactive Rive</span><span class="count">140 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>7. 3D &amp; Spatial</span> <span class="small">5 skills</span></summary>
+      <ul class="skills">
+        <li><span>Blender Basics &amp; 3D Modeling</span><span class="count">189 materials</span></li>
+        <li><span>Materials, Lighting &amp; Rendering</span><span class="count">56 materials</span></li>
+        <li><span>Gaussian Splatting &amp; Photogrammetry</span><span class="count">42 materials</span></li>
+        <li><span>Interactive 3D &amp; WebGL (Three.js)</span><span class="count">82 materials</span></li>
+        <li><span>Blender Python Scripting &amp; Pipelines</span><span class="count">75 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>8. Game Dev</span> <span class="small">5 skills</span></summary>
+      <ul class="skills">
+        <li><span>AI Game Art, Sprites &amp; 3D Assets</span><span class="count">62 materials</span></li>
+        <li><span>AI Coding for Games &amp; Mechanics</span><span class="count">75 materials</span></li>
+        <li><span>Godot, Web &amp; Roblox Games</span><span class="count">147 materials</span></li>
+        <li><span>Unity &amp; Unreal Engine with AI</span><span class="count">50 materials</span></li>
+        <li><span>Publishing &amp; Marketing Games</span><span class="count">33 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>9. Audio &amp; Voice</span> <span class="small">5 skills</span></summary>
+      <ul class="skills">
+        <li><span>AI Music Creation (Suno &amp; Udio)</span><span class="count">221 materials</span></li>
+        <li><span>Mixing, Mastering &amp; Releasing</span><span class="count">110 materials</span></li>
+        <li><span>Voiceover &amp; Text-to-Speech (ElevenLabs)</span><span class="count">235 materials</span></li>
+        <li><span>Dubbing, Lip Sync &amp; Talking Avatars</span><span class="count">82 materials</span></li>
+        <li><span>AI Podcasting &amp; Audio Content</span><span class="count">523 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>10. Content &amp; Creators</span> <span class="small">6 skills</span></summary>
+      <ul class="skills">
+        <li><span>Channel Strategy, Hooks &amp; Thumbnails</span><span class="count">468 materials</span></li>
+        <li><span>Faceless YouTube &amp; Automation</span><span class="count">950 materials</span></li>
+        <li><span>Short-Form: Shorts, Reels &amp; TikTok</span><span class="count">468 materials</span></li>
+        <li><span>AI Influencers &amp; Virtual Avatars</span><span class="count">414 materials</span></li>
+        <li><span>Writing, Copywriting &amp; Newsletters</span><span class="count">650 materials</span></li>
+        <li><span>Books, KDP &amp; AI Comics / Manga</span><span class="count">793 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>11. Ads, Growth &amp; E-com</span> <span class="small">3 skills</span></summary>
+      <ul class="skills">
+        <li><span>Performance Ads &amp; AI UGC Creative</span><span class="count">341 materials</span></li>
+        <li><span>AI Marketing, SEO &amp; Content Growth</span><span class="count">294 materials</span></li>
+        <li class="zero"><span>AI E-commerce &amp; Shopify Automation</span><span class="count">0 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>12. ML &amp; Research</span> <span class="small">5 skills</span></summary>
+      <ul class="skills">
+        <li><span>Data Analytics, Excel, SQL &amp; BI</span><span class="count">4 materials</span></li>
+        <li><span>ML &amp; Neural Networks Fundamentals</span><span class="count">534 materials</span></li>
+        <li><span>LLM Engineering &amp; Transformers</span><span class="count">507 materials</span></li>
+        <li><span>AI for Science &amp; Data Pipelines</span><span class="count">7 materials</span></li>
+        <li><span>AI Research &amp; Frontier Papers</span><span class="count">304 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>13. Local &amp; Edge AI</span> <span class="small">3 skills</span></summary>
+      <ul class="skills">
+        <li><span>Local LLMs (Ollama, llama.cpp, LM Studio)</span><span class="count">1,242 materials</span></li>
+        <li><span>Fine-Tuning &amp; LoRA on a Laptop</span><span class="count">738 materials</span></li>
+        <li><span>Phone &amp; On-Device Mobile AI</span><span class="count">624 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>14. Robotics &amp; Smart Home</span> <span class="small">4 skills</span></summary>
+      <ul class="skills">
+        <li><span>Home Assistant &amp; Smart Home AI</span><span class="count">825 materials</span></li>
+        <li><span>MQTT, Zigbee, Matter &amp; Edge Vision</span><span class="count">247 materials</span></li>
+        <li><span>Robotics Perception &amp; Simulation</span><span class="count">312 materials</span></li>
+        <li><span>Robot Navigation &amp; Manipulation</span><span class="count">730 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>15. Trading &amp; Finance</span> <span class="small">4 skills</span></summary>
+      <ul class="skills">
+        <li><span>Quant Foundations &amp; Market Data</span><span class="count">308 materials</span></li>
+        <li><span>Backtesting, Risk &amp; Quant Pipelines</span><span class="count">205 materials</span></li>
+        <li><span>Accounting, Bookkeeping &amp; Invoice OCR</span><span class="count">154 materials</span></li>
+        <li><span>Real Estate &amp; Geospatial AI</span><span class="count">181 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>16. AI for Professions</span> <span class="small">6 skills</span></summary>
+      <ul class="skills">
+        <li><span>Doctors &amp; Clinical Medical AI</span><span class="count">1,434 materials</span></li>
+        <li><span>Lawyers, Contracts &amp; Personal Admin</span><span class="count">1,029 materials</span></li>
+        <li><span>HR, Recruiting &amp; People Ops</span><span class="count">430 materials</span></li>
+        <li><span>Product Management with AI</span><span class="count">1,409 materials</span></li>
+        <li><span>Teachers &amp; Classroom AI</span><span class="count">485 materials</span></li>
+        <li><span>Translators &amp; Localization Pipelines</span><span class="count">2,395 materials</span></li>
+      </ul>
+    </details>
+    <details class="subject">
+      <summary><span>17. Evals &amp; Safety</span> <span class="small">3 skills</span></summary>
+      <ul class="skills">
+        <li><span>AI Security, Red-Teaming &amp; Failure Modes</span><span class="count">127 materials</span></li>
+        <li><span>Automated Evals &amp; Guardrails</span><span class="count">177 materials</span></li>
+        <li><span>Privacy, Ethics &amp; AI Governance</span><span class="count">1 material</span></li>
+      </ul>
     </details>
   </section>
 
-  <section class="body-section">
-    <h2>How it works</h2>
-    <ol>
-      <li><b>Open the site.</b> The site asks you to paste the X post link, copied with Share → Copy link.</li>
-      <li><b>Pass the follow prompt.</b> It then asks you to follow @unicodef1wn on X and return to unlock the wheel. You decide whether you want to follow.</li>
-      <li><b>Pick a subject.</b> Choose a part of the wheel, or use Find to search for a skill or tool.</li>
-      <li><b>Choose one skill.</b> Each skill lists lessons from places like YouTube, GitHub, and official documentation. You can filter lessons by format, such as video, guide, or project.</li>
-      <li><b>Practice and tick it off.</b> Try one lesson, use it on something real, then mark the skill as learned.</li>
-    </ol>
+  <section class="body-section" id="top-picks">
+    <h2>Top picks to start with</h2>
+    <p>A short list for accounting, investing and using AI every day. You don't need all of them: pick one and practise.</p>
+    <h3>Accounting, Bookkeeping &amp; Invoice OCR</h3>
+    <ul class="picks">
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/empower-workforce-copilot-finance/" target="_blank" rel="noopener noreferrer">Microsoft Copilot for Finance course</a><p>Hands-on exercises for using Copilot in everyday finance work.</p></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/work-smarter-copilot-finance/" target="_blank" rel="noopener noreferrer">Copilot prompts for finance professionals</a><p>Ready examples of prompts that can save time on daily finance tasks.</p></li>
+      <li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately" target="_blank" rel="noopener noreferrer">Reconcile bank accounts (Business Central docs)</a><p>Shows how accounting software matches recorded transactions to bank statements; specific to Business Central.</p></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/use-ai-builder-process-invoice/" target="_blank" rel="noopener noreferrer">AI Builder invoice processing in Power Automate</a><p>A practical starting point for learning how AI can pull details out of invoices.</p></li>
+    </ul>
+    <h3>Quant &amp; investing basics</h3>
+    <ul class="picks">
+      <li><a href="https://ocw.mit.edu/courses/sloan-school-of-management/15-433-investments-spring-2003/" target="_blank" rel="noopener noreferrer">MIT OCW Investments</a><p>Explains the investing basics, such as building a portfolio and weighing risk against return.</p></li>
+      <li><a href="https://ocw.mit.edu/courses/sloan-school-of-management/15-450-analytics-of-finance-fall-2010/" target="_blank" rel="noopener noreferrer">MIT OCW Analytics of Finance</a><p>Introduces the statistics and simulations used to study financial markets; best read after the investing basics.</p></li>
+      <li><a href="https://ocw.mit.edu/courses/mathematics/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/" target="_blank" rel="noopener noreferrer">MIT OCW Math with Applications in Finance</a><p>Shows the deeper math behind quantitative finance; this one is for a later, more advanced step.</p></li>
+      <li><a href="https://www.youtube.com/watch?v=ZdqNZizZ6N0" target="_blank" rel="noopener noreferrer">Excel Personal Finance Tracker 101</a><p>A quick, practical tutorial for tracking your own income and expenses in Excel.</p></li>
+    </ul>
+    <div class="note-box"><p>We skipped the site's picks for "Backtesting, Risk &amp; Quant Pipelines" because most were off-topic, such as Dynamics 365 sales modules and unrelated code repositories.</p></div>
+    <h3>Prompting &amp; Context Design</h3>
+    <ul class="picks">
+      <li><a href="https://www.youtube.com/watch?v=_ZvnD73m40o" target="_blank" rel="noopener noreferrer">freeCodeCamp Prompt Engineering Tutorial</a><p>A broad tutorial for getting better answers from AI chatbots.</p></li>
+      <li><a href="https://www.youtube.com/watch?v=2YCaBqP8muw" target="_blank" rel="noopener noreferrer">Anthropic AI Fluency Lesson 7 (effective prompting)</a><p>A closer look at writing effective prompts, from the makers of Claude.</p></li>
+      <li><a href="https://www.youtube.com/watch?v=6vzB41UQjLo" target="_blank" rel="noopener noreferrer">Master NotebookLM in 11 Minutes</a><p>A short way to learn a tool for studying and asking questions about your own documents.</p></li>
+      <li><a href="https://www.promptingguide.ai/introduction/tips" target="_blank" rel="noopener noreferrer">Prompting Guide tips</a><p>A quick written reference for when an AI answer misses what you asked for.</p></li>
+    </ul>
+    <h3>Agents &amp; MCP</h3>
+    <ul class="picks">
+      <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic Building Effective Agents</a><p>Explains when a simple automated workflow is enough and when you need a more independent AI agent.</p></li>
+      <li><a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer">MCP reference servers</a><p>Example code showing how MCP connects AI assistants to other tools and data.</p></li>
+      <li><a href="https://academy.make.com/courses/ai-agents-advancedC01" target="_blank" rel="noopener noreferrer">Make Academy MCP course</a><p>Step-by-step lessons on giving AI agents access to outside tools, even if you don't write code.</p></li>
+    </ul>
+    <h3>Local LLMs</h3>
+    <ul class="picks">
+      <li><a href="https://docs.ollama.com/api/pull" target="_blank" rel="noopener noreferrer">Ollama &quot;Pull a model&quot;</a><p>A short reference on downloading or updating an AI model to run on your own computer.</p></li>
+      <li><a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md" target="_blank" rel="noopener noreferrer">llama.cpp models doc</a><p>Explains where to find AI models and how to download or prepare them to run on your own computer.</p></li>
+    </ul>
   </section>
 
-  <section class="body-section">
-    <h2>Practical takeaways for you</h2>
-    <p>The plan below is our suggestion, not a schedule from the original post.</p>
-    <ul>
-      <li><b>Start with Agents &amp; Automation.</b> Pick one task an AI assistant does for you every week and learn how to give it a clear brief.</li>
-      <li><b>Use Trading &amp; Finance to understand the basics.</b> Use a lesson to learn one concept, such as why markets rise or fall. Do not treat a course as a signal to buy or sell.</li>
-      <li><b>Try AI Filmmaking or Content &amp; Creators</b> when you actually want to make a video or post.</li>
-      <li><b>Continue with the <a href="./ai-agent-mastery.html">AI Agent Mastery guide</a></b>, which is already saved in this hub.</li>
-    </ul>
-    <p><b>Your first week</b></p>
-    <ul id="plan">
-      <li><label class="check"><input type="checkbox" data-k="1"><span>Choose one problem you want AI to help with.</span></label></li>
-      <li><label class="check"><input type="checkbox" data-k="2"><span>Pick one beginner lesson on that problem.</span></label></li>
-      <li><label class="check"><input type="checkbox" data-k="3"><span>Use what you learned on a small, non-private task.</span></label></li>
-      <li><label class="check"><input type="checkbox" data-k="4"><span>Explain the new idea in two or three plain sentences.</span></label></li>
-      <li><label class="check"><input type="checkbox" data-k="5"><span>Keep the one method that worked, and stop looking for more lessons on the same topic.</span></label></li>
-    </ul>
-  </section>
-
-  <section class="body-section">
-    <h2>Real vs. hype</h2>
-    <p><b>Real:</b> The site and its demo video show an organized map of AI subjects, skills, lessons, and tools. The site displays 17 subjects, 76 skills, and 33,480 resources.</p>
-    <p><b>Hype:</b> Nobody needs all 33,480 resources to become good at AI, and having access to them does not make someone an expert. The $3,671,641 "tuition saved" figure is the site's own estimate; no explanation of how it was calculated was visible on the public page.</p>
-    <p>The site calls its lessons "verified", but we did not check the individual lessons. Its search box also mentions "19,000+ materials", a different number from the 33,480 shown elsewhere.</p>
-  </section>
-
-  <section class="body-section">
-    <h2>Common mistakes and what to avoid</h2>
-    <ul>
-      <li><b>Saving instead of starting.</b> Don't just bookmark the post. Finish one lesson this week.</li>
-      <li><b>Trying to complete the whole wheel.</b> Ignore subjects you don't need right now.</li>
-      <li><b>Assuming everything is free.</b> Some tools shown in the video use credits or charge by usage. Check the price before signing up.</li>
-      <li><b>Trusting every listed lesson.</b> The site has sponsored placements. Check who made a lesson, how recent it is, and whether it fits your level.</li>
-      <li><b>Marking a skill done after only watching.</b> Tick it off after you have used it yourself.</li>
-      <li><b>Sharing private information.</b> Never enter passwords or private details to unlock a free resource list. The AI Skill Tree site records visit information, and its clipboard Paste button asks for access to what you copied; you can paste the link manually instead.</li>
-    </ul>
+  <section class="body-section" id="site">
+    <h2>Browse the full website</h2>
+    <p>Use the website itself to browse more lessons and study there. This guide keeps the map and a few starting points for offline use.</p>
+    <a class="site-btn" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">Open aiskilltree.xyz ↗</a>
   </section>
 
   <section class="body-section">
     <h2>Sources</h2>
     <ul>
       <li><a href="https://x.com/unicodef1wn/status/2138038925604405640" target="_blank" rel="noopener noreferrer">Original X post by @unicodef1wn</a></li>
-      <li><a href="https://aiskilltree.xyz" target="_blank" rel="noopener noreferrer">AI Skill Tree 2027 website</a></li>
+      <li><a href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">AI Skill Tree 2027 website</a></li>
     </ul>
-    <p>This guide uses the post, its public demo video, and the website's public landing page, checked on 30 Dec 2026. The full website is behind a follow prompt and was not opened. External links need internet; this guide works offline once saved.</p>
+    <p>Updated with the website's full map on 30 Dec 2026. External links need internet; this guide works offline once saved.</p>
   </section>
-  <footer>Study Guides · your checklist is saved on this device only</footer>
+  <footer>Study Guides · AI Skill Tree 2027</footer>
 </main>
 <script>
 (function () {
-  var key = 'study-guides-ai-skill-tree-2027';
-  var state = {};
-  try { state = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) {}
-  document.querySelectorAll('#plan input').forEach(function (box) {
-    box.checked = !!state[box.dataset.k];
-    box.addEventListener('change', function () {
-      state[box.dataset.k] = box.checked;
-      try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
-    });
-  });
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
   }

@@ -1,6 +1,5 @@
 /* Study Guides — offline service worker (relative paths, works under a subpath) */
-const VERSION = 'v2';
-const CACHE = 'study-guides-' + VERSION;
+const CACHE = 'study-guides-v3';
 const ASSETS = [
   './',
   './index.html',
