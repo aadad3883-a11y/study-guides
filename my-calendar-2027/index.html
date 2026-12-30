@@ -33,21 +33,24 @@
   <main id="monthView">
     <div class="monthnav">
       <button type="button" id="prev" aria-label="上一个月">‹</button>
-      <h2><span id="monthTitle">一月 2027</span><span class="grp" id="groupLabel"></span></h2>
+      <h2><span id="monthTitle">一月 2027</span><span class="month-lunar" id="monthLunar"></span></h2>
       <button type="button" id="next" aria-label="下一个月">›</button>
     </div>
     <table class="cal" aria-label="月历">
-      <thead><tr><th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr></thead>
+      <thead><tr><th scope="col" aria-label="星期日"><small>星期日</small><b>SUN</b><small>AHAD</small></th><th scope="col" aria-label="星期一"><small>星期一</small><b>MON</b><small>ISNIN</small></th><th scope="col" aria-label="星期二"><small>星期二</small><b>TUE</b><small>SELASA</small></th><th scope="col" aria-label="星期三"><small>星期三</small><b>WED</b><small>RABU</small></th><th scope="col" aria-label="星期四"><small>星期四</small><b>THU</b><small>KHAMIS</small></th><th scope="col" aria-label="星期五"><small>星期五</small><b>FRI</b><small>JUMAAT</small></th><th scope="col" aria-label="星期六"><small>星期六</small><b>SAT</b><small>SABTU</small></th></tr></thead>
       <tbody id="grid"></tbody>
     </table>
+    <p class="grp-note" id="groupLabel"></p>
     <div class="legend">
       <h3>图例</h3>
       <ul>
         <li><span class="sw hol">1</span>公共假期（红色数字）</li>
         <li><span class="sw school"></span>学校假期</li>
         <li><span class="sw sun">3</span>星期日</li>
-        <li><span class="sw sat">2</span>星期六</li>
+        <li><span class="sw wd">2</span>普通日子</li>
+        <li><span class="sw lunar-sw">农</span>农历</li>
         <li><span class="sw obs">节</span>节日 / 特别日子</li>
+        <li><span class="sw term">气</span>节气</li>
         <li><span class="sw state">★</span>所选州属的假期</li>
         <li><span class="sw today">今</span>今天</li>
         <li><span class="sw past wd">9</span>已过去（打叉）</li>
@@ -57,7 +60,7 @@
 
   <main id="listView" class="list" hidden></main>
 
-  <p class="foot">资料来源：<a href="https://kalendarmalaysia.com/zh/calendar/2027/" rel="noopener">kalendarmalaysia.com 跑马日历 2027</a><br>已过去的日子在马来西亚时间每天 00:00 自动打叉。</p>
+  <p class="foot">资料来源：<a href="https://kalendarmalaysia.com/zh/calendar/2027/" rel="noopener">kalendarmalaysia.com 跑马日历 2027</a><br>农历及节气：香港天文台 · 配色参考：calendarmalaysia.com<br>已过去的日子在马来西亚时间每天 00:00 自动打叉。</p>
 </div>
 
 <dialog id="detail" aria-labelledby="dlgTitle">

@@ -42,6 +42,9 @@
   // ---- Month view ----
   function renderMonth() {
     document.getElementById('monthTitle').textContent = MONTHS[month] + ' 2027';
+    var la = DATA.lunar[isoOf(month, 1)], lz = DATA.lunar[isoOf(month, daysIn(month))];
+    document.getElementById('monthLunar').textContent = la.year + '(' + la.zodiac + ')年 ' + la.month +
+      (la.year !== lz.year ? ' — ' + lz.year + '(' + lz.zodiac + ')年 ' + lz.month : (la.month !== lz.month ? ' — ' + lz.month : ''));
     var g = groupOf(state);
     document.getElementById('groupLabel').textContent = '学校假期：' + DATA.schoolGroups[g].labelZh + ' · ' + stateObj(state).zh;
     document.getElementById('prev').disabled = month === 0;
@@ -68,13 +71,19 @@
       else if (hs.length) cls.push('other-state');
       if (iso === today) cls.push('today');
       if (isPast(iso)) cls.push('past');
-      var label = (+iso.slice(5, 7)) + '月' + d + '日 ' + WD[wd];
+      var lu = DATA.lunar[iso];
+      var lunarShort = lu.day === '初一' ? lu.month : lu.month + lu.day;
+      var label = (+iso.slice(5, 7)) + '月' + d + '日 ' + WD[wd] + '，农历' + lu.month + lu.day;
+      if (lu.solarTerm) label += '，' + lu.solarTerm;
       if (hs.length) label += '，' + hs.map(function (h) { return h.nameZh; }).join('、');
       if (isPast(iso)) label += '，已过去';
       html += '<td><button type="button" class="' + cls.join(' ') + '" data-date="' + iso + '" aria-label="' + esc(label) + '">';
       html += '<span class="n">' + d + '</span>';
+      html += '<span class="lunar' + (lu.day === '初一' ? ' first' : '') + (lunarShort.length > 5 ? ' long' : '') + '">' + esc(lunarShort) + '</span>';
       if (hs.length) html += '<span class="tag h">' + esc(hs[0].nameZh) + (hs.length > 1 ? ' +' + (hs.length - 1) : '') + '</span>';
       if (os.length) html += '<span class="tag o">' + esc(os[0].nameZh) + '</span>';
+      if (lu.solarTerm && !os.some(function (o) { return o.nameZh === lu.solarTerm || o.nameZh === lu.solarTerm + '节'; }))
+        html += '<span class="tag term">' + esc(lu.solarTerm) + '</span>';
       html += '</button></td>';
       col++;
       if (col === 7 && d !== n) { html += '</tr><tr>'; col = 0; }
@@ -137,6 +146,9 @@
     var g = groupOf(state);
     document.getElementById('dlgTitle').textContent = '2027年' + fmtZh(iso) + ' ' + WD[dow(iso)] + (isPast(iso) ? '（已过去）' : (iso === klToday() ? '（今天）' : ''));
     var b = '';
+    var lu = DATA.lunar[iso];
+    var lunarHtml = '<div class="lunar-detail">农历 ' + esc(lu.year + '(' + lu.zodiac + ')年 ') + esc(lu.month + lu.day) +
+      (lu.solarTerm ? ' · 节气：' + esc(lu.solarTerm) : '') + '</div>';
     var hs = holidaysOn(iso);
     hs.forEach(function (h) {
       var mine = appliesToState(h);
@@ -156,7 +168,7 @@
       b += '<div class="ev o"><div class="t">节日 · ' + esc(o.nameZh) + '</div><div class="m">' + esc(o.nameEn) + '</div></div>';
     });
     if (!b) b = '<p class="none">这一天没有列出的假期或节日。</p>';
-    document.getElementById('dlgBody').innerHTML = b;
+    document.getElementById('dlgBody').innerHTML = lunarHtml + b;
     var dlg = document.getElementById('detail');
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }

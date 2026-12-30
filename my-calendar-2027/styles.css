@@ -108,3 +108,59 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 .foot{margin-top:14px;font-size:.75rem;color:var(--muted);text-align:center}
 .foot a{color:var(--muted)}
 [hidden]{display:none!important}
+
+/* v2: colours based on calendarmalaysia.com 2027 跑马日历 */
+:root{
+  --banner:#d71920; --holiday:#d50f16; --sunday:#d50f16; --saturday:#111111; --weekday:#111111;
+  --lunar:#d50f16; --term:#166534; --observance:#432dd7; --school:#fdf100; --school-ink:#272264;
+  --d0:#fff8a7; --d1:#add477; --d2:#8bc9ee; --d3:#ac66ac; --d4:#f4789c; --d5:#ffc679; --d6:#918ec5;
+}
+.monthnav{gap:6px}
+.monthnav button{flex:none}
+.monthnav h2{flex:1;min-width:0;background:var(--banner);color:#fff;text-align:center;border-radius:10px;padding:5px 6px;font-size:1.2rem;line-height:1.2}
+.monthnav .month-lunar{display:block;font-size:.72rem;font-weight:400;line-height:1.35}
+.grp-note{margin:4px 0 0;text-align:center;font-size:.75rem;color:var(--muted)}
+.app{padding-left:5px;padding-right:5px}
+.banner{margin:0 -5px}
+.cal{border-spacing:2px}
+.cal th,.cal th:nth-child(n){padding:4px 0;line-height:1.1;color:#272264;font-weight:700}
+.cal th small{display:block;font-size:.58rem;font-weight:500}
+.cal th b{display:block;font-size:.86rem;font-weight:800;margin:1px 0}
+.cal th:nth-child(1){background:var(--d0)}
+.cal th:nth-child(2){background:var(--d1)}
+.cal th:nth-child(3){background:var(--d2)}
+.cal th:nth-child(4){background:var(--d3)}
+.cal th:nth-child(5){background:var(--d4)}
+.cal th:nth-child(7){background:var(--d6)}
+.cal th:nth-child(6){background:var(--d5)}
+.cal th:nth-child(1),.cal th:nth-child(1) small:first-child{color:#b80c12}
+.cal th:nth-child(4),.cal th:nth-child(7){color:#100d32}
+.day{min-height:86px;border-color:#b8b8c4}
+.day.empty{border-color:transparent}
+.day .n{font-size:1.65rem;font-weight:800;line-height:1.1}
+.day .lunar{display:block;max-width:100%;color:var(--lunar);font-size:9px;line-height:1.25;white-space:nowrap;letter-spacing:-.3px;font-weight:600;margin:1px 0}
+.day .lunar.first{font-weight:800;background:#fde8d7;border-radius:3px;padding:0 3px}
+.day .lunar.long{white-space:normal;text-align:center}
+.day .tag{font-size:9px}
+.day .tag.term,.sw.term{color:var(--term)}
+.sw.lunar-sw{color:var(--lunar)}
+.day.past .lunar{opacity:.7}
+.item.school{border-left:4px solid #e0d000}
+.lunar-detail{color:var(--lunar);font-weight:700;margin:0 0 10px}
+@media (prefers-color-scheme: dark){
+  :root{
+    --holiday:#ff7b7b; --sunday:#ff7b7b; --saturday:#f5f5f5; --weekday:#f5f5f5;
+    --lunar:#ff9b9b; --term:#86efac; --observance:#b4b0ff; --school:#494310; --school-ink:#fef3a8;
+  }
+  .day{border-color:var(--border)}
+  .day.empty{border-color:transparent}
+  .day .lunar.first{background:#3f3020}
+  .item.school{border-left-color:#8a7d20}
+}
+@media (prefers-color-scheme: dark){
+  .day.school.sun .n,.day.school.hol .n,.day.school .tag.h,.day.school .lunar{color:#ffb3b3}
+}
+.cal th:nth-child(4){color:#000}
+@media (prefers-color-scheme: light){
+  .day.school.sun .n,.day.school.hol .n,.day.school .tag.h,.day.school .lunar{color:#b00008}
+}
