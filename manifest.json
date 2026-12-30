@@ -1,7 +1,7 @@
 {
   "name": "Study Guides",
   "short_name": "Study Guides",
-  "description": "Two interactive study guides that work offline: finance & trading, and AI agent mastery.",
+  "description": "Interactive study guides that work offline: finance & trading, AI agent mastery, and learning AI.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
