@@ -3,448 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI Skill Tree 2027 — Learn One Useful Skill at a Time</title>
-<meta name="description" content="A plain-English guide to AI Skill Tree 2027 and how to learn AI one useful skill at a time.">
+<title>AI Skill Tree 2027, picked for you</title>
+<meta name="description" content="Ten selected skills for accounting, investing and daily AI use, with direct links to each lesson.">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="theme-color" content="#b45309">
 <style>
-:root{--bg:#fbf6ee;--panel:#fffdf9;--ink:#2b2118;--mut:#6f6255;--line:#eadfce;--acc:#b45309;--acc2:#f6e7d3;--ok:#2f7d4f;--okbg:#e6f4ea;--shadow:0 2px 10px rgba(90,60,20,.08)}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1612;--panel:#251e18;--ink:#f3e9dc;--mut:#b8a894;--line:#3a2f25;--acc:#f0a554;--acc2:#3a2a1c;--ok:#7fd39b;--okbg:#1e3326;--shadow:0 2px 10px rgba(0,0,0,.35)}}
+:root{--bg:#fbf6ee;--panel:#fffdf9;--ink:#2b2118;--mut:#6f6255;--line:#eadfce;--acc:#b45309;--acc2:#f6e7d3}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1612;--panel:#251e18;--ink:#f3e9dc;--mut:#b8a894;--line:#3a2f25;--acc:#f0a554;--acc2:#3a2a1c}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;line-height:1.55}
-.wrap{max-width:720px;margin:0 auto;padding:28px 18px 40px;padding-top:calc(28px + env(safe-area-inset-top))}
-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-header img{width:60px;height:60px;border-radius:16px;box-shadow:var(--shadow)}
-h1{font-size:28px;margin:0;letter-spacing:-.01em}
-.lead{margin:2px 0 0;color:var(--mut);font-size:15px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--acc2);color:var(--acc);margin:6px 0 20px;transition:background .3s,color .3s}
-.badge.ok{background:var(--okbg);color:var(--ok)}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.8}
-.grid{display:grid;gap:14px}
-.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--acc);outline:none}
-.card .top{display:flex;align-items:center;gap:12px}
-.card .ico{font-size:30px;line-height:1}
-.card h2{font-size:19px;margin:0}
-.card .sub{color:var(--mut);font-size:13px;margin:1px 0 0}
-.card p{margin:10px 0 10px;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--acc2);color:var(--acc);font-weight:600}
-.open{display:inline-block;margin-top:12px;font-weight:700;color:var(--acc)}
-.howto{margin-top:26px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:16px 18px}
-.howto h3{margin:0 0 8px;font-size:16px}
-.howto ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink)}
-.howto li{margin:4px 0}
-.howto .note{margin:10px 0 0;font-size:13px;color:var(--mut)}
-footer{margin-top:26px;font-size:12.5px;color:var(--mut);text-align:center}
-
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
 a{color:var(--acc)}
-h1{font-size:28px;line-height:1.2;margin:20px 0 8px}
-.back{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;padding:6px 0}
-.lead{margin-bottom:16px}
-.body-section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin:14px 0}
-.body-section h2{font-size:20px;line-height:1.3;margin:0 0 10px}
-p,li{font-size:16px;overflow-wrap:anywhere}
-.body-section p{margin:8px 0}
-.body-section p:last-child{margin-bottom:0}
-ul,ol{padding-left:22px}
-li{margin:7px 0}
-.body-section ul:last-child,.body-section ol:last-child{margin-bottom:0}
-summary{cursor:pointer;font-weight:700;color:var(--acc);padding:6px 0}
-.check{display:flex;align-items:flex-start;gap:12px;list-style:none;margin-left:-22px;padding:5px 0;cursor:pointer}
-.check input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--acc);flex:none}
-.body-section{margin-bottom:14px}
-footer{margin-bottom:36px}
-
-nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-nav.jump a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-size:14px;font-weight:600}
-.site-btn{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;text-decoration:none;padding:10px 16px;border-radius:12px;margin-top:8px}
-kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px}
-.note-box{background:var(--acc2);border-radius:12px;padding:12px 14px;margin-top:14px}
-.note-box p{font-size:14.5px}
-.note-box ul{margin:6px 0 0}
-.note-box li{font-size:14.5px;margin:4px 0}
-details.subject{border-top:1px solid var(--line)}
-details.subject summary{padding:12px 0;overflow-wrap:anywhere}
-.small{font-size:12.5px;font-weight:500;color:var(--mut);white-space:nowrap;display:inline-block;margin-left:4px}
-ul.skills{list-style:none;padding:0;margin:0 0 8px}
-ul.skills li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;margin:0;padding:8px 0;border-top:1px dashed var(--line)}
-.count{flex:none;max-width:40%;text-align:right;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
-.zero .count{color:var(--acc);font-weight:700}
-.body-section h3{font-size:17px;line-height:1.35;margin:22px 0 8px}
-ul.picks{list-style:none;padding:0}
-ul.picks li+li{border-top:1px solid var(--line);padding-top:10px}
-ul.picks a{font-weight:650}
-ul.picks p{margin:2px 0 0;color:var(--mut);font-size:14.5px}
-@media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.body-section{padding:14px}h1{font-size:26px}}
-
-ul.skills{display:grid;gap:8px;margin-top:4px}
-ul.skills li{display:block;position:relative;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
-ul.skills li:hover{border-color:var(--acc)}
-a.skill-link,a.yt,a.pick-link{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none}
-a.skill-link{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;border-radius:11px;color:var(--ink);font-size:15px;line-height:1.4;overflow-wrap:anywhere}
-.skill-name{font-weight:600;min-width:0}
-.skill-link .arrow{color:var(--acc);font-size:13px}
-ul.skills .count{display:flex;align-items:center;min-height:36px;max-width:none;padding-right:104px;text-align:left}
-a.yt{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;justify-content:center;min-height:36px;width:94px;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:var(--acc2);color:var(--acc);font-size:12.5px;font-weight:700;white-space:nowrap}
-a.skill-link:hover,a.pick-link:hover{background:var(--acc2)}
-a.skill-link:active,a.pick-link:active{background:var(--line)}
-a.yt:hover{background:var(--panel);border-color:var(--acc)}
-a.yt:active{background:var(--line)}
-a.skill-link:focus-visible,a.yt:focus-visible,a.pick-link:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media(min-width:560px){
- a.skill-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:54px;padding:8px 112px 8px 10px}
- ul.skills .count{padding-right:0;text-align:right;justify-content:flex-end}
- a.yt{top:50%;bottom:auto;transform:translateY(-50%)}
-}
-ul.picks a.pick-link{display:block;padding:7px 8px;margin:0 -8px;border-radius:10px;font-weight:400}
-.pick-title{display:block;font-weight:650;color:var(--acc);text-decoration:underline;text-underline-offset:2px}
-.pick-desc{display:block;margin-top:2px;color:var(--mut);font-size:14.5px}
-.toast{position:fixed;z-index:20;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;text-align:center;overflow-wrap:anywhere;box-shadow:0 4px 18px rgba(0,0,0,.25);pointer-events:none}
-.toast[hidden]{display:none}
+.back{display:inline-block;text-decoration:none;font-size:14px;font-weight:600;padding:5px 0;margin-bottom:12px}
+h1{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}
+h2{font-size:21px;line-height:1.3;margin:0 0 12px}
+.lead{margin:0;color:var(--mut)}
+section{margin-top:24px}
+ol.skills,ul{list-style:none;padding:0;margin:0}
+ol.skills{display:grid;gap:12px}
+.skill,.panel,details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+h3{font-size:18px;line-height:1.35;margin:0}
+.num{color:var(--mut);font-weight:600}
+.tags{display:flex;gap:5px}
+.tag{font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--acc2);color:var(--acc)}
+.tag.optional{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.why{margin:7px 0 10px;font-size:15px}
+.lessons li{border-top:1px solid var(--line)}
+.lesson{display:block;padding:11px 0;text-decoration:none}
+.lesson .title{display:block;font-weight:550;color:var(--acc);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.lesson:hover .title{text-decoration-color:currentColor}
+.lesson:active{background:var(--acc2)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+.meta{display:block;margin-top:2px;color:var(--mut);font-size:13.5px;line-height:1.4}
+details{padding-top:4px;padding-bottom:4px}
+summary{cursor:pointer;font-size:18px;font-weight:700;padding:12px 0}
+.skip{padding-bottom:10px}
+.skip li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.skip strong{font-weight:600}
+.panel p{margin:0 0 10px;font-size:15px}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}
+footer p{margin:0 0 8px}
 </style>
 </head>
 <body>
 <main class="wrap">
   <a class="back" href="./index.html">← All Study Guides</a>
-  <h1>🌳 AI Skill Tree 2027</h1>
-  <p class="lead">Learn one useful AI skill at a time. Based on a post by @unicodef1wn from 30 Dec 2026 (Malaysia time).</p>
-  <div class="chips"><span class="chip">Beginner friendly</span><span class="chip">17 subjects</span><span class="chip">76 skills</span><span class="chip">Offline guide</span></div>
-  <p style="margin:14px 0 0"><a class="site-btn" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">Open AI Skill Tree 2027 ↗</a></p>
-  <nav class="jump" aria-label="On this page"><a href="#how-to-use">How to use</a><a href="#map">Full map</a><a href="#top-picks">Top picks</a></nav>
+  <header>
+    <h1>AI Skill Tree 2027, picked for you</h1>
+    <p class="lead">I went through the site and kept only what's worth your time. Tap any lesson to open it directly.</p>
+  </header>
 
-  <section class="body-section">
-    <h2>What it is</h2>
-    <p>AI Skill Tree 2027 is a website that collects free AI lessons and projects in one place. An interactive wheel groups them into 17 subjects and 76 smaller skills.</p>
-    <p>The post says the site has 33,480 free resources and replaces $3.6 million of paid courses. It is better treated as a directory: it helps you find something to learn, but it does not teach you by itself.</p>
-  </section>
-
-  <section class="body-section">
-    <h2>Real vs. hype</h2>
-    <p><b>Real:</b> The site and its demo video show an organized map of AI subjects, skills, lessons, and tools. The site displays 17 subjects, 76 skills, and 33,480 resources.</p>
-    <p><b>Hype:</b> Nobody needs all 33,480 resources to become good at AI, and having access to them does not make someone an expert. The $3,671,641 "tuition saved" figure is the site's own estimate; no explanation of how it was calculated was visible on the public page.</p>
-    <p>The site calls its lessons "verified", but we only checked that our selected links open; we did not review every lesson. Its search box also mentions "19,000+ materials", a different number from the 33,480 shown elsewhere.</p>
-  </section>
-
-  <section class="body-section">
-    <h2>The method</h2>
-    <ol>
-      <li><b>Pick one skill.</b> Choose something that solves a problem you have now.</li>
-      <li><b>Study one lesson.</b> Finish it before looking for another.</li>
-      <li><b>Practise.</b> Use what you learned on a small, non-private task, then mark the skill as learned.</li>
+  <section id="start-here">
+    <h2>Start here</h2>
+    <ol class="skills">
+    <li class="skill" id="skill-1">
+      <div class="top"><h3><span class="num">1.</span> Excel &amp; SQL</h3><div class="tags"><span class="tag">Work</span></div></div>
+      <p class="why">Save time working with large ledgers, reports and transaction data.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=Vl0H-qTclOg" target="_blank" rel="noopener noreferrer"><span class="title">freeCodeCamp Excel full course</span><span class="meta">Video · freeCodeCamp · Beginner</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=LgXzzu68j7M" target="_blank" rel="noopener noreferrer"><span class="title">Kevin Stratvert Excel for beginners</span><span class="meta">Video · Kevin Stratvert · Beginner</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=HXV3zeQKqGY" target="_blank" rel="noopener noreferrer"><span class="title">freeCodeCamp SQL full course</span><span class="meta">Video · freeCodeCamp · Beginner</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=7S_tz1z_5bA" target="_blank" rel="noopener noreferrer"><span class="title">Programming with Mosh SQL</span><span class="meta">Video · Programming with Mosh · Beginner</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-2">
+      <div class="top"><h3><span class="num">2.</span> AI for Accounting &amp; Finance</h3><div class="tags"><span class="tag">Work</span></div></div>
+      <p class="why">Use AI for everyday finance tasks, invoices and bank reconciliation.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://learn.microsoft.com/en-us/training/modules/empower-workforce-copilot-finance/" target="_blank" rel="noopener noreferrer"><span class="title">Microsoft Copilot for Finance</span><span class="meta">Course · Microsoft Learn · Beginner</span></a></li>
+        <li><a class="lesson" href="https://learn.microsoft.com/en-us/training/modules/work-smarter-copilot-finance/" target="_blank" rel="noopener noreferrer"><span class="title">Copilot prompts for finance professionals</span><span class="meta">Course · Microsoft Learn · Beginner</span></a></li>
+        <li><a class="lesson" href="https://learn.microsoft.com/en-us/training/modules/use-ai-builder-process-invoice/" target="_blank" rel="noopener noreferrer"><span class="title">AI Builder invoice processing</span><span class="meta">Course · Microsoft Learn · Intermediate</span></a></li>
+        <li><a class="lesson" href="https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately" target="_blank" rel="noopener noreferrer"><span class="title">Reconcile bank accounts</span><span class="meta">Docs · Microsoft Business Central · Beginner</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-3">
+      <div class="top"><h3><span class="num">3.</span> Prompting</h3><div class="tags"><span class="tag">AI tools</span></div></div>
+      <p class="why">Get more accurate answers from the AI you use every day.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=_ZvnD73m40o" target="_blank" rel="noopener noreferrer"><span class="title">freeCodeCamp Prompt Engineering Tutorial</span><span class="meta">Video · freeCodeCamp · Beginner</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=2YCaBqP8muw" target="_blank" rel="noopener noreferrer"><span class="title">Anthropic AI Fluency Lesson 7</span><span class="meta">Video · Anthropic · Beginner</span></a></li>
+        <li><a class="lesson" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer"><span class="title">Anthropic Prompt Engineering Guide</span><span class="meta">Docs · Anthropic · Intermediate</span></a></li>
+        <li><a class="lesson" href="https://www.promptingguide.ai/introduction/tips" target="_blank" rel="noopener noreferrer"><span class="title">Prompting Guide tips</span><span class="meta">Guide · Prompting Guide · Beginner</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-4">
+      <div class="top"><h3><span class="num">4.</span> AI at work</h3><div class="tags"><span class="tag">AI tools</span></div></div>
+      <p class="why">Choose the right assistant for daily work and learning from documents.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://academy.claude.com/courses/introduction-to-claude-cowork" target="_blank" rel="noopener noreferrer"><span class="title">Introduction to Claude Cowork</span><span class="meta">Course · Claude Academy · Beginner</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=-_FizlRlfYs" target="_blank" rel="noopener noreferrer"><span class="title">How to Master Google Gemini in 2026</span><span class="meta">Video · Paul J Lipsky · Beginner</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=6vzB41UQjLo" target="_blank" rel="noopener noreferrer"><span class="title">Master NotebookLM in 11 Minutes</span><span class="meta">Video · Aishwarya Srinivasan · Beginner</span></a></li>
+        <li><a class="lesson" href="https://github.com/f/prompts.chat/tree/main/src/content/book" target="_blank" rel="noopener noreferrer"><span class="title">prompts.chat prompt book</span><span class="meta">Book · prompts.chat · Beginner</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-5">
+      <div class="top"><h3><span class="num">5.</span> Investing foundations</h3><div class="tags"><span class="tag">Money</span></div></div>
+      <p class="why">Understand risk and returns before making your own investment decisions.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://ocw.mit.edu/courses/sloan-school-of-management/15-433-investments-spring-2003/" target="_blank" rel="noopener noreferrer"><span class="title">MIT OCW Investments</span><span class="meta">Course · MIT OpenCourseWare · Intermediate</span></a></li>
+        <li><a class="lesson" href="https://ocw.mit.edu/courses/sloan-school-of-management/15-450-analytics-of-finance-fall-2010/" target="_blank" rel="noopener noreferrer"><span class="title">MIT OCW Analytics of Finance</span><span class="meta">Course · MIT OpenCourseWare · Advanced</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=ZdqNZizZ6N0" target="_blank" rel="noopener noreferrer"><span class="title">Excel Personal Finance Tracker 101</span><span class="meta">Video · MyOnlineTrainingHub · Beginner</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-6">
+      <div class="top"><h3><span class="num">6.</span> AI basics</h3><div class="tags"><span class="tag">AI tools</span></div></div>
+      <p class="why">Understand what AI can and can't do, so you know when to double-check it.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=rRrBbyv3ChM" target="_blank" rel="noopener noreferrer"><span class="title">FULL Claude Tutorial for Beginners 2026</span><span class="meta">Video · AI Foundations · Beginner</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=5NgNicANyqM" target="_blank" rel="noopener noreferrer"><span class="title">Harvard CS50 AI with Python</span><span class="meta">Video · Harvard CS50 · Intermediate · Long (about 12 hours), optional</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-7">
+      <div class="top"><h3><span class="num">7.</span> AI agents &amp; automation</h3><div class="tags"><span class="tag">AI tools</span></div></div>
+      <p class="why">See which repetitive tasks you can hand to AI and how to keep them under control.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer"><span class="title">Anthropic Building Effective Agents</span><span class="meta">Article · Anthropic · Intermediate</span></a></li>
+        <li><a class="lesson" href="https://www.deeplearning.ai/courses/agent-harness-engineering" target="_blank" rel="noopener noreferrer"><span class="title">DeepLearning.AI Agent Harness Engineering</span><span class="meta">Course · DeepLearning.AI · Advanced</span></a></li>
+        <li><a class="lesson" href="https://huggingface.co/learn/training-agents-course" target="_blank" rel="noopener noreferrer"><span class="title">Hugging Face Training Agents course</span><span class="meta">Course · Hugging Face · Advanced</span></a></li>
+        <li><a class="lesson" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer"><span class="title">MCP reference servers</span><span class="meta">Code · GitHub · Model Context Protocol · Advanced</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-8">
+      <div class="top"><h3><span class="num">8.</span> AI video for the family business</h3><div class="tags"><span class="tag">Business</span></div></div>
+      <p class="why">Make simple promotional videos for the family business without a production team.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=fQuJdcdLpEY" target="_blank" rel="noopener noreferrer"><span class="title">Full AI Filmmaking Course 2026</span><span class="meta">Video · AI Master · Beginner</span></a></li>
+        <li><a class="lesson" href="https://www.youtube.com/watch?v=_EBgsqO0qj4" target="_blank" rel="noopener noreferrer"><span class="title">Kling AI free tutorial</span><span class="meta">Video · Ai With Shivam · Beginner</span></a></li>
+        <li><a class="lesson" href="https://help.descript.com/ai-assistant/ai-video-maker" target="_blank" rel="noopener noreferrer"><span class="title">Descript AI video maker</span><span class="meta">Docs · Descript · Beginner</span></a></li>
+        <li><a class="lesson" href="https://help.descript.com/visuals/captions" target="_blank" rel="noopener noreferrer"><span class="title">Descript captions</span><span class="meta">Docs · Descript · Beginner</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-9">
+      <div class="top"><h3><span class="num">9.</span> AI coding assistants</h3><div class="tags"><span class="tag">AI tools</span><span class="tag optional">Optional</span></div></div>
+      <p class="why">Build small tools of your own for work, only if you want to try coding.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener noreferrer"><span class="title">Claude Code quickstart</span><span class="meta">Docs · Claude Code · Beginner</span></a></li>
+        <li><a class="lesson" href="https://code.claude.com/docs/en/mcp-quickstart" target="_blank" rel="noopener noreferrer"><span class="title">Connect to MCP servers</span><span class="meta">Docs · Claude Code · Intermediate</span></a></li>
+      </ul>
+    </li>
+    <li class="skill" id="skill-10">
+      <div class="top"><h3><span class="num">10.</span> Run AI on your own laptop</h3><div class="tags"><span class="tag">AI tools</span><span class="tag optional">Optional</span></div></div>
+      <p class="why">Learn how to run an AI model privately on your own computer, if you need it later.</p>
+      <ul class="lessons">
+        <li><a class="lesson" href="https://docs.ollama.com/api/pull" target="_blank" rel="noopener noreferrer"><span class="title">Ollama &quot;Pull a model&quot;</span><span class="meta">Docs · Ollama · Intermediate</span></a></li>
+        <li><a class="lesson" href="https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md" target="_blank" rel="noopener noreferrer"><span class="title">llama.cpp models doc</span><span class="meta">Docs · llama.cpp · Intermediate</span></a></li>
+      </ul>
+    </li>
     </ol>
   </section>
 
-  <section class="body-section">
-    <h2>Key ideas</h2>
-    <ul>
-      <li><b>Split a big subject into small skills.</b> In the demo, Game Dev includes game art, coding game mechanics, building games, and publishing and marketing them.</li>
-      <li><b>Skills connect.</b> Making a game can also need images, 3D design, coding, and audio.</li>
-      <li><b>Learn skills separately from tools.</b> The Skills tab is about what you want to be able to do. The Tools tab groups software, such as video, image, audio, and automation tools.</li>
-      <li><b>Track what you know.</b> Each skill has a checkbox so you can mark it as learned.</li>
-    </ul>
-  </section>
-
-  <section class="body-section" id="how-to-use">
-    <h2>How to use the site</h2>
-    <ol>
-      <li><b>Open <a href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">AI Skill Tree 2027</a>.</b> Everything on the site is on this one page.</li>
-      <li><b>Unlock it.</b> Paste the link to the X post, then click "Follow on X". When we tried it, clicking the button was enough to unlock the site; actually following the author was not needed.</li>
-      <li><b>Find a skill.</b> Press <kbd>F</kbd> on a keyboard, or use Find, to search for a skill by name.</li>
-      <li><b>Filter the materials.</b> Choose All, Top, Video, Docs, Repo, Course or X.</li>
-    </ol>
-    <div class="note-box">
-      <p><b>Good to know</b></p>
-      <ul>
-        <li>The homepage claims 33,480 resources, but the search box says 19,000+. The site gives two different numbers.</li>
-        <li>"AI Agency &amp; Freelancing" and "AI E-commerce &amp; Shopify Automation" show 0 materials.</li>
-        <li>Some skills list materials that are not really about that skill, so check each one before spending time on it.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="body-section" id="map">
-    <h2>The full map: 17 subjects, 76 skills</h2>
-    <p>Tap a skill to copy its name and open the site (press F and paste), or tap ▶ YouTube for free video lessons.</p>
-    <details class="subject">
-      <summary><span>1. AI Foundations</span> <span class="small">5 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Basics &amp; Free Certificates"><span class="skill-name">AI Basics &amp; Free Certificates <span class="arrow" aria-hidden="true">↗</span></span><span class="count">230 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Basics%20%26%20Free%20Certificates%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Basics &amp; Free Certificates (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Prompting &amp; Context Design"><span class="skill-name">Prompting &amp; Context Design <span class="arrow" aria-hidden="true">↗</span></span><span class="count">149 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Prompting%20%26%20Context%20Design%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Prompting &amp; Context Design (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI for Learning &amp; Languages"><span class="skill-name">AI for Learning &amp; Languages <span class="arrow" aria-hidden="true">↗</span></span><span class="count">298 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20for%20Learning%20%26%20Languages%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI for Learning &amp; Languages (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Productivity &amp; Office Work"><span class="skill-name">Productivity &amp; Office Work <span class="arrow" aria-hidden="true">↗</span></span><span class="count">276 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Productivity%20%26%20Office%20Work%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Productivity &amp; Office Work (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Health, Fitness &amp; Wellbeing"><span class="skill-name">Health, Fitness &amp; Wellbeing <span class="arrow" aria-hidden="true">↗</span></span><span class="count">257 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Health%2C%20Fitness%20%26%20Wellbeing%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Health, Fitness &amp; Wellbeing (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>2. Vibecoding &amp; Dev</span> <span class="small">5 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Vibecoding Foundations &amp; First App"><span class="skill-name">Vibecoding Foundations &amp; First App <span class="arrow" aria-hidden="true">↗</span></span><span class="count">255 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Vibecoding%20Foundations%20%26%20First%20App%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Vibecoding Foundations &amp; First App (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Coding Assistants (Claude Code, Cursor)"><span class="skill-name">AI Coding Assistants (Claude Code, Cursor) <span class="arrow" aria-hidden="true">↗</span></span><span class="count">3,731 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Coding%20Assistants%20(Claude%20Code%2C%20Cursor)%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Coding Assistants (Claude Code, Cursor) (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Frontend, Full-Stack &amp; APIs"><span class="skill-name">Frontend, Full-Stack &amp; APIs <span class="arrow" aria-hidden="true">↗</span></span><span class="count">121 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Frontend%2C%20Full-Stack%20%26%20APIs%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Frontend, Full-Stack &amp; APIs (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="DevOps, Debugging &amp; Automated QA"><span class="skill-name">DevOps, Debugging &amp; Automated QA <span class="arrow" aria-hidden="true">↗</span></span><span class="count">1,040 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=DevOps%2C%20Debugging%20%26%20Automated%20QA%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for DevOps, Debugging &amp; Automated QA (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI SaaS, Startups &amp; Indie Hacking"><span class="skill-name">AI SaaS, Startups &amp; Indie Hacking <span class="arrow" aria-hidden="true">↗</span></span><span class="count">433 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20SaaS%2C%20Startups%20%26%20Indie%20Hacking%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI SaaS, Startups &amp; Indie Hacking (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>3. Agents &amp; Automation</span> <span class="small">4 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Agent Fundamentals &amp; Tool Calling"><span class="skill-name">Agent Fundamentals &amp; Tool Calling <span class="arrow" aria-hidden="true">↗</span></span><span class="count">210 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Agent%20Fundamentals%20%26%20Tool%20Calling%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Agent Fundamentals &amp; Tool Calling (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="MCP Servers &amp; Workflow Automation"><span class="skill-name">MCP Servers &amp; Workflow Automation <span class="arrow" aria-hidden="true">↗</span></span><span class="count">462 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=MCP%20Servers%20%26%20Workflow%20Automation%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for MCP Servers &amp; Workflow Automation (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Sales &amp; Customer Support"><span class="skill-name">AI Sales &amp; Customer Support <span class="arrow" aria-hidden="true">↗</span></span><span class="count">292 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Sales%20%26%20Customer%20Support%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Sales &amp; Customer Support (opens in a new tab)">▶ YouTube</a></li>
-        <li class="zero"><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Agency &amp; Freelancing"><span class="skill-name">AI Agency &amp; Freelancing <span class="arrow" aria-hidden="true">↗</span></span><span class="count">0 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Agency%20%26%20Freelancing%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Agency &amp; Freelancing (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>4. AI Filmmaking</span> <span class="small">5 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Story, Script &amp; Visual Look Dev"><span class="skill-name">Story, Script &amp; Visual Look Dev <span class="arrow" aria-hidden="true">↗</span></span><span class="count">160 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Story%2C%20Script%20%26%20Visual%20Look%20Dev%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Story, Script &amp; Visual Look Dev (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Video Models (Kling, Veo, Sora, Seedance)"><span class="skill-name">AI Video Models (Kling, Veo, Sora, Seedance) <span class="arrow" aria-hidden="true">↗</span></span><span class="count">587 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Video%20Models%20(Kling%2C%20Veo%2C%20Sora%2C%20Seedance)%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Video Models (Kling, Veo, Sora, Seedance) (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Photo &amp; Video Editing"><span class="skill-name">AI Photo &amp; Video Editing <span class="arrow" aria-hidden="true">↗</span></span><span class="count">113 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Photo%20%26%20Video%20Editing%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Photo &amp; Video Editing (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="DaVinci Resolve &amp; Finishing"><span class="skill-name">DaVinci Resolve &amp; Finishing <span class="arrow" aria-hidden="true">↗</span></span><span class="count">389 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=DaVinci%20Resolve%20%26%20Finishing%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for DaVinci Resolve &amp; Finishing (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Open-Source Video &amp; Audio Models"><span class="skill-name">Open-Source Video &amp; Audio Models <span class="arrow" aria-hidden="true">↗</span></span><span class="count">341 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Open-Source%20Video%20%26%20Audio%20Models%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Open-Source Video &amp; Audio Models (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>5. Image Gen &amp; ComfyUI</span> <span class="small">4 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Image Prompting &amp; Midjourney"><span class="skill-name">Image Prompting &amp; Midjourney <span class="arrow" aria-hidden="true">↗</span></span><span class="count">291 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Image%20Prompting%20%26%20Midjourney%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Image Prompting &amp; Midjourney (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Stable Diffusion, Flux &amp; LoRA Training"><span class="skill-name">Stable Diffusion, Flux &amp; LoRA Training <span class="arrow" aria-hidden="true">↗</span></span><span class="count">1,213 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Stable%20Diffusion%2C%20Flux%20%26%20LoRA%20Training%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Stable Diffusion, Flux &amp; LoRA Training (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="ComfyUI Workflows &amp; Custom Nodes"><span class="skill-name">ComfyUI Workflows &amp; Custom Nodes <span class="arrow" aria-hidden="true">↗</span></span><span class="count">1,108 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=ComfyUI%20Workflows%20%26%20Custom%20Nodes%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for ComfyUI Workflows &amp; Custom Nodes (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Fashion, Interior &amp; Architecture AI"><span class="skill-name">Fashion, Interior &amp; Architecture AI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">271 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Fashion%2C%20Interior%20%26%20Architecture%20AI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Fashion, Interior &amp; Architecture AI (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>6. Motion Design</span> <span class="small">4 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Motion Principles &amp; After Effects"><span class="skill-name">Motion Principles &amp; After Effects <span class="arrow" aria-hidden="true">↗</span></span><span class="count">215 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Motion%20Principles%20%26%20After%20Effects%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Motion Principles &amp; After Effects (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="CSS, Web &amp; GSAP Animation"><span class="skill-name">CSS, Web &amp; GSAP Animation <span class="arrow" aria-hidden="true">↗</span></span><span class="count">86 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=CSS%2C%20Web%20%26%20GSAP%20Animation%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for CSS, Web &amp; GSAP Animation (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Remotion &amp; Video-as-Code"><span class="skill-name">Remotion &amp; Video-as-Code <span class="arrow" aria-hidden="true">↗</span></span><span class="count">43 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Remotion%20%26%20Video-as-Code%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Remotion &amp; Video-as-Code (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Motion Graphics &amp; Interactive Rive"><span class="skill-name">AI Motion Graphics &amp; Interactive Rive <span class="arrow" aria-hidden="true">↗</span></span><span class="count">140 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Motion%20Graphics%20%26%20Interactive%20Rive%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Motion Graphics &amp; Interactive Rive (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>7. 3D &amp; Spatial</span> <span class="small">5 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Blender Basics &amp; 3D Modeling"><span class="skill-name">Blender Basics &amp; 3D Modeling <span class="arrow" aria-hidden="true">↗</span></span><span class="count">189 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Blender%20Basics%20%26%203D%20Modeling%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Blender Basics &amp; 3D Modeling (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Materials, Lighting &amp; Rendering"><span class="skill-name">Materials, Lighting &amp; Rendering <span class="arrow" aria-hidden="true">↗</span></span><span class="count">56 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Materials%2C%20Lighting%20%26%20Rendering%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Materials, Lighting &amp; Rendering (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Gaussian Splatting &amp; Photogrammetry"><span class="skill-name">Gaussian Splatting &amp; Photogrammetry <span class="arrow" aria-hidden="true">↗</span></span><span class="count">42 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Gaussian%20Splatting%20%26%20Photogrammetry%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Gaussian Splatting &amp; Photogrammetry (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Interactive 3D &amp; WebGL (Three.js)"><span class="skill-name">Interactive 3D &amp; WebGL (Three.js) <span class="arrow" aria-hidden="true">↗</span></span><span class="count">82 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Interactive%203D%20%26%20WebGL%20(Three.js)%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Interactive 3D &amp; WebGL (Three.js) (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Blender Python Scripting &amp; Pipelines"><span class="skill-name">Blender Python Scripting &amp; Pipelines <span class="arrow" aria-hidden="true">↗</span></span><span class="count">75 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Blender%20Python%20Scripting%20%26%20Pipelines%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Blender Python Scripting &amp; Pipelines (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>8. Game Dev</span> <span class="small">5 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Game Art, Sprites &amp; 3D Assets"><span class="skill-name">AI Game Art, Sprites &amp; 3D Assets <span class="arrow" aria-hidden="true">↗</span></span><span class="count">62 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Game%20Art%2C%20Sprites%20%26%203D%20Assets%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Game Art, Sprites &amp; 3D Assets (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Coding for Games &amp; Mechanics"><span class="skill-name">AI Coding for Games &amp; Mechanics <span class="arrow" aria-hidden="true">↗</span></span><span class="count">75 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Coding%20for%20Games%20%26%20Mechanics%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Coding for Games &amp; Mechanics (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Godot, Web &amp; Roblox Games"><span class="skill-name">Godot, Web &amp; Roblox Games <span class="arrow" aria-hidden="true">↗</span></span><span class="count">147 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Godot%2C%20Web%20%26%20Roblox%20Games%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Godot, Web &amp; Roblox Games (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Unity &amp; Unreal Engine with AI"><span class="skill-name">Unity &amp; Unreal Engine with AI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">50 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Unity%20%26%20Unreal%20Engine%20with%20AI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Unity &amp; Unreal Engine with AI (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Publishing &amp; Marketing Games"><span class="skill-name">Publishing &amp; Marketing Games <span class="arrow" aria-hidden="true">↗</span></span><span class="count">33 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Publishing%20%26%20Marketing%20Games%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Publishing &amp; Marketing Games (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>9. Audio &amp; Voice</span> <span class="small">5 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Music Creation (Suno &amp; Udio)"><span class="skill-name">AI Music Creation (Suno &amp; Udio) <span class="arrow" aria-hidden="true">↗</span></span><span class="count">221 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Music%20Creation%20(Suno%20%26%20Udio)%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Music Creation (Suno &amp; Udio) (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Mixing, Mastering &amp; Releasing"><span class="skill-name">Mixing, Mastering &amp; Releasing <span class="arrow" aria-hidden="true">↗</span></span><span class="count">110 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Mixing%2C%20Mastering%20%26%20Releasing%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Mixing, Mastering &amp; Releasing (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Voiceover &amp; Text-to-Speech (ElevenLabs)"><span class="skill-name">Voiceover &amp; Text-to-Speech (ElevenLabs) <span class="arrow" aria-hidden="true">↗</span></span><span class="count">235 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Voiceover%20%26%20Text-to-Speech%20(ElevenLabs)%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Voiceover &amp; Text-to-Speech (ElevenLabs) (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Dubbing, Lip Sync &amp; Talking Avatars"><span class="skill-name">Dubbing, Lip Sync &amp; Talking Avatars <span class="arrow" aria-hidden="true">↗</span></span><span class="count">82 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Dubbing%2C%20Lip%20Sync%20%26%20Talking%20Avatars%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Dubbing, Lip Sync &amp; Talking Avatars (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Podcasting &amp; Audio Content"><span class="skill-name">AI Podcasting &amp; Audio Content <span class="arrow" aria-hidden="true">↗</span></span><span class="count">523 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Podcasting%20%26%20Audio%20Content%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Podcasting &amp; Audio Content (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>10. Content &amp; Creators</span> <span class="small">6 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Channel Strategy, Hooks &amp; Thumbnails"><span class="skill-name">Channel Strategy, Hooks &amp; Thumbnails <span class="arrow" aria-hidden="true">↗</span></span><span class="count">468 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Channel%20Strategy%2C%20Hooks%20%26%20Thumbnails%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Channel Strategy, Hooks &amp; Thumbnails (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Faceless YouTube &amp; Automation"><span class="skill-name">Faceless YouTube &amp; Automation <span class="arrow" aria-hidden="true">↗</span></span><span class="count">950 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Faceless%20YouTube%20%26%20Automation%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Faceless YouTube &amp; Automation (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Short-Form: Shorts, Reels &amp; TikTok"><span class="skill-name">Short-Form: Shorts, Reels &amp; TikTok <span class="arrow" aria-hidden="true">↗</span></span><span class="count">468 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Short-Form%3A%20Shorts%2C%20Reels%20%26%20TikTok%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Short-Form: Shorts, Reels &amp; TikTok (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Influencers &amp; Virtual Avatars"><span class="skill-name">AI Influencers &amp; Virtual Avatars <span class="arrow" aria-hidden="true">↗</span></span><span class="count">414 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Influencers%20%26%20Virtual%20Avatars%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Influencers &amp; Virtual Avatars (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Writing, Copywriting &amp; Newsletters"><span class="skill-name">Writing, Copywriting &amp; Newsletters <span class="arrow" aria-hidden="true">↗</span></span><span class="count">650 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Writing%2C%20Copywriting%20%26%20Newsletters%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Writing, Copywriting &amp; Newsletters (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Books, KDP &amp; AI Comics / Manga"><span class="skill-name">Books, KDP &amp; AI Comics / Manga <span class="arrow" aria-hidden="true">↗</span></span><span class="count">793 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Books%2C%20KDP%20%26%20AI%20Comics%20%2F%20Manga%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Books, KDP &amp; AI Comics / Manga (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>11. Ads, Growth &amp; E-com</span> <span class="small">3 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Performance Ads &amp; AI UGC Creative"><span class="skill-name">Performance Ads &amp; AI UGC Creative <span class="arrow" aria-hidden="true">↗</span></span><span class="count">341 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Performance%20Ads%20%26%20AI%20UGC%20Creative%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Performance Ads &amp; AI UGC Creative (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Marketing, SEO &amp; Content Growth"><span class="skill-name">AI Marketing, SEO &amp; Content Growth <span class="arrow" aria-hidden="true">↗</span></span><span class="count">294 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Marketing%2C%20SEO%20%26%20Content%20Growth%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Marketing, SEO &amp; Content Growth (opens in a new tab)">▶ YouTube</a></li>
-        <li class="zero"><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI E-commerce &amp; Shopify Automation"><span class="skill-name">AI E-commerce &amp; Shopify Automation <span class="arrow" aria-hidden="true">↗</span></span><span class="count">0 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20E-commerce%20%26%20Shopify%20Automation%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI E-commerce &amp; Shopify Automation (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>12. ML &amp; Research</span> <span class="small">5 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Data Analytics, Excel, SQL &amp; BI"><span class="skill-name">Data Analytics, Excel, SQL &amp; BI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">4 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Data%20Analytics%2C%20Excel%2C%20SQL%20%26%20BI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Data Analytics, Excel, SQL &amp; BI (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="ML &amp; Neural Networks Fundamentals"><span class="skill-name">ML &amp; Neural Networks Fundamentals <span class="arrow" aria-hidden="true">↗</span></span><span class="count">534 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=ML%20%26%20Neural%20Networks%20Fundamentals%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for ML &amp; Neural Networks Fundamentals (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="LLM Engineering &amp; Transformers"><span class="skill-name">LLM Engineering &amp; Transformers <span class="arrow" aria-hidden="true">↗</span></span><span class="count">507 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=LLM%20Engineering%20%26%20Transformers%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for LLM Engineering &amp; Transformers (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI for Science &amp; Data Pipelines"><span class="skill-name">AI for Science &amp; Data Pipelines <span class="arrow" aria-hidden="true">↗</span></span><span class="count">7 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20for%20Science%20%26%20Data%20Pipelines%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI for Science &amp; Data Pipelines (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Research &amp; Frontier Papers"><span class="skill-name">AI Research &amp; Frontier Papers <span class="arrow" aria-hidden="true">↗</span></span><span class="count">304 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Research%20%26%20Frontier%20Papers%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Research &amp; Frontier Papers (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>13. Local &amp; Edge AI</span> <span class="small">3 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Local LLMs (Ollama, llama.cpp, LM Studio)"><span class="skill-name">Local LLMs (Ollama, llama.cpp, LM Studio) <span class="arrow" aria-hidden="true">↗</span></span><span class="count">1,242 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Local%20LLMs%20(Ollama%2C%20llama.cpp%2C%20LM%20Studio)%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Local LLMs (Ollama, llama.cpp, LM Studio) (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Fine-Tuning &amp; LoRA on a Laptop"><span class="skill-name">Fine-Tuning &amp; LoRA on a Laptop <span class="arrow" aria-hidden="true">↗</span></span><span class="count">738 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Fine-Tuning%20%26%20LoRA%20on%20a%20Laptop%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Fine-Tuning &amp; LoRA on a Laptop (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Phone &amp; On-Device Mobile AI"><span class="skill-name">Phone &amp; On-Device Mobile AI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">624 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Phone%20%26%20On-Device%20Mobile%20AI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Phone &amp; On-Device Mobile AI (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>14. Robotics &amp; Smart Home</span> <span class="small">4 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Home Assistant &amp; Smart Home AI"><span class="skill-name">Home Assistant &amp; Smart Home AI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">825 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Home%20Assistant%20%26%20Smart%20Home%20AI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Home Assistant &amp; Smart Home AI (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="MQTT, Zigbee, Matter &amp; Edge Vision"><span class="skill-name">MQTT, Zigbee, Matter &amp; Edge Vision <span class="arrow" aria-hidden="true">↗</span></span><span class="count">247 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=MQTT%2C%20Zigbee%2C%20Matter%20%26%20Edge%20Vision%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for MQTT, Zigbee, Matter &amp; Edge Vision (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Robotics Perception &amp; Simulation"><span class="skill-name">Robotics Perception &amp; Simulation <span class="arrow" aria-hidden="true">↗</span></span><span class="count">312 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Robotics%20Perception%20%26%20Simulation%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Robotics Perception &amp; Simulation (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Robot Navigation &amp; Manipulation"><span class="skill-name">Robot Navigation &amp; Manipulation <span class="arrow" aria-hidden="true">↗</span></span><span class="count">730 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Robot%20Navigation%20%26%20Manipulation%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Robot Navigation &amp; Manipulation (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>15. Trading &amp; Finance</span> <span class="small">4 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Quant Foundations &amp; Market Data"><span class="skill-name">Quant Foundations &amp; Market Data <span class="arrow" aria-hidden="true">↗</span></span><span class="count">308 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Quant%20Foundations%20%26%20Market%20Data%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Quant Foundations &amp; Market Data (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Backtesting, Risk &amp; Quant Pipelines"><span class="skill-name">Backtesting, Risk &amp; Quant Pipelines <span class="arrow" aria-hidden="true">↗</span></span><span class="count">205 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Backtesting%2C%20Risk%20%26%20Quant%20Pipelines%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Backtesting, Risk &amp; Quant Pipelines (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Accounting, Bookkeeping &amp; Invoice OCR"><span class="skill-name">Accounting, Bookkeeping &amp; Invoice OCR <span class="arrow" aria-hidden="true">↗</span></span><span class="count">154 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Accounting%2C%20Bookkeeping%20%26%20Invoice%20OCR%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Accounting, Bookkeeping &amp; Invoice OCR (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Real Estate &amp; Geospatial AI"><span class="skill-name">Real Estate &amp; Geospatial AI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">181 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Real%20Estate%20%26%20Geospatial%20AI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Real Estate &amp; Geospatial AI (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>16. AI for Professions</span> <span class="small">6 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Doctors &amp; Clinical Medical AI"><span class="skill-name">Doctors &amp; Clinical Medical AI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">1,434 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Doctors%20%26%20Clinical%20Medical%20AI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Doctors &amp; Clinical Medical AI (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Lawyers, Contracts &amp; Personal Admin"><span class="skill-name">Lawyers, Contracts &amp; Personal Admin <span class="arrow" aria-hidden="true">↗</span></span><span class="count">1,029 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Lawyers%2C%20Contracts%20%26%20Personal%20Admin%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Lawyers, Contracts &amp; Personal Admin (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="HR, Recruiting &amp; People Ops"><span class="skill-name">HR, Recruiting &amp; People Ops <span class="arrow" aria-hidden="true">↗</span></span><span class="count">430 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=HR%2C%20Recruiting%20%26%20People%20Ops%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for HR, Recruiting &amp; People Ops (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Product Management with AI"><span class="skill-name">Product Management with AI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">1,409 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Product%20Management%20with%20AI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Product Management with AI (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Teachers &amp; Classroom AI"><span class="skill-name">Teachers &amp; Classroom AI <span class="arrow" aria-hidden="true">↗</span></span><span class="count">485 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Teachers%20%26%20Classroom%20AI%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Teachers &amp; Classroom AI (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Translators &amp; Localization Pipelines"><span class="skill-name">Translators &amp; Localization Pipelines <span class="arrow" aria-hidden="true">↗</span></span><span class="count">2,395 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Translators%20%26%20Localization%20Pipelines%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Translators &amp; Localization Pipelines (opens in a new tab)">▶ YouTube</a></li>
-      </ul>
-    </details>
-    <details class="subject">
-      <summary><span>17. Evals &amp; Safety</span> <span class="small">3 skills</span></summary>
-      <ul class="skills">
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="AI Security, Red-Teaming &amp; Failure Modes"><span class="skill-name">AI Security, Red-Teaming &amp; Failure Modes <span class="arrow" aria-hidden="true">↗</span></span><span class="count">127 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=AI%20Security%2C%20Red-Teaming%20%26%20Failure%20Modes%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for AI Security, Red-Teaming &amp; Failure Modes (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Automated Evals &amp; Guardrails"><span class="skill-name">Automated Evals &amp; Guardrails <span class="arrow" aria-hidden="true">↗</span></span><span class="count">177 materials</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Automated%20Evals%20%26%20Guardrails%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Automated Evals &amp; Guardrails (opens in a new tab)">▶ YouTube</a></li>
-        <li><a class="skill-link" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer" data-skill="Privacy, Ethics &amp; AI Governance"><span class="skill-name">Privacy, Ethics &amp; AI Governance <span class="arrow" aria-hidden="true">↗</span></span><span class="count">1 material</span></a><a class="yt" href="https://www.youtube.com/results?search_query=Privacy%2C%20Ethics%20%26%20AI%20Governance%20tutorial" target="_blank" rel="noopener noreferrer" aria-label="YouTube tutorials for Privacy, Ethics &amp; AI Governance (opens in a new tab)">▶ YouTube</a></li>
+  <section>
+    <details>
+      <summary>Skip for now</summary>
+      <ul class="skip">
+        <li><strong>3D &amp; Spatial</strong> — Specialized 3D modeling and rendering, not needed right now.</li>
+        <li><strong>Game Dev</strong> — Making and publishing games is a separate specialty.</li>
+        <li><strong>Robotics &amp; Smart Home</strong> — Hardware and home automation are not a current priority.</li>
+        <li><strong>Doctors, Lawyers, Teachers &amp; other professions</strong> — Mostly written for other professions; accounting is covered above.</li>
+        <li><strong>ComfyUI &amp; Stable Diffusion</strong> — Takes time to set up and is mainly for advanced image creation.</li>
+        <li><strong>Motion Design</strong> — A specialized design skill you don't need to start with.</li>
+        <li><strong>Audio &amp; Music</strong> — Niche unless you start making music or podcasts.</li>
+        <li><strong>ML research</strong> — Technical research, with little use in day-to-day work.</li>
+        <li><strong>Content &amp; Creators</strong> — Mostly about building an online audience.</li>
+        <li><strong>AI Marketing, SEO &amp; Content Growth</strong> — Mostly Shopify store-building videos on the site.</li>
+        <li><strong>Backtesting, Risk &amp; Quant Pipelines</strong> — Mostly unrelated Dynamics 365 modules on the site.</li>
+        <li><strong>Evals &amp; Safety</strong> — More useful later, if you start building your own AI systems.</li>
       </ul>
     </details>
   </section>
 
-  <section class="body-section" id="top-picks">
-    <h2>Top picks to start with</h2>
-    <p>A short list for accounting, investing and using AI every day. You don't need all of them: pick one and practise.</p>
-    <h3>Accounting, Bookkeeping &amp; Invoice OCR</h3>
-    <ul class="picks">
-      <li><a class="pick-link" href="https://learn.microsoft.com/en-us/training/modules/empower-workforce-copilot-finance/" target="_blank" rel="noopener noreferrer"><span class="pick-title">Microsoft Copilot for Finance course <span aria-hidden="true">↗</span></span><span class="pick-desc">Hands-on exercises for using Copilot in everyday finance work.</span></a></li>
-      <li><a class="pick-link" href="https://learn.microsoft.com/en-us/training/modules/work-smarter-copilot-finance/" target="_blank" rel="noopener noreferrer"><span class="pick-title">Copilot prompts for finance professionals <span aria-hidden="true">↗</span></span><span class="pick-desc">Ready examples of prompts that can save time on daily finance tasks.</span></a></li>
-      <li><a class="pick-link" href="https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately" target="_blank" rel="noopener noreferrer"><span class="pick-title">Reconcile bank accounts (Business Central docs) <span aria-hidden="true">↗</span></span><span class="pick-desc">Shows how accounting software matches recorded transactions to bank statements; specific to Business Central.</span></a></li>
-      <li><a class="pick-link" href="https://learn.microsoft.com/en-us/training/modules/use-ai-builder-process-invoice/" target="_blank" rel="noopener noreferrer"><span class="pick-title">AI Builder invoice processing in Power Automate <span aria-hidden="true">↗</span></span><span class="pick-desc">A practical starting point for learning how AI can pull details out of invoices.</span></a></li>
-    </ul>
-    <h3>Quant &amp; investing basics</h3>
-    <ul class="picks">
-      <li><a class="pick-link" href="https://ocw.mit.edu/courses/sloan-school-of-management/15-433-investments-spring-2003/" target="_blank" rel="noopener noreferrer"><span class="pick-title">MIT OCW Investments <span aria-hidden="true">↗</span></span><span class="pick-desc">Explains the investing basics, such as building a portfolio and weighing risk against return.</span></a></li>
-      <li><a class="pick-link" href="https://ocw.mit.edu/courses/sloan-school-of-management/15-450-analytics-of-finance-fall-2010/" target="_blank" rel="noopener noreferrer"><span class="pick-title">MIT OCW Analytics of Finance <span aria-hidden="true">↗</span></span><span class="pick-desc">Introduces the statistics and simulations used to study financial markets; best read after the investing basics.</span></a></li>
-      <li><a class="pick-link" href="https://ocw.mit.edu/courses/mathematics/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/" target="_blank" rel="noopener noreferrer"><span class="pick-title">MIT OCW Math with Applications in Finance <span aria-hidden="true">↗</span></span><span class="pick-desc">Shows the deeper math behind quantitative finance; this one is for a later, more advanced step.</span></a></li>
-      <li><a class="pick-link" href="https://www.youtube.com/watch?v=ZdqNZizZ6N0" target="_blank" rel="noopener noreferrer"><span class="pick-title">Excel Personal Finance Tracker 101 <span aria-hidden="true">↗</span></span><span class="pick-desc">A quick, practical tutorial for tracking your own income and expenses in Excel.</span></a></li>
-    </ul>
-    <div class="note-box"><p>We skipped the site's picks for "Backtesting, Risk &amp; Quant Pipelines" because most were off-topic, such as Dynamics 365 sales modules and unrelated code repositories.</p></div>
-    <h3>Prompting &amp; Context Design</h3>
-    <ul class="picks">
-      <li><a class="pick-link" href="https://www.youtube.com/watch?v=_ZvnD73m40o" target="_blank" rel="noopener noreferrer"><span class="pick-title">freeCodeCamp Prompt Engineering Tutorial <span aria-hidden="true">↗</span></span><span class="pick-desc">A broad tutorial for getting better answers from AI chatbots.</span></a></li>
-      <li><a class="pick-link" href="https://www.youtube.com/watch?v=2YCaBqP8muw" target="_blank" rel="noopener noreferrer"><span class="pick-title">Anthropic AI Fluency Lesson 7 (effective prompting) <span aria-hidden="true">↗</span></span><span class="pick-desc">A closer look at writing effective prompts, from the makers of Claude.</span></a></li>
-      <li><a class="pick-link" href="https://www.youtube.com/watch?v=6vzB41UQjLo" target="_blank" rel="noopener noreferrer"><span class="pick-title">Master NotebookLM in 11 Minutes <span aria-hidden="true">↗</span></span><span class="pick-desc">A short way to learn a tool for studying and asking questions about your own documents.</span></a></li>
-      <li><a class="pick-link" href="https://www.promptingguide.ai/introduction/tips" target="_blank" rel="noopener noreferrer"><span class="pick-title">Prompting Guide tips <span aria-hidden="true">↗</span></span><span class="pick-desc">A quick written reference for when an AI answer misses what you asked for.</span></a></li>
-    </ul>
-    <h3>Agents &amp; MCP</h3>
-    <ul class="picks">
-      <li><a class="pick-link" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer"><span class="pick-title">Anthropic Building Effective Agents <span aria-hidden="true">↗</span></span><span class="pick-desc">Explains when a simple automated workflow is enough and when you need a more independent AI agent.</span></a></li>
-      <li><a class="pick-link" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer"><span class="pick-title">MCP reference servers <span aria-hidden="true">↗</span></span><span class="pick-desc">Example code showing how MCP connects AI assistants to other tools and data.</span></a></li>
-      <li><a class="pick-link" href="https://academy.make.com/courses/ai-agents-advancedC01" target="_blank" rel="noopener noreferrer"><span class="pick-title">Make Academy MCP course <span aria-hidden="true">↗</span></span><span class="pick-desc">Step-by-step lessons on giving AI agents access to outside tools, even if you don't write code.</span></a></li>
-    </ul>
-    <h3>Local LLMs</h3>
-    <ul class="picks">
-      <li><a class="pick-link" href="https://docs.ollama.com/api/pull" target="_blank" rel="noopener noreferrer"><span class="pick-title">Ollama &quot;Pull a model&quot; <span aria-hidden="true">↗</span></span><span class="pick-desc">A short reference on downloading or updating an AI model to run on your own computer.</span></a></li>
-      <li><a class="pick-link" href="https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md" target="_blank" rel="noopener noreferrer"><span class="pick-title">llama.cpp models doc <span aria-hidden="true">↗</span></span><span class="pick-desc">Explains where to find AI models and how to download or prepare them to run on your own computer.</span></a></li>
-    </ul>
+  <section class="panel">
+    <h2>What I filtered out</h2>
+    <p>Hype posts on X, such as "GPT-6.3 Astra" prompt threads.</p>
+    <p>Off-topic picks, such as Apple SwiftUI listed under AI coding.</p>
+    <p>Skills that had no learning materials.</p>
   </section>
 
-  <section class="body-section" id="site">
-    <h2>Browse the full website</h2>
-    <p>Use the website itself to browse more lessons and study there. This guide keeps the map and a few starting points for offline use.</p>
-    <a class="site-btn" href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">Open aiskilltree.xyz ↗</a>
-  </section>
-
-  <section class="body-section">
-    <h2>Sources</h2>
-    <ul>
-      <li><a href="https://x.com/unicodef1wn/status/2138038925604405640" target="_blank" rel="noopener noreferrer">Original X post by @unicodef1wn</a></li>
-      <li><a href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">AI Skill Tree 2027 website</a></li>
-    </ul>
-    <p>Updated with the website's full map on 30 Dec 2026. External links need internet; this guide works offline once saved.</p>
-  </section>
-  <footer>Study Guides · AI Skill Tree 2027</footer>
+  <footer>
+    <p>Want to explore more? <a href="https://aiskilltree.xyz/" target="_blank" rel="noopener noreferrer">Open AI Skill Tree</a></p>
+    <p>Paste the X post link, click "Follow on X", then press F to search.</p>
+    <p><a href="https://x.com/unicodef1wn/status/2138038925604405640" target="_blank" rel="noopener noreferrer">Original X post by @unicodef1wn</a></p>
+  </footer>
 </main>
-<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 <script>
-(function () {
-  var toast = document.getElementById('toast');
-  var toastTimer;
-  function showToast(message) {
-    toast.textContent = message;
-    toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
-  }
-  function legacyCopy(text, trigger) {
-    var area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.top = '0';
-    area.style.left = '0';
-    area.style.opacity = '0';
-    area.style.fontSize = '16px';
-    document.body.appendChild(area);
-    var ok = false;
-    try {
-      area.focus({ preventScroll: true });
-      area.select();
-      area.setSelectionRange(0, text.length);
-      ok = document.execCommand('copy');
-    } catch (e) {}
-    document.body.removeChild(area);
-    try { trigger.focus({ preventScroll: true }); } catch (e) {}
-    return ok;
-  }
-  function reportCopy(ok, skill) {
-    showToast(ok ? "Copied '" + skill + "' — press F on the site and paste" : "Couldn't copy. Press F on the site and type '" + skill + "'");
-  }
-  document.querySelectorAll('.skill-link').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var skill = link.getAttribute('data-skill');
-      // Start copying during the tap; the link itself opens the site in a new tab.
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        try {
-          navigator.clipboard.writeText(skill).then(function () {
-            reportCopy(true, skill);
-          }, function () {
-            reportCopy(legacyCopy(skill, link), skill);
-          });
-          return;
-        } catch (e) {}
-      }
-      reportCopy(legacyCopy(skill, link), skill);
-    });
-  });
-  document.querySelectorAll('.skills .yt').forEach(function (link) {
-    link.addEventListener('click', function (event) { event.stopPropagation(); });
-  });
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
-  }
-})();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+}
 </script>
 </body>
 </html>
