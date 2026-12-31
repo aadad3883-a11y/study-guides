@@ -185,7 +185,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
 </style><link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
-<meta name="theme-color" content="#b45309">
+<meta name="theme-color" content="#F4EFE6">
 </head><body>
 
 <div id="top"><a id="pwa-all-guides" href="./" aria-label="Back to all study guides"><span class="ag-full">← All Guides</span><span class="ag-short">← Guides</span></a><span class="ag-sep" aria-hidden="true">|</span>
@@ -246,9 +246,9 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
     </div>
     <h3>💸 The three ways AI work gets expensive (MiniMax §1.1)</h3>
     <div class="tiles">
-      <div class="tile" style="--c:#f97316"><b>🪙 Expensive</b><span>in tokens and turns: a task can take a hundred requests, each re-reading a growing context. 162 MCP tools ≈ 46k tokens per request before work starts.</span></div>
-      <div class="tile" style="--c:#0891b2"><b>😮‍💨 Tiring</b><span>for you: restating constraints, checking progress, relaying context between sessions.</span></div>
-      <div class="tile" style="--c:#65a30d"><b>🔁 Repetitive</b><span>a good workflow stays trapped in one session; the next project starts over.</span></div>
+      <div class="tile" style="--c:var(--tok)"><b>🪙 Expensive</b><span>in tokens and turns: a task can take a hundred requests, each re-reading a growing context. 162 MCP tools ≈ 46k tokens per request before work starts.</span></div>
+      <div class="tile" style="--c:var(--att)"><b>😮‍💨 Tiring</b><span>for you: restating constraints, checking progress, relaying context between sessions.</span></div>
+      <div class="tile" style="--c:var(--lev)"><b>🔁 Repetitive</b><span>a good workflow stays trapped in one session; the next project starts over.</span></div>
     </div>
     <blockquote style="margin:10px 0;padding:10px 14px;border-left:5px solid var(--gold);background:var(--gold2);border-radius:8px">“An agent that saves compute by exhausting its user merely shifts the bill into a human attention tax.” <b>— MiniMax abstract</b></blockquote>
     <div class="blk how"><span class="lbl">What to do</span>When you judge an AI tool or workflow, don't only ask “did it work?”. Ask three more questions: <b>How many tokens/usage did it burn? How much of my attention did it eat? Can I reuse what worked?</b></div>
@@ -570,9 +570,9 @@ stop, show me exactly what will happen, and wait for my approval.</div>
   <div class="card">
     <p>A run can end in one of three ways:</p>
     <div class="tiles">
-      <div class="tile" style="--c:#e11d74"><b>📨 Send</b><span>a message to the outbox</span></div>
-      <div class="tile" style="--c:#7c3aed"><b>🤐 Nothing</b><span>decides nothing needs to be sent</span></div>
-      <div class="tile" style="--c:#f59e0b"><b>🙋 Ask</b><span>deferred call requesting permission or input</span></div>
+      <div class="tile" style="--c:var(--on)"><b>📨 Send</b><span>a message to the outbox</span></div>
+      <div class="tile" style="--c:var(--play)"><b>🤐 Nothing</b><span>decides nothing needs to be sent</span></div>
+      <div class="tile" style="--c:var(--tok)"><b>🙋 Ask</b><span>deferred call requesting permission or input</span></div>
     </div>
     <ul>
       <li>Most agents can use a simple “send” tool. A formal <b>outbox</b> + dispatcher is for <b>pacing</b> messages or <b>recovering from errors</b>.</li>
@@ -646,16 +646,16 @@ If nothing changed and no decision is needed, don't message me.</div>
   <div class="card"><h3>🏅 Your badges</h3><div class="badges" id="badges"></div><p id="badgenote" style="color:var(--mut);font-size:14px"></p></div>
   <div class="card"><h3>📌 10 rules cheat sheet</h3>
     <div class="tiles">
-      <div class="tile" style="--c:#7c3aed"><b>1</b><span>Brief once: goal, done-check, avoid-list</span></div>
-      <div class="tile" style="--c:#ff6b2c"><b>2</b><span>Load only what the task needs</span></div>
-      <div class="tile" style="--c:#ff6b2c"><b>3</b><span>Keep standing instructions stable &amp; short</span></div>
-      <div class="tile" style="--c:#ff6b2c"><b>4</b><span>Batch related asks</span></div>
-      <div class="tile" style="--c:#0891b2"><b>5</b><span>Save constraints &amp; progress outside the chat</span></div>
-      <div class="tile" style="--c:#e11d74"><b>6</b><span>Wake on events/timers, not polling</span></div>
-      <div class="tile" style="--c:#e11d74"><b>7</b><span>Report outcomes, not every step; start quiet</span></div>
-      <div class="tile" style="--c:#e11d74"><b>8</b><span>Approval for high-stakes actions</span></div>
-      <div class="tile" style="--c:#7c3aed"><b>9</b><span>Judge savings only if quality holds</span></div>
-      <div class="tile" style="--c:#65a30d"><b>10</b><span>Package repeated work; prune unused packages</span></div>
+      <div class="tile" style="--c:var(--play)"><b>1</b><span>Brief once: goal, done-check, avoid-list</span></div>
+      <div class="tile" style="--c:var(--tok)"><b>2</b><span>Load only what the task needs</span></div>
+      <div class="tile" style="--c:var(--tok)"><b>3</b><span>Keep standing instructions stable &amp; short</span></div>
+      <div class="tile" style="--c:var(--tok)"><b>4</b><span>Batch related asks</span></div>
+      <div class="tile" style="--c:var(--att)"><b>5</b><span>Save constraints &amp; progress outside the chat</span></div>
+      <div class="tile" style="--c:var(--on)"><b>6</b><span>Wake on events/timers, not polling</span></div>
+      <div class="tile" style="--c:var(--on)"><b>7</b><span>Report outcomes, not every step; start quiet</span></div>
+      <div class="tile" style="--c:var(--on)"><b>8</b><span>Approval for high-stakes actions</span></div>
+      <div class="tile" style="--c:var(--play)"><b>9</b><span>Judge savings only if quality holds</span></div>
+      <div class="tile" style="--c:var(--lev)"><b>10</b><span>Package repeated work; prune unused packages</span></div>
     </div>
   </div>
   <div class="card"><h3>🧯 Troubleshooting map</h3>
@@ -768,7 +768,7 @@ function paint(){
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('show')},2200)}
 function confetti(n){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var cols=['#ff6b2c','#f5b400','#65a30d','#0891b2','#e11d74','#7c3aed'];
+  var cols=['#A07850','#7E8F72','#B87660','#5B6475'];
   for(var k=0;k<n;k++){var c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[k%cols.length];c.style.animationDuration=(1.6+Math.random()*1.4)+'s';c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);(function(el){setTimeout(function(){el.remove()},3200)})(c)}
 }
 document.getElementById('complete').addEventListener('click',function(){
@@ -919,6 +919,111 @@ go(cur);
   :root{--rr-gap:48px}
 }
 @media print{.rr-rail{display:none!important}}
+
+/* ===== Japandi theme: warm paper, wood, sage and clay ===== */
+:root{
+ --bg:#F4EFE6;--panel:#FBF8F2;--soft:#EDE4D6;--ink:#3B342D;--mut:#665B4F;--line:#DDD2C1;
+ --wood:#A07850;--sage:#7E8F72;--clay:#B87660;--indigo:#5B6475;
+ --tok:#755537;--tok2:#EDE4D6;--att:#4F6045;--att2:#E7E9DC;--lev:#4F6045;--lev2:#E7E9DC;
+ --on:#89503E;--on2:#F0E1D8;--play:#515A6B;--play2:#E8E5DD;
+ --gold:#755537;--gold2:#EDE4D6;--bad:#89503E;--bad2:#F0E1D8;--good:#4F6045;--good2:#E7E9DC;
+ --shadow:0 2px 8px rgba(59,52,45,.045);--radius:22px;color-scheme:light;
+}
+[data-theme=dark]{
+ --bg:#1F1B17;--panel:#2A2520;--soft:#383027;--ink:#EDE5D8;--mut:#B8AC9C;--line:#3B342C;
+ --wood:#C4A07A;--sage:#A8B89C;--clay:#D3A08C;--indigo:#AFB6C5;
+ --tok:#C4A07A;--tok2:#383027;--att:#A8B89C;--att2:#30352B;--lev:#A8B89C;--lev2:#30352B;
+ --on:#D3A08C;--on2:#3C302A;--play:#AFB6C5;--play2:#30323A;
+ --gold:#C4A07A;--gold2:#383027;--bad:#D3A08C;--bad2:#3C302A;--good:#A8B89C;--good2:#30352B;
+ --shadow:none;color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink)}
+a{color:var(--tok);text-underline-offset:3px}
+#top{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+#menu,.iconbtn{background:var(--soft);color:var(--ink);border-radius:12px}
+.xpbox{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.xpbox .lvl{background:var(--lev2);color:var(--ink)}
+#search{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+#search::placeholder{color:var(--mut);opacity:1}
+#barwrap{background:var(--line)}
+#bar{background:var(--wood)}
+#pwa-all-guides{--ag:var(--tok);--ag-bg:var(--soft);--ag-border:var(--tok);--ag-on:var(--panel);--ag-hover-bg:var(--tok);--ag-focus:var(--tok)}
+[data-theme=dark] #pwa-all-guides{--ag:var(--tok);--ag-bg:var(--soft);--ag-border:var(--tok);--ag-on:var(--bg);--ag-hover-bg:var(--tok);--ag-focus:var(--tok)}
+.ag-sep{color:var(--mut)}
+.navitem{border-radius:14px;padding:8px 10px}
+.navitem:hover{background:var(--soft);transform:none}
+.navitem.act{background:var(--soft);box-shadow:inset 0 0 0 1px var(--wood)}
+.navitem .num{background:var(--soft);color:var(--ink)}
+.navitem.act .num{background:var(--panel);color:var(--tok)}
+.navitem.done .num{background:var(--good2);color:var(--good)}
+.hero{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:30px 32px;box-shadow:none;margin-bottom:22px}
+.hero::after{font-size:64px;opacity:.13;filter:saturate(.45);right:24px;transform:translateY(-50%);pointer-events:none}
+.hero .kicker{color:var(--tok);opacity:1}
+.hero p{color:var(--ink);opacity:1}
+.card{padding:22px 26px;margin-bottom:20px;border-radius:22px}
+.blk{border-left-width:3px;border-radius:16px;padding:14px 18px;color:var(--ink)}
+.blk.why .lbl,[data-theme=dark] .blk.why .lbl{color:var(--tok)}
+.tpl{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.tpl .lbl{color:var(--tok)}
+.copy,.copy.ok{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.copy.ok{background:var(--good2);color:var(--good)}
+.copy:hover{background:var(--panel);transform:none}
+table{border-radius:16px}
+th{background:var(--soft);color:var(--ink);padding:11px 12px}
+td{padding:11px 12px}
+.tiles{gap:14px;margin:16px 0}
+.tile{background:color-mix(in srgb,var(--c,var(--tok)) 12%,var(--panel));color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:none}
+.tile b{color:var(--c,var(--tok))}
+.tile span{opacity:1}
+.tile:hover{transform:none;border-color:var(--wood)}
+.pill.lev,[data-theme=dark] .pill.lev{color:var(--lev)}
+.chk input{border-width:2px;border-radius:7px}
+.chk input:checked{background:var(--good2);border-color:var(--good)}
+.chk input:checked::after{content:"✓";color:var(--good);font-weight:900;font-size:14px}
+.chk input:checked+span{opacity:1;color:var(--mut)}
+.chk label:hover{filter:none;background:var(--soft)}
+.bg{border-width:1px;border-radius:16px;padding:16px 18px}
+.cmp .toggle button.on,.cmp .toggle button.on[data-v=bad],.cmp .toggle button.on[data-v=good],.cmp .toggle button.on[data-v=both]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.cmp .toggle button.on[data-v=bad]{background:var(--bad2)}
+.cmp .toggle button.on[data-v=good]{background:var(--good2)}
+.cmp .toggle button.on[data-v=both]{background:var(--soft)}
+.flip .face{border-radius:18px;padding:18px;border-width:1px}
+.flip .back{background:var(--lev2);color:var(--ink);border:1px solid var(--line)}
+.flip .back .hint{color:var(--ink)}
+.quiz{border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.quiz .opt{border-width:1px;border-radius:14px}
+details{border-radius:14px}
+.btn,.btn.donebtn{background:var(--soft);color:var(--ink);border:1px solid var(--wood);box-shadow:none}
+.btn:hover{background:var(--panel);border-color:var(--tok)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.donebtn{background:var(--good2);border-color:var(--good)}
+.btn.donebtn.isdone{background:var(--good2);color:var(--good);border:1px solid var(--good);box-shadow:none}
+.dots i.cur{background:var(--wood)}
+.dots i.done{background:var(--sage)}
+.badge{filter:none;opacity:1;border-width:1px;border-radius:18px;color:var(--ink)}
+.badge:not(.got) .em{filter:grayscale(1)}
+.badge.got{background:var(--soft);border-color:var(--wood)}
+#toast{background:var(--ink);color:var(--panel);border:1px solid var(--line)}
+mark{background:color-mix(in srgb,var(--wood) 28%,var(--panel));color:var(--ink)}
+.kbd,code{border-radius:7px}
+main blockquote[style]{border-left-width:3px!important;border-radius:16px!important;padding:14px 18px!important}
+#side{border-color:var(--line)}
+@media screen and (min-width:1360px){
+ :root{--rr-accent:var(--tok)}
+ #side{border-radius:18px}
+ .rr-terms{border-radius:16px;background:var(--panel)}
+ .rr-quiz{border-radius:99px}
+}
+:focus-visible{outline:2px solid var(--tok);outline-offset:3px}
+#pwa-all-guides:focus-visible{outline:3px solid var(--tok);outline-offset:2px}
+@media(max-width:920px){
+ .hero{padding:24px 22px;border-radius:22px}
+ .tw{max-width:100%}
+ main table{display:block;max-width:100%;overflow-x:auto}
+ .hero::after{font-size:44px;opacity:.12}
+ .card{padding:18px}
+}
+@media print{#top,#side,#barwrap,.stepnav{display:none}}
 </style>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
