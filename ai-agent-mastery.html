@@ -865,7 +865,7 @@ go(cur);
     --rr-outer:calc((100vw - var(--rr-group))/2);
     --rr-main:calc(var(--rr-group) - var(--rr-side) - var(--rr-rail) - 2*var(--rr-gap));
     --rr-accent:var(--play)}
-  #side{left:var(--rr-outer);border-right:none;border:1px solid var(--line);border-radius:12px;top:calc(var(--rr-top) + 23px);bottom:16px}
+  #side{--rr-side-extra:clamp(0px, calc(var(--rr-outer) - 12px), 40px);left:calc(var(--rr-outer) - var(--rr-side-extra));width:calc(var(--rr-side) + var(--rr-side-extra));border-right:none;border:1px solid var(--line);border-radius:12px;top:calc(var(--rr-top) + 23px);bottom:16px}
   main{margin-left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap));margin-right:0;width:var(--rr-main);max-width:none;padding-left:26px;padding-right:26px}
   .rr-rail{display:flex;flex-direction:column;gap:24px;position:fixed;z-index:15;
     left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap) + var(--rr-main) + var(--rr-gap));
