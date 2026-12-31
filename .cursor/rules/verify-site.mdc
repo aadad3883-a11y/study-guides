@@ -1,0 +1,6 @@
+---
+description: Require the verify-site skill before claiming Study Guides work is done
+alwaysApply: true
+---
+
+Before calling any change to this repository done, run `.cursor/skills/verify-site/SKILL.md` and require `RESULT: PASS`. Do not skip the browser proof, cache-bump check, or secret scan.
