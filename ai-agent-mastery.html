@@ -856,8 +856,315 @@ go(cur);
 #pwa-all-guides:hover,#pwa-all-guides:focus-visible{opacity:1}
 @media (prefers-color-scheme:dark){#pwa-all-guides{color:#f6d7b0;background:rgba(40,32,26,.95);border-color:#5a4638}}
 @media print{#pwa-all-guides{display:none}}
+
+/* ===== Desktop right rail (desktop only, >=1280px). Separate from mobile styles. ===== */
+.rr-rail{display:none}
+@media screen and (min-width:1280px){
+  :root{--rr-side:290px;--rr-gap:32px;--rr-rail:270px;--rr-top:68px;
+    --rr-group:min(100vw - 24px, calc(var(--rr-side) + var(--rr-rail) + 2*var(--rr-gap) + 960px));
+    --rr-outer:calc((100vw - var(--rr-group))/2);
+    --rr-main:calc(var(--rr-group) - var(--rr-side) - var(--rr-rail) - 2*var(--rr-gap));
+    --rr-accent:var(--play)}
+  #side{left:var(--rr-outer);border-right:none;border:1px solid var(--line);border-radius:12px;top:calc(var(--rr-top) + 23px);bottom:16px}
+  main{margin-left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap));margin-right:0;width:var(--rr-main);max-width:none;padding-left:26px;padding-right:26px}
+  .rr-rail{display:flex;flex-direction:column;gap:24px;position:fixed;z-index:15;
+    left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap) + var(--rr-main) + var(--rr-gap));
+    top:calc(var(--rr-top) + 73px);width:var(--rr-rail);height:calc(100vh - var(--rr-top) - 89px);max-height:calc(100vh - var(--rr-top) - 89px);
+    overflow-y:auto;overscroll-behavior:contain;font-family:inherit;font-size:13.5px;line-height:1.5;color:var(--mut);
+    background:transparent;box-shadow:none}
+  .rr-rail h4{font:inherit;font-size:14px;line-height:22px;font-weight:600;color:var(--mut);margin:0 0 10px}
+  .rr-outline a{display:block;color:var(--mut);text-decoration:none;padding:7px 0 7px 12px;border-left:2px solid var(--line);line-height:1.4}
+  .rr-outline a.rr-active{border-left-color:var(--rr-accent);color:var(--rr-accent);font-weight:600}
+  .rr-terms{border:1px solid var(--line);border-radius:10px;padding:14px 12px;font-size:13px}
+  .rr-terms ul{list-style:none;margin:0;padding:0}
+  .rr-terms li{margin:0 0 8px}
+  .rr-terms li:last-child{margin:0}
+  .rr-terms b{font-weight:600;color:var(--mut)}
+  .rr-progress{margin-top:auto;display:flex;flex-direction:column;gap:10px;flex:none}
+  .rr-track{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+  .rr-track span{display:block;width:0;height:100%;background:var(--rr-accent)}
+  .rr-quiz{align-self:flex-start;margin-top:4px;background:transparent;border:1px solid var(--mut);color:var(--mut);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:8px;box-shadow:none;text-decoration:none;cursor:pointer}
+  .rr-rail [hidden]{display:none!important}
+}
+@media screen and (min-width:1280px) and (max-width:1439px){
+  .rr-terms,.rr-progress{display:none!important}
+}
+@media screen and (min-width:1440px){
+  :root{--rr-gap:48px}
+}
+@media print{.rr-rail{display:none!important}}
 </style>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
+
+<!-- Desktop right rail -->
+<aside class="rr-rail" id="rrRail" aria-label="Section companion">
+  <section class="rr-outline" aria-labelledby="rrOutlineTitle"><h4 id="rrOutlineTitle">On this section</h4><div id="rrOutlineList"></div></section>
+  <section class="rr-terms" id="rrTerms" aria-labelledby="rrTermsTitle" hidden><h4 id="rrTermsTitle">Key terms</h4><ul id="rrTermsList"></ul></section>
+  <section class="rr-progress" aria-label="Reading progress"><div id="rrPct">0% read</div><div class="rr-track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="rrFill"></span></div><button class="rr-quiz" id="rrQuiz" type="button">Quiz yourself</button></section>
+</aside>
+<script>
+(function(){
+  var MODE='agent';
+  var rail=document.getElementById('rrRail');
+  var list=document.getElementById('rrOutlineList');
+  var termsBox=document.getElementById('rrTerms'), termsList=document.getElementById('rrTermsList');
+  var pctEl=document.getElementById('rrPct'), fill=document.getElementById('rrFill');
+  var mq=window.matchMedia('(min-width:1280px)');
+  var sections=[], current=null, heads=[], observer=null, uid=0;
+  function clean(t){return (t||'').replace(/\s+/g,' ').trim();}
+  function stripLead(t){
+    t=clean(t);
+    // drop leading emoji / symbols / numbering, keep words
+    t=t.replace(/^[^\p{L}\p{N}"“(]+/u,'').replace(/[:：]\s*$/,'').trim();
+    return t;
+  }
+  function visible(el){
+    if(!el) return false;
+    var s=getComputedStyle(el);
+    if(s.display==='none'||s.visibility==='hidden') return false;
+    return el.getClientRects().length>0;
+  }
+  function collectSections(){
+    if(MODE==='finance') return [].slice.call(document.querySelectorAll('main section.sec'));
+    return [].slice.call(document.querySelectorAll('main section.step'));
+  }
+  function currentSection(){
+    if(MODE==='agent'){
+      return document.querySelector('main section.step.show')||sections[0];
+    }
+    var y=window.scrollY+90, cur=null;
+    sections.forEach(function(s){ if(!s.classList.contains('hide') && s.offsetTop<=y) cur=s; });
+    if(!cur){ for(var i=0;i<sections.length;i++){ if(!sections[i].classList.contains('hide')){cur=sections[i];break;} } }
+    return cur||sections[0];
+  }
+  function outlineNodes(sec){
+    var out=[];
+    var nodes=sec.querySelectorAll('h3, h4, b.h');
+    [].forEach.call(nodes,function(n){
+      if(n.closest('.rr-rail')) return;
+      if(n.closest('svg')) return;
+      var t=stripLead(n.textContent);
+      if(!t) return;
+      out.push({el:n,text:t});
+    });
+    return out;
+  }
+  function ensureId(el){
+    if(!el.id){ uid++; el.id='rr-h-'+uid; }
+    return el.id;
+  }
+  function buildOutline(sec){
+    heads=outlineNodes(sec);
+    list.innerHTML='';
+    heads.forEach(function(h){
+      var a=document.createElement('a');
+      a.href='#'+ensureId(h.el);
+      a.textContent=h.text;
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        var top=h.el.getBoundingClientRect().top+window.scrollY-(MODE==='agent'?84:70);
+        window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+        setActive(h.el);
+      });
+      list.appendChild(a);
+    });
+    rail.querySelector('.rr-outline').hidden = heads.length===0;
+    observe();
+    updateActive();
+  }
+  function setActive(el){
+    [].forEach.call(list.children,function(a,i){
+      var on=heads[i] && heads[i].el===el;
+      a.classList.toggle('rr-active',!!on);
+      if(on) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+    });
+  }
+  function updateActive(){
+    if(!heads.length) return;
+    var line=(MODE==='agent'?84:80)+40;
+    var active=heads[0].el;
+    heads.forEach(function(h){
+      if(!visible(h.el)) return;
+      if(h.el.getBoundingClientRect().top<=line) active=h.el;
+    });
+    // if bottom reached, last visible heading
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
+      for(var i=heads.length-1;i>=0;i--){ if(visible(heads[i].el)){active=heads[i].el;break;} }
+    }
+    setActive(active);
+  }
+  function observe(){
+    if(observer) observer.disconnect();
+    if(!('IntersectionObserver' in window) || !heads.length) return;
+    observer=new IntersectionObserver(function(){ updateActive(); },{rootMargin:'-80px 0px -55% 0px',threshold:[0,1]});
+    heads.forEach(function(h){ observer.observe(h.el); });
+  }
+  var SKIP=/^(not|only|and|or|the|a|an|is|are|be|to|of|in|on|for|with|by|at|from|as|it|its|this|that|these|those|you|your|we|our|they|their|he|she|his|her|if|but|so|no|yes|all|any|each|every|more|most|less|than|then|there|here|when|what|why|how|can|will|do|does|did|has|have|had|was|were|been|being|into|over|under|about|after|before|up|down|out|off|very|just|also|too|same|other|new|one|two|three|first|second|next|last)$/i;
+  function isNumeric(t){
+    return /^[\d\s.,%+\-–—×x≈~<>$£€/]+$/.test(t) || /^[+\-–]?[\d.,]+\s*(%|×|x|wks|weeks|days|mo|months|years?)?$/i.test(t);
+  }
+  function termLike(t){
+    if(!t) return false;
+    if(t.length>60) return false;
+    if(isNumeric(t)) return false;
+    if(SKIP.test(t)) return false;
+    if(/^[—–-]/.test(t)) return false;
+    if(/^(step|stage)\b/i.test(t)) return false;
+    var words=t.split(' ').length;
+    if(words>8) return false;
+    if(/[.!?]$/.test(t) && words>4) return false;
+    if(!/[\p{L}]/u.test(t)) return false;
+    return true;
+  }
+  function keyTerms(sec){
+    var out=[], seen={};
+    function add(t,def){
+      t=stripLead(t).replace(/\s*[:：]$/,'').replace(/\.$/,'');
+      if(!termLike(t)) return;
+      var k=t.toLowerCase();
+      if(seen[k]) return;
+      seen[k]=1; out.push({t:t,def:def||''});
+    }
+    function firstSentence(txt){
+      txt=clean(txt);
+      var m=txt.match(/^(.{0,90}?[.!?])(\s|$)/);
+      var s1=m?m[1]:txt;
+      if(s1.length>110) s1=s1.slice(0,107).replace(/\s+\S*$/,'')+'…';
+      return s1;
+    }
+    // 1) bold label at the start of a list item or paragraph, followed by a definition
+    [].forEach.call(sec.querySelectorAll('li, p, td'),function(host){
+      if(out.length>=5) return;
+      if(host.closest('svg')||host.closest('.cards')||host.closest('.tiles')) return;
+      var first=host.firstElementChild;
+      while(first && /^(SPAN|EM|I)$/.test(first.tagName) && !clean(host.textContent).startsWith(clean(first.textContent))) first=first.nextElementSibling;
+      var lead=host.firstChild;
+      if(lead && lead.nodeType===3 && !clean(lead.nodeValue)) lead=lead.nextSibling;
+      var b=(lead && lead.nodeType===1 && /^(B|STRONG)$/.test(lead.tagName))?lead:null;
+      if(!b || b.classList.contains('h')) return;
+      var label=clean(b.textContent);
+      var rest=clean(host.textContent.slice(clean(host.textContent).indexOf(label)+label.length));
+      if(!rest) return;
+      var def='';
+      var m=rest.match(/^\(([^)]+)\)\s*(is|are|=|means)\s+(.*)$/);
+      if(/^[A-Z](,\s*[A-Z])*$/.test(label)){
+        // letter codes: use the words right before the bracket, from the same sentence
+        var before=clean(host.textContent.slice(0,clean(host.textContent).indexOf(label)));
+        var seg=before.split(/[.;:()]/).pop();
+        seg=seg.replace(/^.*\b(and|or)\b\s+(?=[^,]*$)/,'').trim();
+        var letters=label.split(/,\s*/);
+        if(letters.length===1 && seg) def=seg.split(',').pop().replace(/^(a|an|the)\s+/i,'').trim();
+        else if(letters.length>1) def=seg;
+        add(letters.join(', '), def);
+        return;
+      }
+      if(/^[:：=]/.test(rest) || /^\s*(=|—|–|-)\s/.test(rest) || m){
+        def=firstSentence(rest.replace(/^[:：=—–-]\s*/,''));
+      } else if(label.length<=40 && rest.length>12){
+        def=firstSentence(rest);
+      }
+      add(label, def);
+    });
+    // 2) other short bold terms in the section
+    [].forEach.call(sec.querySelectorAll('b, strong'),function(b){
+      if(out.length>=5) return;
+      if(b.classList.contains('h')) return;
+      if(b.closest('svg')||b.closest('.cards')||b.closest('.tiles')||b.closest('.tile')||b.closest('.mark')||b.closest('h2,h3,h4')) return;
+      var t=clean(b.textContent);
+      if(/[▶⚡🏅✅←→]/.test(t)) return;
+      if(t.split(' ').length>5) return;
+      add(t,'');
+    });
+    // 3) definition tables
+    if(out.length<3){
+      var head=sec.querySelector('table tr');
+      var heads=head?[].map.call(head.children,function(c){return clean(c.textContent).toLowerCase();}).join(' '):'';
+      if(/label|meaning|clue|pattern|term|name|clue|rule|item|rating|concept/.test(heads) || head){
+        [].forEach.call(sec.querySelectorAll('table tr'),function(tr){
+          if(out.length>=5) return;
+          var cells=tr.children;
+          if(cells.length<2 || tr.querySelector('th')) return;
+          var a1=stripLead(cells[0].textContent);
+          if(a1 && a1.length<=40) add(a1, firstSentence(cells[1].textContent));
+        });
+      }
+    }
+    return out.slice(0,5);
+  }
+  function buildTerms(sec){
+    var terms=keyTerms(sec);
+    termsList.innerHTML='';
+    terms.forEach(function(t){ var li=document.createElement('li'); if(t.def){ var bb=document.createElement('b'); bb.textContent=t.t; li.appendChild(bb); li.appendChild(document.createTextNode(' — '+t.def)); } else li.textContent=t.t; termsList.appendChild(li); });
+    termsBox.hidden = terms.length===0;
+    termsBox.setAttribute('data-count',String(terms.length));
+  }
+  function progress(){
+    var pct=0;
+    if(MODE==='finance'){
+      var w=document.getElementById('bar');
+      pct=w?parseFloat(w.style.width)||0:0;
+    }else{
+      var w2=document.getElementById('bar');
+      pct=w2?parseFloat(w2.style.width)||0:0;
+    }
+    pct=Math.max(0,Math.min(100,Math.round(pct)));
+    pctEl.textContent=pct+'% read';
+    fill.style.width=pct+'%';
+    fill.parentNode.setAttribute('aria-valuenow',String(pct));
+  }
+  function refresh(force){
+    if(!mq.matches) return;
+    var sec=currentSection();
+    if(sec!==current || force){
+      current=sec;
+      rail.setAttribute('data-section',sec&&sec.id||'');
+      buildOutline(sec);
+      buildTerms(sec);
+    } else {
+      updateActive();
+    }
+    progress();
+  }
+  var ticking=false;
+  function onScroll(){
+    if(ticking) return;
+    ticking=true;
+    requestAnimationFrame(function(){ ticking=false; refresh(false); });
+  }
+  function init(){
+    sections=collectSections();
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',function(){ refresh(true); });
+    document.addEventListener('change',function(){ setTimeout(progress,0); });
+    document.addEventListener('click',function(){ setTimeout(function(){ refresh(false); },60); });
+    if(MODE==='agent'){
+      var main=document.getElementById('main');
+      new MutationObserver(function(){ refresh(false); }).observe(main,{attributes:true,subtree:true,attributeFilter:['class']});
+    } else {
+      new MutationObserver(function(){ refresh(true); }).observe(document.querySelector('main'),{attributes:true,subtree:true,attributeFilter:['class']});
+    }
+    var bar=document.getElementById('bar');
+    if(bar) new MutationObserver(progress).observe(bar,{attributes:true,attributeFilter:['style']});
+    if(mq.addEventListener) mq.addEventListener('change',function(){ refresh(true); });
+    refresh(true);
+  }
+
+  var qb=document.getElementById('rrQuiz');
+  if(qb) qb.addEventListener('click',function(){
+    var sec=document.getElementById('s15');
+    if(!sec) return;
+    var btn=[].slice.call(document.querySelectorAll('#side .navitem')).filter(function(b){
+      var t=b.querySelector('.t'); return t && /Cheat sheet/.test(t.textContent);
+    })[0];
+    if(btn) btn.click();
+    setTimeout(function(){
+      var h=[].slice.call(sec.querySelectorAll('h3')).filter(function(x){return /Final challenge/.test(x.textContent)})[0];
+      if(h) window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-84,behavior:'smooth'});
+    },80);
+  });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
 </script>
 </body></html>
