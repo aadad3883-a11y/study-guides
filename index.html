@@ -78,6 +78,13 @@ footer{margin-top:26px;font-size:12.5px;color:var(--mut);text-align:center}
       <div class="chips"><span class="chip">10 skills</span><span class="chip">Direct lesson links</span><span class="chip">Dark mode</span></div>
       <span class="open">Open guide →</span>
     </a>
+
+    <a class="card" href="./reframe-guide.html">
+      <div class="top"><span class="ico">🗣️</span><div><h2>Your bot team, in expert words</h2><p class="sub">Expert vocabulary for a multi-agent setup</p></div></div>
+      <p>Twelve ranked terms for multi-agent orchestration, with Chinese glosses, neighbouring fields, blind spots, and a rewritten description of the setup.</p>
+      <div class="chips"><span class="chip">12 ranked terms</span><span class="chip">Chinese glosses</span><span class="chip">Dark mode</span></div>
+      <span class="open">Open guide →</span>
+    </a>
   </div>
 
   <div class="howto">
@@ -96,7 +103,7 @@ footer{margin-top:26px;font-size:12.5px;color:var(--mut);text-align:center}
 (function () {
   var badge = document.getElementById('offlineBadge');
   var text = document.getElementById('badgeText');
-  var need = ['./index.html', './finance-guide.html', './ai-agent-mastery.html', './ai-skill-tree-2027.html', './manifest.json', './icon-192.png', './icon-512.png'];
+  var need = ['./index.html', './finance-guide.html', './ai-agent-mastery.html', './ai-skill-tree-2027.html', './reframe-guide.html', './manifest.json', './icon-192.png', './icon-512.png'];
   function set(msg, ok) { text.textContent = msg; badge.classList.toggle('ok', !!ok); }
   function pathOf(u) { var p = new URL(u, location.href).pathname; return p.replace(/\/index\.html$/, '/'); }
   async function check() {

@@ -31,5 +31,6 @@ Each feature file uses exactly four H2 sections: `Sub-features`, `How to get to 
 
 - [Hub](./hub.md) covers the Study Guides card grid and outbound guide links.
 - [Guides](./guides.md) covers each linked guide page and returning to the hub.
+- [Reframe](./reframe.md) covers the expert-vocabulary reframe guide: 12 term cards, theme toggle, and hub link.
 - [Theme](./theme.md) covers light and dark rendering on the finance guide.
 - [Calendar](./calendar.md) covers `/my-calendar-2027/` month view and month navigation.
