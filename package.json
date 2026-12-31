@@ -1,0 +1,11 @@
+{
+  "name": "study-guides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node .cursor/skills/verify-site/verify-site.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}
