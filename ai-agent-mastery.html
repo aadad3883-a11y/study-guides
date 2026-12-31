@@ -185,7 +185,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
 </style><link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
-<meta name="theme-color" content="#F4EFE6">
+<meta name="theme-color" content="#EDECE3">
 </head><body>
 
 <div id="top"><a id="pwa-all-guides" href="./" aria-label="Back to all study guides"><span class="ag-full">← All Guides</span><span class="ag-short">← Guides</span></a><span class="ag-sep" aria-hidden="true">|</span>
@@ -768,7 +768,7 @@ function paint(){
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('show')},2200)}
 function confetti(n){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var cols=['#A07850','#7E8F72','#B87660','#5B6475'];
+  var cols=['#74512A','#CBB498','#EBD6B7','#526448'];
   for(var k=0;k<n;k++){var c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[k%cols.length];c.style.animationDuration=(1.6+Math.random()*1.4)+'s';c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);(function(el){setTimeout(function(){el.remove()},3200)})(c)}
 }
 document.getElementById('complete').addEventListener('click',function(){
@@ -922,19 +922,19 @@ go(cur);
 
 /* ===== Japandi theme: warm paper, wood, sage and clay ===== */
 :root{
- --bg:#F4EFE6;--panel:#FBF8F2;--soft:#EDE4D6;--ink:#3B342D;--mut:#665B4F;--line:#DDD2C1;
- --wood:#A07850;--sage:#7E8F72;--clay:#B87660;--indigo:#5B6475;
- --tok:#755537;--tok2:#EDE4D6;--att:#4F6045;--att2:#E7E9DC;--lev:#4F6045;--lev2:#E7E9DC;
- --on:#89503E;--on2:#F0E1D8;--play:#515A6B;--play2:#E8E5DD;
- --gold:#755537;--gold2:#EDE4D6;--bad:#89503E;--bad2:#F0E1D8;--good:#4F6045;--good2:#E7E9DC;
- --shadow:0 2px 8px rgba(59,52,45,.045);--radius:22px;color-scheme:light;
+ --bg:#EDECE3;--panel:#F7F5EC;--soft:#E6D8BE;--glow:#F3E5C8;--ink:#201A13;--mut:#5E513F;--line:#CBBBA0;
+ --wood:#74512A;--sage:#526448;--clay:#74512A;--indigo:#513F25;
+ --tok:#51371E;--tok2:#E9DDC7;--att:#51371E;--att2:#E9DDC7;--lev:#51371E;--lev2:#E9DDC7;
+ --on:#51371E;--on2:#E9DDC7;--play:#51371E;--play2:#E9DDC7;
+ --gold:#51371E;--gold2:#E9DDC7;--bad:#51371E;--bad2:#E9DDC7;--good:#455C39;--good2:#E3E9D9;
+ --shadow:0 2px 8px rgba(64,32,9,.045);--radius:22px;color-scheme:light;
 }
 [data-theme=dark]{
- --bg:#1F1B17;--panel:#2A2520;--soft:#383027;--ink:#EDE5D8;--mut:#B8AC9C;--line:#3B342C;
- --wood:#C4A07A;--sage:#A8B89C;--clay:#D3A08C;--indigo:#AFB6C5;
- --tok:#C4A07A;--tok2:#383027;--att:#A8B89C;--att2:#30352B;--lev:#A8B89C;--lev2:#30352B;
- --on:#D3A08C;--on2:#3C302A;--play:#AFB6C5;--play2:#30323A;
- --gold:#C4A07A;--gold2:#383027;--bad:#D3A08C;--bad2:#3C302A;--good:#A8B89C;--good2:#30352B;
+ --bg:#1D1711;--panel:#292018;--soft:#3B2E21;--glow:#433321;--ink:#F1E9DA;--mut:#C0B19A;--line:#4B3B2A;
+ --wood:#C9A879;--sage:#AFC39F;--clay:#C9A879;--indigo:#C9A879;
+ --tok:#D8BD96;--tok2:#3B2E21;--att:#D8BD96;--att2:#3B2E21;--lev:#D8BD96;--lev2:#3B2E21;
+ --on:#D8BD96;--on2:#3B2E21;--play:#D8BD96;--play2:#3B2E21;
+ --gold:#D8BD96;--gold2:#3B2E21;--bad:#D8BD96;--bad2:#3B2E21;--good:#B5C9A4;--good2:#2E3827;
  --shadow:none;color-scheme:dark;
 }
 body{background:var(--bg);color:var(--ink)}
@@ -1024,6 +1024,29 @@ main blockquote[style]{border-left-width:3px!important;border-radius:16px!import
  .card{padding:18px}
 }
 @media print{#top,#side,#barwrap,.stepnav{display:none}}
+
+/* Unified palette sampled from the tatami-room reference */
+:root{--rr-accent:var(--tok)}
+#top{border-bottom:2px solid var(--wood)}
+.card{border-color:var(--line)}
+.hero{background:var(--glow);border-color:var(--line)}
+.tile,.tile:nth-child(n){background:var(--soft);color:var(--ink);border-color:var(--line)}
+.tile b{color:var(--tok)}
+.navitem .num,.navitem.act .num{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.navitem.done .num,.navitem.act.done .num{background:var(--good2);color:var(--good);box-shadow:none}
+.navitem.act{background:var(--soft);box-shadow:inset 3px 0 0 var(--wood)}
+.xpbox .lvl{background:var(--panel);color:var(--ink)}
+.blk,.blk.why,.blk.how,.blk.src,.blk.warn{background:var(--soft);border-left-color:var(--wood);color:var(--ink)}
+.blk .lbl,[data-theme=dark] .blk .lbl{color:var(--tok)}
+.pill,.pill.tok,.pill.att,.pill.lev,.pill.on,[data-theme=dark] .pill.lev{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.bg.bad,.bg.good{background:var(--bg);border-color:var(--line)}
+.bg.bad .t,.bg.good .t{color:var(--tok)}
+.cmp .toggle button.on[data-v=bad],.cmp .toggle button.on[data-v=good],.cmp .toggle button.on[data-v=both]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--wood)}
+.flip .back{background:var(--soft);color:var(--ink)}
+.quiz .opt.wrong{background:var(--soft);border-color:var(--wood)}
+.quiz .opt.right{background:var(--good2);border-color:var(--good)}
+.btn.donebtn{background:var(--soft);color:var(--ink);border-color:var(--wood)}
+.btn.donebtn.isdone{background:var(--good2);color:var(--good);border-color:var(--good)}
 </style>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
