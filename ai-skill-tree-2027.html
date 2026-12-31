@@ -17,7 +17,9 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
 .wrap{max-width:720px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
 a{color:var(--acc)}
-.back{display:inline-block;text-decoration:none;font-size:14px;font-weight:600;padding:5px 0;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;text-decoration:none;font-size:15px;line-height:1;font-weight:700;padding:9px 16px;margin-bottom:16px;border:1.5px solid var(--acc);border-radius:999px;background:var(--acc2);color:var(--acc);transition:background-color .15s,color .15s}
+.back:hover{background:var(--acc);color:var(--bg)}
+.back:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:999px}
 h1{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}
 h2{font-size:21px;line-height:1.3;margin:0 0 12px}
 .lead{margin:0;color:var(--mut)}

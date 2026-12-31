@@ -72,7 +72,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="theme-color" content="#b45309">
 </head><body>
-<div id="top"><button id="menu" aria-label="Menu">☰</button><h1>📈 O'Neil Study Guide · Complete <span style="color:var(--mut);font-weight:400">笑傲股市</span></h1><input id="search" type="search" placeholder="Search…  ( / )" aria-label="Search"><button id="theme">🌙 Dark</button></div>
+<div id="top"><a id="pwa-all-guides" href="./" aria-label="Back to all study guides"><span class="ag-full">← All Guides</span><span class="ag-short">← Guides</span></a><span class="ag-sep" aria-hidden="true">|</span><button id="menu" aria-label="Menu">☰</button><h1>📈 O'Neil Study Guide · Complete <span style="color:var(--mut);font-weight:400">笑傲股市</span></h1><input id="search" type="search" placeholder="Search…  ( / )" aria-label="Search"><button id="theme">🌙 Dark</button></div>
 <div id="bar"></div>
 <nav id="side" aria-label="Table of contents"></nav>
 <main><section class="sec" id="start" data-nav="Start here" data-grp="Orientation" data-track>
@@ -1311,13 +1311,32 @@ if(tb){
   });
 }
 })();
-</script><a id="pwa-all-guides" href="./" aria-label="Back to all study guides">← All Guides</a>
+</script>
 <style>
-#pwa-all-guides{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:35;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#7c3a06;background:rgba(255,250,243,.95);border:1px solid #e6d3bf;border-radius:999px;padding:7px 11px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.14);opacity:.92}
-#pwa-all-guides:hover,#pwa-all-guides:focus-visible{opacity:1}
-@media (prefers-color-scheme:dark){#pwa-all-guides{color:#f6d7b0;background:rgba(40,32,26,.95);border-color:#5a4638}}
-@media print{#pwa-all-guides{display:none}}
-
+#pwa-all-guides{position:static;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-height:38px;font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ag);background:var(--ag-bg);border:1.5px solid var(--ag-border,var(--ag));border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap;box-shadow:none;transition:background-color .15s,color .15s}
+#pwa-all-guides:hover{background:var(--ag-hover-bg,var(--ag));color:var(--ag-on)}
+#pwa-all-guides:focus-visible{outline:3px solid var(--ag-focus);outline-offset:2px}
+#pwa-all-guides .ag-short{display:none}
+.ag-sep{flex:none;font-size:16px;line-height:1;user-select:none}
+#top h1{min-width:0;flex:0 1 auto}
+#top #theme,#top .xpbox{flex:none}
+#pwa-all-guides{--ag:#0b6e4f;--ag-bg:#e8f4ef;--ag-on:#fff;--ag-focus:#0b6e4f}
+[data-theme=dark] #pwa-all-guides{--ag:#4fd1a1;--ag-bg:#16302a;--ag-on:#10251d;--ag-focus:#4fd1a1}
+.ag-sep{color:var(--mut)}
+@media (max-width:900px){
+ #top #search{min-width:0}
+ #top .ag-sep{display:none}
+}
+@media (max-width:680px){
+ #pwa-all-guides{font-size:14px;min-height:36px;padding:8px 11px}
+ #pwa-all-guides .ag-full{display:none}
+ #pwa-all-guides .ag-short{display:inline}
+ #top{padding:0 8px;gap:6px}
+ #top #search{flex:1 0 78px;width:78px;min-width:60px;padding:7px 6px;margin-left:auto}
+ #menu,#theme{flex:none;padding:6px 8px;white-space:nowrap}
+ #top h1{flex:0 1 auto;font-size:13px}
+}
+@media print{#pwa-all-guides,.ag-sep{display:none}}
 /* ===== Desktop right rail (desktop only, >=1360px). Separate from mobile styles. ===== */
 .rr-rail{display:none}
 @media screen and (min-width:1360px){
