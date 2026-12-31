@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your bot team, in expert words</title>
+<meta name="description" content="Expert vocabulary for a multi-agent bot team: 12 ranked terms, neighbouring fields, blind spots, and a rewritten setup description, with Chinese glosses.">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<meta name="theme-color" content="#EDECE3">
+<style>
+:root{
+  --bg:#EDECE3; --rail:#F7F5EC; --panel:#F7F5EC; --raised:#E6D8BE; --soft:#E9DDC7;
+  --ink:#201A13; --mut:#5E513F; --line:#CBBBA0; --line-strong:#8A7A62;
+  --acc:#51371E; --acc2:#E9DDC7; --on-acc:#F7F5EC;
+  --shadow:0 2px 8px rgba(64,32,9,.045); color-scheme:light;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans CJK SC","Noto Sans TC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+[data-theme=dark]{
+  --bg:#18191B; --rail:#1F2022; --panel:#2C2D30; --raised:#393A3D; --soft:#33312E;
+  --ink:#F1E6D6; --mut:#C1B9AE; --line:#494B4E; --line-strong:#7D8185;
+  --acc:#E0BC78; --acc2:#33312E; --on-acc:#18191B;
+  --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-wrap:break-word}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--rail);border-bottom:1px solid var(--line)}
+#pwa-all-guides{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:38px;padding:8px 14px;border:1.5px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink);font:700 14px/1 var(--font);text-decoration:none;white-space:nowrap}
+#pwa-all-guides:hover{background:var(--raised)}
+#top h1{margin:0;min-width:0;flex:1;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#theme{flex:none;min-width:42px;min-height:38px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:12px;background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+#theme:hover{background:var(--raised)}
+.wrap{max-width:720px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom))}
+.kicker{margin:0 0 6px;color:var(--acc);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.page-title{margin:0 0 10px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+.lead,.note{margin:0;color:var(--mut)}
+section{margin-top:28px}
+h2{margin:0 0 12px;font-size:21px;line-height:1.3}
+h3{margin:0 0 8px;font-size:18px;line-height:1.35}
+.card,.term,.field,.spot,.rewrite{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.stack{display:grid;gap:12px}
+.card p,.term p,.field p,.spot p,.rewrite p{margin:0 0 10px}
+.card p:last-child,.term p:last-child,.field p:last-child,.spot p:last-child,.rewrite p:last-child{margin-bottom:0}
+.problems{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.problems li{padding:12px 0 0;border-top:1px solid var(--line)}
+.problems li:first-child{padding-top:0;border-top:0}
+.num{color:var(--acc);font-weight:800;margin-right:4px}
+.ask{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.zh{font-weight:600}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media (max-width:420px){
+  .page-title{font-size:24px}
+  #top h1{display:none}
+  .wrap{padding-left:14px;padding-right:14px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <a id="pwa-all-guides" href="./index.html" aria-label="Back to all study guides">← All Guides</a>
+  <h1>Your bot team, in expert words</h1>
+  <button id="theme" type="button" aria-label="Toggle theme">🌙</button>
+</header>
+<main class="wrap">
+  <h2 class="page-title">Your bot team, in expert words</h2>
+
+  <section id="which-problem">
+    <h2>Which problem is this?</h2>
+    <div class="card">
+      <p>Your setup could be three different problems:</p>
+      <ul class="problems">
+        <li><strong>Multi-agent orchestration<span class="zh">（多智能体编排）</span>:</strong> several bots must split work and pass it on. Sign: work gets late, repeated or lost between bots.</li>
+        <li><strong>Context engineering<span class="zh">（上下文工程）</span>:</strong> choosing what a bot reads before it works. Sign: even one bot working alone gets worse or burns tokens as rules pile up.</li>
+        <li><strong>AI evaluation<span class="zh">（AI 评估）</span>:</strong> measuring whether an output is good. Sign: the work arrives, but it doesn't match what you meant.</li>
+      </ul>
+      <p class="note" style="margin-top:12px">This guide starts from <strong>multi-agent orchestration</strong>. Your files mostly define who owns each task, who hands it to whom, and who checks it. The other two problems still get their own words below.</p>
+    </div>
+  </section>
+
+  <section id="terms">
+    <h2>1. The terms, ranked</h2>
+    <div class="stack">
+      <article class="term" id="term-1">
+        <h3><span class="num">1.</span> Orchestrator–workers<span class="zh">（编排者–执行者）</span></h3>
+        <p>One lead AI splits a job into parts, gives them to other AIs, and combines the results.</p>
+        <p><strong>Your setup:</strong> Big Brain leads the specialist bots. On videos, Director acts as a second orchestrator under Big Brain.</p>
+        <p><strong>Example:</strong> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a></p>
+        <p class="ask"><strong>Ask:</strong> "Before starting, tell me whether this needs the orchestrator–workers setup or can be done by one bot."</p>
+      </article>
+
+      <article class="term" id="term-2">
+        <h3><span class="num">2.</span> Least privilege<span class="zh">（最小权限）</span></h3>
+        <p>Give each user or program only the access it needs to do its job.</p>
+        <p><strong>Your setup:</strong> read-only MooMoo and IBKR, the paper-only trading desk, and each bot's anti-jobs. Anti-jobs are only written rules unless the bot also lacks access.</p>
+        <p><strong>Example:</strong> <a href="https://kubernetes.io/docs/concepts/security/rbac-good-practices/" target="_blank" rel="noopener noreferrer">Kubernetes RBAC good practices</a></p>
+        <p class="ask"><strong>Ask:</strong> "Apply least privilege: list every bot that can technically send, delete or trade, and remove the access it doesn't need."</p>
+      </article>
+
+      <article class="term" id="term-3">
+        <h3><span class="num">3.</span> Definition of Done<span class="zh">（完成定义）</span></h3>
+        <p>A shared checklist that every piece of work must meet before anyone calls it finished.</p>
+        <p><strong>Your setup:</strong> the "done" part of the 3-line brief, the proof-before-done rule, and Director's DONE gate.</p>
+        <p><strong>Example:</strong> <a href="https://www.atlassian.com/agile/project-management/definition-of-done" target="_blank" rel="noopener noreferrer">Atlassian, Definition of Done</a></p>
+        <p class="ask"><strong>Ask:</strong> "Write the Definition of Done for this Cursor brief so I can tick each point pass or fail."</p>
+      </article>
+
+      <article class="term" id="term-4">
+        <h3><span class="num">4.</span> Progressive disclosure<span class="zh">（渐进式披露）</span></h3>
+        <p>Show the AI only a short hint at first, and load the full instructions when they're needed.</p>
+        <p><strong>Your setup:</strong> 66 shared skills in one catalog, and the playbook that loads only 1–2 skills per stage.</p>
+        <p><strong>Example:</strong> <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Anthropic, Agent Skills</a></p>
+        <p class="ask"><strong>Ask:</strong> "Use progressive disclosure to keep this skill short, and move the rare details into separate files."</p>
+      </article>
+
+      <article class="term" id="term-5">
+        <h3><span class="num">5.</span> Prompt chaining<span class="zh">（提示链）</span></h3>
+        <p>Break a job into a fixed sequence where each AI step builds on the previous one, with checks in between.</p>
+        <p><strong>Your setup:</strong> the 14-step video flow, from fact check to script, voice, visuals and approval.</p>
+        <p><strong>Example:</strong> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic, Building effective agents</a></p>
+        <p class="ask"><strong>Ask:</strong> "Look at my video prompt chain and show me which steps can be merged or run in parallel without losing a check."</p>
+      </article>
+
+      <article class="term" id="term-6">
+        <h3><span class="num">6.</span> Quality gate<span class="zh">（质量门）</span></h3>
+        <p>A checkpoint that lets work move forward only if it passes set conditions.</p>
+        <p><strong>Your setup:</strong> the website security gate, gatekeeper review, and the check that blocks a Study Guides publish if the cache isn't updated.</p>
+        <p><strong>Example:</strong> <a href="https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates" target="_blank" rel="noopener noreferrer">SonarQube quality gates</a></p>
+        <p class="ask"><strong>Ask:</strong> "Turn this repeated correction into a quality gate that stops the work automatically, and show it failing on a broken case."</p>
+      </article>
+
+      <article class="term" id="term-7">
+        <h3><span class="num">7.</span> Human-in-the-loop<span class="zh">（人在回路）</span></h3>
+        <p>A person must approve or take part before an automated system acts.</p>
+        <p><strong>Your setup:</strong> one-way doors. Sending, deleting, paying, publishing and trading need your exact approval.</p>
+        <p><strong>Example:</strong> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP, Excessive Agency</a></p>
+        <p class="ask"><strong>Ask:</strong> "Keep human-in-the-loop only for actions I can't undo, and list the other places where work is waiting on me."</p>
+      </article>
+
+      <article class="term" id="term-8">
+        <h3><span class="num">8.</span> Separation of duties<span class="zh">（职责分离）</span></h3>
+        <p>Split a sensitive job between different people so no single one controls it from start to end.</p>
+        <p><strong>Your setup:</strong> like check-making and check-signing in accounting. Big Brain briefs, Cursor writes the code, and a separate reviewer checks major work.</p>
+        <p><strong>Example:</strong> <a href="https://docs.gitlab.com/solutions/components/guide_on_sod/" target="_blank" rel="noopener noreferrer">GitLab, Separation of Duties</a></p>
+        <p class="ask"><strong>Ask:</strong> "Check separation of duties in my skill upgrades: who edits the skill, who scores it, and who decides to keep it?"</p>
+      </article>
+
+      <article class="term" id="term-9">
+        <h3><span class="num">9.</span> Ablation study<span class="zh">（消融实验）</span></h3>
+        <p>Remove one part of a system and test again to see how much that part helps.</p>
+        <p><strong>Your setup:</strong> the keep bar, which compares with a rule, without it, and a repeat run.</p>
+        <p><strong>Example:</strong> <a href="https://arxiv.org/html/2303.11366" target="_blank" rel="noopener noreferrer">Reflexion paper, ablation study</a></p>
+        <p class="ask"><strong>Ask:</strong> "Run an ablation study on the video team: compare results with and without Business's second check of the script."</p>
+      </article>
+
+      <article class="term" id="term-10">
+        <h3><span class="num">10.</span> Regression evals<span class="zh">（回归评估）</span></h3>
+        <p>Retest old tasks after a change to make sure the AI can still do what it did before.</p>
+        <p><strong>Your setup:</strong> skill tests with a backup. An edit stays only if the total and held-out scores don't drop. Turning corrections into checks adds new cases.</p>
+        <p><strong>Example:</strong> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic, Demystifying evals for AI agents</a></p>
+        <p class="ask"><strong>Ask:</strong> "Add yesterday's mistake to the regression evals, then rerun them before changing this skill."</p>
+      </article>
+
+      <article class="term" id="term-11">
+        <h3><span class="num">11.</span> LLM-as-a-judge<span class="zh">（大模型评审）</span></h3>
+        <p>Use one AI model to score another AI's output.</p>
+        <p><strong>Your setup:</strong> the separate blind judge in the keep-bar test.</p>
+        <p><strong>Example:</strong> <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a></p>
+        <p class="ask"><strong>Ask:</strong> "Pick 5 outputs scored by LLM-as-a-judge and let me score them too, to see if we agree."</p>
+      </article>
+
+      <article class="term" id="term-12">
+        <h3><span class="num">12.</span> Single source of truth<span class="zh">（单一事实来源）</span></h3>
+        <p>Keep one official copy of each fact or rule, and point every other place to it.</p>
+        <p><strong>Your setup:</strong> TRACKER.md for tasks, where each task has one owner. Rules are spread across memory, RULES.md and skills.</p>
+        <p><strong>Example:</strong> <a href="https://handbook.gitlab.com/handbook/communication/" target="_blank" rel="noopener noreferrer">GitLab Handbook, communication</a></p>
+        <p class="ask"><strong>Ask:</strong> "Make one file the single source of truth for the website security gate, and replace the other copies with links."</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="fields">
+    <h2>2. Fields that solved the same kind of problem</h2>
+    <div class="stack">
+      <article class="field">
+        <h3>Manufacturing quality<span class="zh">（制造质量管理）</span></h3>
+        <p><strong>Carries over:</strong> poka-yoke<span class="zh">（防错）</span> prevents mistakes or catches them right away. When a mistake repeats, fix the process instead of reminding workers. That's your Poteto Pyramid.</p>
+        <p><strong>Where it breaks:</strong> a factory machine repeats the same action. The same bot can answer the same request differently, and writing a good summary can't always be checked by a machine.</p>
+        <p><strong>Terms that return:</strong> quality gate, least privilege, regression evals.</p>
+      </article>
+      <article class="field">
+        <h3>Aviation checklists and crew resource management<span class="zh">（机组资源管理）</span></h3>
+        <p><strong>Carries over:</strong> each crew member has a clear role, short checklists catch forgotten steps, and the receiver repeats an instruction back to confirm it. That's your gatekeeper checklist and Director's four-part assignment.</p>
+        <p><strong>Where it breaks:</strong> pilots in one cockpit talk instantly and face physical danger. Your bots wake at different times and pass messages, so a message can arrive hours late.</p>
+        <p><strong>Terms that return:</strong> separation of duties, human-in-the-loop, definition of done.</p>
+      </article>
+      <article class="field">
+        <h3>Software continuous integration<span class="zh">（持续集成）</span></h3>
+        <p><strong>Carries over:</strong> every change automatically triggers tests, and a failed test stops the release. Your Study Guides site already does this before publishing.</p>
+        <p><strong>Where it breaks:</strong> most of your bots' output is text, and only some of it has a clear pass/fail answer. Most of your local checks still need someone to run them.</p>
+        <p><strong>Terms that return:</strong> quality gate, regression evals, single source of truth, prompt chaining.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="blind-spots">
+    <h2>3. What you didn't mention</h2>
+    <div class="stack">
+      <article class="spot">
+        <p><strong>Coordination cost<span class="zh">（协调成本）</span>:</strong> Anthropic found its multi-agent systems used about 15× the tokens of chats (<a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">source</a>). Your video flow has 14 steps, and you carry the brief from Big Brain to Director yourself.</p>
+      </article>
+      <article class="spot">
+        <p><strong>Bottleneck<span class="zh">（瓶颈）</span>:</strong> nearly everything passes through Big Brain. If Big Brain is wrong or slow, the whole team is affected.</p>
+      </article>
+      <article class="spot">
+        <p><strong>Drift<span class="zh">（规则漂移）</span>:</strong> copies of the same rule stop matching. The website security file now lists 18 checks, but the masterpiece playbook still calls it a 14-check gate.</p>
+      </article>
+      <article class="spot">
+        <p><strong>Coverage<span class="zh">（检查覆盖范围）</span>:</strong> <code>run-checks.mjs</code> runs 3 checks and doesn't run the newer scripts in <code>checks/auto/</code>. Some of those scripts only check that a proof or score was recorded, not whether it's true.</p>
+      </article>
+      <article class="spot">
+        <p><strong>Monitoring<span class="zh">（监控）</span>:</strong> there's no alert when a handoff is late. In November, a morning scan reached the trading desk only at 4 PM, and that note is still open.</p>
+      </article>
+      <article class="spot">
+        <p><strong>Small tests<span class="zh">（小样本）</span>:</strong> the team-handoff trial was one set of tasks and passed by exactly 2 points (12 vs 10 out of 14). That doesn't prove the skill helps on other tasks.</p>
+      </article>
+      <article class="spot">
+        <p><strong>Prompt injection<span class="zh">（提示注入）</span>:</strong> a web page or email can contain hidden instructions that trick a bot. You test websites for this, but your bots also read outside content every day.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="rewritten">
+    <h2>4. Your setup, rewritten</h2>
+    <div class="rewrite">
+      <p>T runs a multi-agent team where Big Brain is the orchestrator: it splits work, briefs specialist workers and reviews what comes back. The video team has its own sub-orchestrator, Director, running a fixed prompt chain. Cursor writes all code, and separate reviewers provide separation of duties.</p>
+      <p>Skills use progressive disclosure to give bots reusable instructions, and standing rules live in memory. Every task starts with a definition of done. Repeated corrections become quality gates, backed by regression evals; ablation studies with an LLM-as-a-judge decide which rules stay.</p>
+      <p>Least privilege and human-in-the-loop approval protect risky actions. Every Monday, the team reviews friction and adjusts.</p>
+    </div>
+  </section>
+
+  <footer>Study Guides · works offline after the first visit</footer>
+</main>
+<script>
+(function () {
+  var KEY = 'reframe_guide_theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
+  }
+  function save(v) {
+    try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+  }
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    save(t);
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#18191B' : '#EDECE3');
+  }
+  setTheme(load() || 'light');
+  btn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>

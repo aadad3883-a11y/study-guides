@@ -1,6 +1,6 @@
 # Hub
 
-The hub is the Study Guides home page: a heading, an offline badge, and one card per guide.
+The hub is the Study Guides home page: a heading, an offline badge, and one card per guide, including `reframe-guide.html`.
 
 ## Sub-features
 

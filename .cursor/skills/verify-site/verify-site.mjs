@@ -77,7 +77,7 @@ function copyFile(rel) {
 function stageSite() {
   fs.rmSync(SITE_DIR, { recursive: true, force: true });
   fs.mkdirSync(SITE_DIR, { recursive: true });
-  for (const f of ['index.html', 'finance-guide.html', 'ai-agent-mastery.html', 'ai-skill-tree-2027.html', 'manifest.json', 'sw.js', '.nojekyll']) {
+  for (const f of ['index.html', 'finance-guide.html', 'ai-agent-mastery.html', 'ai-skill-tree-2027.html', 'reframe-guide.html', 'manifest.json', 'sw.js', '.nojekyll']) {
     if (fs.existsSync(path.join(ROOT, f))) copyFile(f);
   }
   for (const f of ['index.html', 'styles.css', 'app.js', 'data.json', 'manifest.json', 'sw.js']) copyFile(path.join('my-calendar-2027', f));
@@ -248,6 +248,16 @@ async function drive(base) {
           const n = await page.locator('li.skill').count();
           if (n < 1) fail(`${vp.name} ai-skill-tree-2027 has ${n} skills`);
           else note(`${vp.name} ai-skill-tree-2027 skills: ${n}`);
+        } else if (slug === 'reframe-guide') {
+          const n = await page.locator('article.term').count();
+          if (n !== 12) fail(`${vp.name} reframe-guide has ${n} term cards (expected 12)`);
+          else note(`${vp.name} reframe-guide term cards: ${n}`);
+          const empty = await page.locator('article.term').evaluateAll((els) =>
+            els.filter((el) => (el.textContent || '').trim().length < 20).length
+          );
+          if (empty) fail(`${vp.name} reframe-guide has ${empty} empty term card(s)`);
+          if ((await page.locator('#theme').count()) < 1) fail(`${vp.name} reframe-guide has no #theme button`);
+          if ((await page.locator('#pwa-all-guides, a.back').count()) < 1) fail(`${vp.name} reframe-guide has no hub link`);
         }
         await checkInternalLinks(page, base, `${vp.name} ${slug}`);
         await shot(page, `${vp.name}-${slug}`);
@@ -309,6 +319,45 @@ async function drive(base) {
     await page.waitForURL(/index\.html|\/$/);
     if ((await page.locator('a.card').count()) < 1) fail('skill tree back link returned to a hub with 0 cards');
     else note('hub <-> ai-skill-tree-2027');
+
+    const reframeCard = page.locator('a.card[href="./reframe-guide.html"]');
+    if ((await reframeCard.count()) < 1) fail('hub has no reframe-guide card');
+    else {
+      await reframeCard.click();
+      await page.waitForURL(/reframe-guide\.html/);
+      const terms = await page.locator('article.term').count();
+      if (terms !== 12) fail(`opening reframe guide from hub showed ${terms} term cards (expected 12)`);
+      else note('hub -> reframe-guide (12 term cards)');
+
+      const reframeTheme = page.locator('#theme');
+      if ((await reframeTheme.count()) < 1) fail('reframe-guide has no #theme button');
+      else {
+        const rBefore = await page.locator('html').getAttribute('data-theme');
+        const rBgBefore = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+        await reframeTheme.click();
+        const rMid = await page.locator('html').getAttribute('data-theme');
+        const rBgMid = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+        if (!rMid || rMid === rBefore) fail(`reframe theme toggle did not change data-theme (was ${rBefore})`);
+        if (rBgMid === rBgBefore) fail('reframe theme toggle did not change body background');
+        await shot(page, `reframe-theme-${rMid}`);
+        await reframeTheme.click();
+        const rAfter = await page.locator('html').getAttribute('data-theme');
+        const rBgAfter = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+        if (rAfter !== rBefore) fail(`reframe second theme toggle did not restore ${rBefore}, got ${rAfter}`);
+        if (rBgAfter !== rBgBefore) fail('reframe second theme toggle did not restore body background');
+        await shot(page, `reframe-theme-${rAfter}`);
+        note(`reframe theme toggle ${rBefore} -> ${rMid} -> ${rAfter}`);
+      }
+
+      const reframeHub = page.locator('#pwa-all-guides, a.back').first();
+      if ((await page.locator('#pwa-all-guides, a.back').count()) < 1) fail('reframe-guide has no hub link');
+      else {
+        await reframeHub.click();
+        await page.waitForURL((u) => u.pathname.endsWith('/') || u.pathname.endsWith('/index.html'));
+        if ((await page.locator('a.card').count()) < 1) fail('reframe hub link returned to a hub with 0 cards');
+        else note('reframe-guide -> hub');
+      }
+    }
 
     await visit(page, `${base}/my-calendar-2027/?month=1`, 'interact calendar');
     await page.waitForSelector('button.day[data-date]');

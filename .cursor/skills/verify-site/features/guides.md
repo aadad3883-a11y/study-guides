@@ -1,6 +1,6 @@
 # Guides
 
-Each hub card opens a study guide. Finance and AI Agent Mastery have an All Guides control; the skill tree has a back link.
+Each hub card opens a study guide. Finance, AI Agent Mastery, and the reframe guide have an All Guides control; the skill tree has a back link.
 
 ## Sub-features
 
@@ -10,7 +10,7 @@ Each hub card opens a study guide. Finance and AI Agent Mastery have an All Guid
 ## How to get to it (user POV)
 
 - Choose a card on the hub.
-- Direct-open `finance-guide.html`, `ai-agent-mastery.html`, or `ai-skill-tree-2027.html`.
+- Direct-open `finance-guide.html`, `ai-agent-mastery.html`, `ai-skill-tree-2027.html`, or `reframe-guide.html`.
 - Choose `← All Guides` or `← All Study Guides` to go back.
 
 ## Driving it with Playwright
@@ -18,11 +18,11 @@ Each hub card opens a study guide. Finance and AI Agent Mastery have an All Guid
 Preconditions:
 
 - Hub cards are present.
-- Finance guide uses `section.sec`, AI Agent Mastery uses `section.step`, skill tree uses `li.skill`.
+- Finance guide uses `section.sec`, AI Agent Mastery uses `section.step`, skill tree uses `li.skill`, reframe guide uses `article.term`.
 
 - **Open from hub.** Click `a.card[href="./finance-guide.html"]`. URL contains `finance-guide.html` and `section.sec` count is at least 1.
 - **Return.** Click `#pwa-all-guides`. Hub `a.card` count is at least 1.
-- **Other guides.** Repeat for `ai-agent-mastery.html` (`#pwa-all-guides`) and `ai-skill-tree-2027.html` (`a.back`).
+- **Other guides.** Repeat for `ai-agent-mastery.html` (`#pwa-all-guides`), `ai-skill-tree-2027.html` (`a.back`), and `reframe-guide.html` (`#pwa-all-guides`). The reframe guide must show 12 `article.term` cards.
 - **Proof.** Screenshots `desktop-<slug>.png` and `mobile-<slug>.png` for each guide.
 
 ## Gotchas

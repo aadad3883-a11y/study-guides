@@ -1,11 +1,12 @@
 /* Study Guides — offline service worker (relative paths, works under a subpath) */
-const CACHE = 'study-guides-v20';
+const CACHE = 'study-guides-v21';
 const ASSETS = [
   './',
   './index.html',
   './finance-guide.html',
   './ai-agent-mastery.html',
   './ai-skill-tree-2027.html',
+  './reframe-guide.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
