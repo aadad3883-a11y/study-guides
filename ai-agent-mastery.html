@@ -857,10 +857,10 @@ go(cur);
 @media (prefers-color-scheme:dark){#pwa-all-guides{color:#f6d7b0;background:rgba(40,32,26,.95);border-color:#5a4638}}
 @media print{#pwa-all-guides{display:none}}
 
-/* ===== Desktop right rail (desktop only, >=1280px). Separate from mobile styles. ===== */
+/* ===== Desktop right rail (desktop only, >=1360px). Separate from mobile styles. ===== */
 .rr-rail{display:none}
-@media screen and (min-width:1280px){
-  :root{--rr-side:290px;--rr-gap:32px;--rr-rail:270px;--rr-top:68px;
+@media screen and (min-width:1360px){
+  :root{--rr-side:290px;--rr-gap:clamp(28px, calc((100vw - 24px - var(--rr-side) - var(--rr-rail) - 720px)/2), 32px);--rr-rail:270px;--rr-top:68px;
     --rr-group:min(100vw - 24px, calc(var(--rr-side) + var(--rr-rail) + 2*var(--rr-gap) + 960px));
     --rr-outer:calc((100vw - var(--rr-group))/2);
     --rr-main:calc(var(--rr-group) - var(--rr-side) - var(--rr-rail) - 2*var(--rr-gap));
@@ -886,7 +886,7 @@ go(cur);
   .rr-quiz{align-self:flex-start;margin-top:4px;background:transparent;border:1px solid var(--mut);color:var(--mut);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:8px;box-shadow:none;text-decoration:none;cursor:pointer}
   .rr-rail [hidden]{display:none!important}
 }
-@media screen and (min-width:1280px) and (max-width:1439px){
+@media screen and (min-width:1360px) and (max-width:1439px){
   .rr-terms,.rr-progress{display:none!important}
 }
 @media screen and (min-width:1440px){
@@ -899,6 +899,120 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => naviga
 </script>
 
 <!-- Desktop right rail -->
+<script type="application/json" id="rrKeyTermsData">
+{
+  "s0": [
+    "Efficiency pillars — Token, Attention, Leverage",
+    "Always-on primitives — Inbox, Timers, Memory, Permissions, Outbox",
+    "Applied to T — Advice for your own setup",
+    "Progress — Saved automatically in this browser"
+  ],
+  "s1": [
+    "Harness — Setup around the model that governs cost",
+    "Token cost — Each request re-reads a growing context",
+    "Attention tax — Effort shifted from the AI to you",
+    "Reuse — Carry a good workflow into the next project"
+  ],
+  "s2": [
+    "Token Efficiency — Paid by the machine",
+    "Attention Efficiency — Paid by your focus",
+    "Leverage Efficiency — Reusable know-how of the team",
+    "Always-on cycle — Sleep, wake on an event, save state",
+    "Five primitives — Inbox, Timers, Memory, Permissions, Outbox"
+  ],
+  "s3": [
+    "Non-inferiority gate — Quality within 5 points of baseline",
+    "Baseline margin — Fixed before testing",
+    "Real optimization — Same quality at lower cost",
+    "Trade-off — Cheaper but worse, or better but costlier",
+    "Rejected runs — Cost counts even when work is discarded"
+  ],
+  "s4": [
+    "Context tax — Every request re-reads the context",
+    "Tool Search — Defers tool definitions to cut input",
+    "PTC — Fewer round trips and bulky outputs",
+    "Prefix freeze — Keeps cache when tools change",
+    "Compaction — Reduces piled-up history"
+  ],
+  "s5": [
+    "Tool Search — Finds deferred tools only when needed",
+    "Prefix cache — Matches up to the first changed byte",
+    "Frozen instructions — Later changes arrive as trailing notices",
+    "Skill catalog — Every skill named, with capped descriptions",
+    "Pointers — Store file references instead of raw dumps"
+  ],
+  "s6": [
+    "Programmatic tool calling — One program runs several tools",
+    "Batching — One round trip, one combined answer",
+    "Compaction — Shortens history but can lose detail",
+    "Constraint ledger — Keeps active constraints intact",
+    "Retrieval — Recovers older details to preserve quality"
+  ],
+  "s7": [
+    "Recap cost — Re-orienting, polling and relaying",
+    "Bunny — One coordinator thread that reports to you",
+    "Isolated tasks — Separate sessions avoid mixing outputs",
+    "Constraint ledger — Corrections, constraints and open questions",
+    "Locked brief — Goal, done-check, avoid-list and sources"
+  ],
+  "s8": [
+    "Selective interruption — Only for decisions you must make",
+    "90/10 rule — Workers use ~90% of tokens; coordinator ~10%",
+    "Strong coordinator — Controls constraints and verification",
+    "Single agent — Best for one tightly coupled task",
+    "Merged delivery — Combines completions into one report"
+  ],
+  "s9": [
+    "Break-even — Build and upkeep divided by saving per use",
+    "Holding cost — Some tools add context cost every request",
+    "Deferred schemas — Lower the reuse needed to pay off",
+    "Shared surface — Edit the work directly with the agent",
+    "Pruning — Remove unused skills after backing up"
+  ],
+  "s10": [
+    "Event inbox — Durable list of incoming events",
+    "Worker — One active worker per inbox",
+    "Follow-up — A deadline the agent sets for itself",
+    "Schedule — Recurring task on a known cadence",
+    "Threshold alert — Notify only when a condition is met"
+  ],
+  "s11": [
+    "Memory — Only what the agent can't look up again",
+    "Pointer — Save a reference to data stored elsewhere",
+    "Index — Load a short list first, details when needed",
+    "Past messages — Remember what was already reported",
+    "Dreaming — Optional review that curates memories"
+  ],
+  "s12": [
+    "Permissions — Proceed, block, or wait for approval",
+    "Credential proxy — Agent never handles real secrets",
+    "Auto mode — Classifiers block dangerous actions",
+    "Deferred tool call — Pause and resume after your answer",
+    "Approval gate — Required to send, pay, delete or publish"
+  ],
+  "s13": [
+    "Run outcome — Send, stay silent, or ask",
+    "Outbox — Paces messages and recovers from errors",
+    "Start quiet — Earn more attention over time",
+    "Evals — Find the balance between noise and misses",
+    "Digest — Batch outcomes with clear decisions"
+  ],
+  "s14": [
+    "Brief once — Goal, done-check, avoid-list and sources",
+    "Targeted fix — Change one thing, keep the rest",
+    "Samples — Build and verify 2–3 before the full build",
+    "Quality gate — Verify before calling work done",
+    "Quiet rule — Routines stay silent if nothing changed"
+  ],
+  "s15": [
+    "Brief and context — One complete brief; load only what is needed",
+    "Save progress — Keep constraints and progress outside chat",
+    "Event-driven — Wake on events or timers, not polling",
+    "Quality gate — Judge savings only if quality holds",
+    "Approval — Required for high-stakes actions"
+  ]
+}
+</script>
 <aside class="rr-rail" id="rrRail" aria-label="Section companion">
   <section class="rr-outline" aria-labelledby="rrOutlineTitle"><h4 id="rrOutlineTitle">On this section</h4><div id="rrOutlineList"></div></section>
   <section class="rr-terms" id="rrTerms" aria-labelledby="rrTermsTitle" hidden><h4 id="rrTermsTitle">Key terms</h4><ul id="rrTermsList"></ul></section>
@@ -911,7 +1025,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => naviga
   var list=document.getElementById('rrOutlineList');
   var termsBox=document.getElementById('rrTerms'), termsList=document.getElementById('rrTermsList');
   var pctEl=document.getElementById('rrPct'), fill=document.getElementById('rrFill');
-  var mq=window.matchMedia('(min-width:1280px)');
+  var mq=window.matchMedia('(min-width:1360px)');
   var sections=[], current=null, heads=[], observer=null, uid=0;
   function clean(t){return (t||'').replace(/\s+/g,' ').trim();}
   function stripLead(t){
@@ -1001,102 +1115,24 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => naviga
     observer=new IntersectionObserver(function(){ updateActive(); },{rootMargin:'-80px 0px -55% 0px',threshold:[0,1]});
     heads.forEach(function(h){ observer.observe(h.el); });
   }
-  var SKIP=/^(not|only|and|or|the|a|an|is|are|be|to|of|in|on|for|with|by|at|from|as|it|its|this|that|these|those|you|your|we|our|they|their|he|she|his|her|if|but|so|no|yes|all|any|each|every|more|most|less|than|then|there|here|when|what|why|how|can|will|do|does|did|has|have|had|was|were|been|being|into|over|under|about|after|before|up|down|out|off|very|just|also|too|same|other|new|one|two|three|first|second|next|last)$/i;
-  function isNumeric(t){
-    return /^[\d\s.,%+\-–—×x≈~<>$£€/]+$/.test(t) || /^[+\-–]?[\d.,]+\s*(%|×|x|wks|weeks|days|mo|months|years?)?$/i.test(t);
-  }
-  function termLike(t){
-    if(!t) return false;
-    if(t.length>60) return false;
-    if(isNumeric(t)) return false;
-    if(SKIP.test(t)) return false;
-    if(/^[—–-]/.test(t)) return false;
-    if(/^(step|stage)\b/i.test(t)) return false;
-    var words=t.split(' ').length;
-    if(words>8) return false;
-    if(/[.!?]$/.test(t) && words>4) return false;
-    if(!/[\p{L}]/u.test(t)) return false;
-    return true;
-  }
+  var termsData=JSON.parse(document.getElementById('rrKeyTermsData').textContent);
   function keyTerms(sec){
-    var out=[], seen={};
-    function add(t,def){
-      t=stripLead(t).replace(/\s*[:：]$/,'').replace(/\.$/,'');
-      if(!termLike(t)) return;
-      var k=t.toLowerCase();
-      if(seen[k]) return;
-      seen[k]=1; out.push({t:t,def:def||''});
-    }
-    function firstSentence(txt){
-      txt=clean(txt);
-      var m=txt.match(/^(.{0,90}?[.!?])(\s|$)/);
-      var s1=m?m[1]:txt;
-      if(s1.length>110) s1=s1.slice(0,107).replace(/\s+\S*$/,'')+'…';
-      return s1;
-    }
-    // 1) bold label at the start of a list item or paragraph, followed by a definition
-    [].forEach.call(sec.querySelectorAll('li, p, td'),function(host){
-      if(out.length>=5) return;
-      if(host.closest('svg')||host.closest('.cards')||host.closest('.tiles')) return;
-      var first=host.firstElementChild;
-      while(first && /^(SPAN|EM|I)$/.test(first.tagName) && !clean(host.textContent).startsWith(clean(first.textContent))) first=first.nextElementSibling;
-      var lead=host.firstChild;
-      if(lead && lead.nodeType===3 && !clean(lead.nodeValue)) lead=lead.nextSibling;
-      var b=(lead && lead.nodeType===1 && /^(B|STRONG)$/.test(lead.tagName))?lead:null;
-      if(!b || b.classList.contains('h')) return;
-      var label=clean(b.textContent);
-      var rest=clean(host.textContent.slice(clean(host.textContent).indexOf(label)+label.length));
-      if(!rest) return;
-      var def='';
-      var m=rest.match(/^\(([^)]+)\)\s*(is|are|=|means)\s+(.*)$/);
-      if(/^[A-Z](,\s*[A-Z])*$/.test(label)){
-        // letter codes: use the words right before the bracket, from the same sentence
-        var before=clean(host.textContent.slice(0,clean(host.textContent).indexOf(label)));
-        var seg=before.split(/[.;:()]/).pop();
-        seg=seg.replace(/^.*\b(and|or)\b\s+(?=[^,]*$)/,'').trim();
-        var letters=label.split(/,\s*/);
-        if(letters.length===1 && seg) def=seg.split(',').pop().replace(/^(a|an|the)\s+/i,'').trim();
-        else if(letters.length>1) def=seg;
-        add(letters.join(', '), def);
-        return;
-      }
-      if(/^[:：=]/.test(rest) || /^\s*(=|—|–|-)\s/.test(rest) || m){
-        def=firstSentence(rest.replace(/^[:：=—–-]\s*/,''));
-      } else if(label.length<=40 && rest.length>12){
-        def=firstSentence(rest);
-      }
-      add(label, def);
-    });
-    // 2) other short bold terms in the section
-    [].forEach.call(sec.querySelectorAll('b, strong'),function(b){
-      if(out.length>=5) return;
-      if(b.classList.contains('h')) return;
-      if(b.closest('svg')||b.closest('.cards')||b.closest('.tiles')||b.closest('.tile')||b.closest('.mark')||b.closest('h2,h3,h4')) return;
-      var t=clean(b.textContent);
-      if(/[▶⚡🏅✅←→]/.test(t)) return;
-      if(t.split(' ').length>5) return;
-      add(t,'');
-    });
-    // 3) definition tables
-    if(out.length<3){
-      var head=sec.querySelector('table tr');
-      var heads=head?[].map.call(head.children,function(c){return clean(c.textContent).toLowerCase();}).join(' '):'';
-      if(/label|meaning|clue|pattern|term|name|clue|rule|item|rating|concept/.test(heads) || head){
-        [].forEach.call(sec.querySelectorAll('table tr'),function(tr){
-          if(out.length>=5) return;
-          var cells=tr.children;
-          if(cells.length<2 || tr.querySelector('th')) return;
-          var a1=stripLead(cells[0].textContent);
-          if(a1 && a1.length<=40) add(a1, firstSentence(cells[1].textContent));
-        });
-      }
-    }
-    return out.slice(0,5);
+    return sec && Object.prototype.hasOwnProperty.call(termsData,sec.id) ? termsData[sec.id] : [];
   }
   function buildTerms(sec){
-    var terms=keyTerms(sec);
+    var terms=sec ? keyTerms(sec) : [];
     termsList.innerHTML='';
-    terms.forEach(function(t){ var li=document.createElement('li'); if(t.def){ var bb=document.createElement('b'); bb.textContent=t.t; li.appendChild(bb); li.appendChild(document.createTextNode(' — '+t.def)); } else li.textContent=t.t; termsList.appendChild(li); });
+    terms.forEach(function(line){
+      var li=document.createElement('li');
+      var split=line.indexOf(' — ');
+      if(split>=0){
+        var bb=document.createElement('b');
+        bb.textContent=line.slice(0,split);
+        li.appendChild(bb);
+        li.appendChild(document.createTextNode(line.slice(split)));
+      } else li.textContent=line;
+      termsList.appendChild(li);
+    });
     termsBox.hidden = terms.length===0;
     termsBox.setAttribute('data-count',String(terms.length));
   }

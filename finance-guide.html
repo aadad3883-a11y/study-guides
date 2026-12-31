@@ -1318,10 +1318,10 @@ if(tb){
 @media (prefers-color-scheme:dark){#pwa-all-guides{color:#f6d7b0;background:rgba(40,32,26,.95);border-color:#5a4638}}
 @media print{#pwa-all-guides{display:none}}
 
-/* ===== Desktop right rail (desktop only, >=1280px). Separate from mobile styles. ===== */
+/* ===== Desktop right rail (desktop only, >=1360px). Separate from mobile styles. ===== */
 .rr-rail{display:none}
-@media screen and (min-width:1280px){
-  :root{--rr-side:280px;--rr-gap:32px;--rr-rail:270px;--rr-top:55px;
+@media screen and (min-width:1360px){
+  :root{--rr-side:280px;--rr-gap:clamp(28px, calc((100vw - 24px - var(--rr-side) - var(--rr-rail) - 720px)/2), 32px);--rr-rail:270px;--rr-top:55px;
     --rr-group:min(100vw - 24px, calc(var(--rr-side) + var(--rr-rail) + 2*var(--rr-gap) + 960px));
     --rr-outer:calc((100vw - var(--rr-group))/2);
     --rr-main:calc(var(--rr-group) - var(--rr-side) - var(--rr-rail) - 2*var(--rr-gap));
@@ -1347,7 +1347,7 @@ if(tb){
   .rr-quiz{align-self:flex-start;margin-top:4px;background:transparent;border:1px solid var(--mut);color:var(--mut);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:8px;box-shadow:none;text-decoration:none;cursor:pointer}
   .rr-rail [hidden]{display:none!important}
 }
-@media screen and (min-width:1280px) and (max-width:1439px){
+@media screen and (min-width:1360px) and (max-width:1439px){
   .rr-terms,.rr-progress{display:none!important}
 }
 @media screen and (min-width:1440px){
@@ -1360,6 +1360,306 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => naviga
 </script>
 
 <!-- Desktop right rail -->
+<script type="application/json" id="rrKeyTermsData">
+{
+  "start": [
+    "C — Current quarterly earnings up sharply",
+    "A — Annual earnings growth",
+    "N — Something new that sets the stock apart",
+    "S/L/I — Tight share supply, Leader, Institutions",
+    "M — Market in an uptrend; cut losses at 7–8%"
+  ],
+  "map": [
+    "Part I — CANSLIM: choosing what and when to buy",
+    "Part II — Cutting losses, taking profits, portfolios",
+    "Part III — Investing like a professional",
+    "Scan pages — Printed pages are about 11–12 lower"
+  ],
+  "fore": [
+    "CANSLIM — Blends fundamentals, technicals and supply",
+    "C-A-N — Profit and long-run growth",
+    "S-I — Supply and who holds the shares",
+    "L-M — Relative strength and market direction",
+    "Trend-chasing — Complements value investing"
+  ],
+  "intro": [
+    "Model book — Lessons from 1,000+ past winners",
+    "Buy strength — Add only above your purchase price",
+    "Earnings focus — Earnings, price/volume, group leaders",
+    "Trusted inputs — Keep information sources few",
+    "Market behaviour — Crowd psychology repeats patterns"
+  ],
+  "read": [
+    "Pivot — Price that signals buy when exceeded on volume",
+    "Relative strength — Rising line means beating the index",
+    "Shakeout — Dip below a recent low, then recovery",
+    "Tight closes — Several weekly closes nearly equal",
+    "Follow-through day — Confirms a market-wide uptrend"
+  ],
+  "patterns": [
+    "Base — Rest period after an advance",
+    "Cup with handle — U-shaped base, handle in top half",
+    "Double bottom — Second low undercuts the first",
+    "Flat base — Tight sideways range",
+    "High tight flag — Doubling, then a shallow flag"
+  ],
+  "flaws": [
+    "Late-stage base — Obvious 3rd or 4th base tends to fail",
+    "Chasing — Buying far above the pivot",
+    "Low-volume breakout — No real institutional demand",
+    "Wedging handle — Lows creep upward",
+    "Deep base — A huge decline must first be recovered"
+  ],
+  "buy": [
+    "Prior advance — Clear uptrend of at least ≈30%",
+    "Breakout — Through the pivot on above-normal volume",
+    "Position size — Start small until the stock proves right",
+    "Adding — On a pullback that holds the 10-week line",
+    "Pyramid — Add smaller amounts at higher prices"
+  ],
+  "sell": [
+    "Stop loss — Exit about 8% below your buy price",
+    "Eight-week hold — For ≥20% gains within 3 weeks",
+    "Climax run — Price accelerates above its channel",
+    "Churning — Heavy volume with no price progress",
+    "Shakeout vs. breakdown — Fast recovery or staying under"
+  ],
+  "fund": [
+    "Accelerating EPS — Each quarter grows faster than the last",
+    "Profitability — High return on equity and margins",
+    "New product — An innovation that changes an industry",
+    "Industry group move — Peers follow their leader",
+    "Relative strength — Holds up while the index falls"
+  ],
+  "era": [
+    "Median gain — About +671% across 100 winners",
+    "Run length — Typical run of 1½–2 years",
+    "Bull markets — Most winners cluster in these decades",
+    "Minimum gain — Every charted winner rose at least 200%",
+    "Biggest winner — Yahoo 1997, +6,723%"
+  ],
+  "c2-why": [
+    "Chart — Record of thousands of buyers and sellers",
+    "Base — Repair and rest zone after an advance",
+    "Fundamentals — Don't alone tell you the right entry",
+    "Before buying — Sound base, accumulation, near pivot"
+  ],
+  "c2-hist": [
+    "CANSLIM — Seven traits found in past winners",
+    "Repeating patterns — Human nature and supply don't change",
+    "Reference library — Chapter 1's 100 charts",
+    "Measurements — Length, depth, shape and volume"
+  ],
+  "c2-cup": [
+    "Length — 7 to 65 weeks, most 3–6 months",
+    "Depth — Usually ≈12–15%, sometimes up to ≈33%",
+    "Bowl — Rounded U, not a narrow V",
+    "Prior advance — Uptrend of ≥30% before the base",
+    "Overhead supply — Large after deep, wild declines"
+  ],
+  "c2-handle": [
+    "Healthy handle — Drifts down for 1–2 weeks or more",
+    "Position — Upper half of base, above 10-week line",
+    "Volume — Dries up near the low",
+    "Wedging — Creeping lows with no shakeout",
+    "Final shakeout — Brief dip under prior week's low"
+  ],
+  "c2-pivot": [
+    "Pivot — High of the handle, or middle of the W",
+    "Breakout volume — At least ≈40–50% above average",
+    "Tight action — Narrow weekly ranges, similar closes",
+    "Chasing — Buying ≈5–10% beyond the pivot",
+    "Volume check — Shows institutional buying or selling"
+  ],
+  "c2-bear": [
+    "Corrections — Where 80–90% of bases form",
+    "Cash — Sell rules protect you through most of the damage",
+    "Trade review — Turn repeated errors into written rules",
+    "Bear-market bases — Often late-stage, loose or V-shaped",
+    "Wait — Stay ready in cash for the next uptrend"
+  ],
+  "c2-bases": [
+    "Saucer-with-handle — Flatter, longer version of a cup",
+    "Double bottom — W-shaped base",
+    "Second low — Equal to or typically below the first",
+    "Pivot — Middle peak of the W, or handle's high",
+    "Size — Depth and length similar to a cup"
+  ],
+  "c2-flat": [
+    "Second-stage pattern — Another entry after a first run",
+    "Flat base — Tight sideways range for ≥5–6 weeks",
+    "Square box — Closes bunch near the top",
+    "High tight flag — Fast doubling, then a short tight flag",
+    "Precedent — Compare with a clear past winner"
+  ],
+  "c2-double-asc": [
+    "Double pattern — New base over a failed breakout",
+    "Late bear market — Slide stops an otherwise strong stock",
+    "New uptrend — Double-pattern stocks often lead it",
+    "Ascending base — Three pullbacks with rising troughs",
+    "Length — Ascending base typically ≈9–16 weeks"
+  ],
+  "c2-loose": [
+    "Wide and loose — Large weekly ranges and deep falls",
+    "Short patterns — Too brief to absorb supply",
+    "Head-and-shoulders — Better for spotting tops than buys",
+    "Anchoring — Old bad pattern can hide a later good one",
+    "Dependable base — Usually takes ≥7–8 weeks"
+  ],
+  "c2-rs-supply": [
+    "Relative strength — Not enough without a valid base",
+    "Overhead supply — Underwater buyers selling at breakeven",
+    "New highs — No overhead supply",
+    "New issues — Forgotten IPOs may lead the next bull"
+  ],
+  "c3-c": [
+    "EPS — Compare latest quarter with same quarter last year",
+    "Growth threshold — Serious investors use ≥25–30%",
+    "Acceleration — Growth rate rising across quarters",
+    "Sales support — Earnings growth needs strong sales",
+    "One-offs — Remove them; they aren't repeatable earnings"
+  ],
+  "c4-a": [
+    "Annual EPS — Up ≥25% a year, rising for 3 years",
+    "ROE — Net income ÷ shareholders' equity; ≥17%",
+    "Cash flow per share — Add depreciation to earnings",
+    "EPS Rating — 1–99 rank against all other stocks",
+    "P/E — Use for targets, not for stock selection"
+  ],
+  "c5-n": [
+    "New — Breakthrough product, management or industry shift",
+    "New high — Confirmation, not an automatic buy",
+    "Super paradox — New highs tend to keep rising",
+    "Chase limit — Don't buy ≥5–10% above ideal point",
+    "New lows — Avoid stocks on this list"
+  ],
+  "c6-s": [
+    "Volume — Direct readout of demand",
+    "Shares outstanding — Fewer shares let price move faster",
+    "Insider ownership — Aligns management with shareholders",
+    "Buybacks — Good sign when the company is growing",
+    "Stock split — Not bullish on its own"
+  ],
+  "c7-l": [
+    "Leader — Best earnings, growth and price action in its group",
+    "Sympathy play — Cheaper imitator that tends to lag",
+    "RS Rating — 52-week price performance ranked 1–99",
+    "RS floor — Restrict yourself to RS ≥80",
+    "First new highs — Usually mark the true leaders"
+  ],
+  "c8-i": [
+    "Institutions — Funds, insurers, banks and advisers",
+    "Quality sponsors — At least one or two top managers",
+    "Trend — Number of institutional owners rising",
+    "New buys — Matter more than long-held positions",
+    "Over-ownership — Too many owners means latent supply"
+  ],
+  "c9-m": [
+    "Market direction — About ¾ of stocks follow the market",
+    "Distribution day — Index falls ≥0.2% on higher volume",
+    "Rally attempt — First up close after a decline",
+    "Follow-through day — Strong index jump on higher volume",
+    "Leaders crack first — The index rolls over last"
+  ],
+  "c10-stop": [
+    "Stop loss — Sell at 7–8% below purchase price, always",
+    "Average loss — Aim for ≈5–6% overall",
+    "Gain-to-loss ratio — Roughly 3 : 1",
+    "Averaging down — Never; add to winners, not losers",
+    "Shaky market — Tighten the loss limit to ≈3–4%"
+  ],
+  "c11-sell": [
+    "Sell into strength — While the stock is still rising",
+    "Profit target — Take profits at ≈20–25%",
+    "Eight-week hold — If +20% in under 3 weeks",
+    "Climax run — Rapid rise with widest weekly range",
+    "Churning — Heavy volume, but price fails to advance"
+  ],
+  "c12-alloc": [
+    "Concentration — A few excellent stocks you know well",
+    "Scaling in — Add smaller amounts after first buy is up",
+    "Weed the garden — Remove weak stocks, keep strong ones",
+    "Margin — Only after 2–3 years of experience",
+    "Short selling — ≤10–15% of capital; never in a bull market"
+  ],
+  "c13-mistakes": [
+    "Hope — Holding losers creates larger losses",
+    "Average up only — Add to winners in small steps",
+    "Sell plan — Define sell and stop rules before buying",
+    "Tips and rumours — Do your own research instead",
+    "Indecision — A sign that you have no rules"
+  ],
+  "c14-more": [
+    "PMD fund — Classroom account grew roughly 50×",
+    "Small losses — Mattered more than being right often",
+    "Base on base — One of the repeated winning patterns",
+    "Common ingredients — Prior uptrend, tight base, drying volume",
+    "Buying back — An early sale may cost a higher re-entry"
+  ],
+  "c15-groups": [
+    "Industry group — Explains about 37% of a stock's move",
+    "Group leader — Buy the leader of a leading group",
+    "New sub-groups — Often lead a new cycle",
+    "Follow-on stocks — Lifted by a breakthrough elsewhere",
+    "Defensive leadership — Warning of a late bull market"
+  ],
+  "c16-ibd": [
+    "EPS Rating — Earnings growth and stability; want ≥80",
+    "RS Rating — 12-month price performance vs. all stocks",
+    "SMR — Sales growth, profit margin and ROE",
+    "Accumulation/Distribution — Institutional buying or selling",
+    "Composite Rating — Blends EPS, RS, group, SMR and A/D"
+  ],
+  "c17-market": [
+    "Buy list — Weekly list of sound bases and pivots",
+    "Entry — ≥50%-above-average volume in a healthy market",
+    "Tips — Mistrust tips and inside information",
+    "Obviously cheap — Most potential buyers may already own it",
+    "News filter — Check opinions against price and volume"
+  ],
+  "c18-funds": [
+    "Growth fund — Diversified, top ≈25% over 3 and 5 years",
+    "Dollar-cost averaging — Invest regularly, starting now",
+    "Compounding — Needs you to hold for years",
+    "Open-end funds — Preferred over closed-end funds",
+    "Sector funds — Avoid for long-term holding"
+  ],
+  "c19-pros": [
+    "Institutional footprints — Follow their price and volume",
+    "Be early — Buy before the stock is widely known",
+    "Bottom fishing — Buying stocks that are worsening",
+    "Analyst bias — Few reports suggest selling",
+    "Choosing a manager — Don't simply pick the cheapest"
+  ],
+  "c20-rules": [
+    "Earnings — Annual EPS ≥25% for 3 years; ROE ≥17%",
+    "RS Rating — Require ≥85",
+    "Buy — Sound breakout on volume ≥50% above normal",
+    "Sell — Cut losses at 7–8%; never average down",
+    "Drop ego — The market doesn't care what you think"
+  ],
+  "appx": [
+    "Cash and sell rules — Protected many readers in 2008",
+    "Discipline — Losses within 8%; profits at 20–25%",
+    "Average cost — Raised, never lowered",
+    "Failures — Usually followed breaking the rules",
+    "Testimonials — Readers' own claims, not verified"
+  ],
+  "quick": [
+    "Stock screen — C-A-N-S-L-I before choosing a stock",
+    "Market — Confirmed uptrend and a top industry group",
+    "Buy point — Through the pivot on ≥40–50% volume",
+    "Risk — Set a ≈7–8% stop before buying",
+    "Protect — Raise cash when distribution days build"
+  ],
+  "coverage": [
+    "OCR — Image-only scan read by machine, then spot-checked",
+    "Scan pages — 469 page images in the source volume",
+    "Cup length — This guide uses 65 weeks, not 56",
+    "Omitted data — Unclear names or figures left out"
+  ]
+}
+</script>
 <aside class="rr-rail" id="rrRail" aria-label="Section companion">
   <section class="rr-outline" aria-labelledby="rrOutlineTitle"><h4 id="rrOutlineTitle">On this section</h4><div id="rrOutlineList"></div></section>
   <section class="rr-terms" id="rrTerms" aria-labelledby="rrTermsTitle" hidden><h4 id="rrTermsTitle">Key terms</h4><ul id="rrTermsList"></ul></section>
@@ -1372,7 +1672,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => naviga
   var list=document.getElementById('rrOutlineList');
   var termsBox=document.getElementById('rrTerms'), termsList=document.getElementById('rrTermsList');
   var pctEl=document.getElementById('rrPct'), fill=document.getElementById('rrFill');
-  var mq=window.matchMedia('(min-width:1280px)');
+  var mq=window.matchMedia('(min-width:1360px)');
   var sections=[], current=null, heads=[], observer=null, uid=0;
   function clean(t){return (t||'').replace(/\s+/g,' ').trim();}
   function stripLead(t){
@@ -1462,102 +1762,24 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => naviga
     observer=new IntersectionObserver(function(){ updateActive(); },{rootMargin:'-80px 0px -55% 0px',threshold:[0,1]});
     heads.forEach(function(h){ observer.observe(h.el); });
   }
-  var SKIP=/^(not|only|and|or|the|a|an|is|are|be|to|of|in|on|for|with|by|at|from|as|it|its|this|that|these|those|you|your|we|our|they|their|he|she|his|her|if|but|so|no|yes|all|any|each|every|more|most|less|than|then|there|here|when|what|why|how|can|will|do|does|did|has|have|had|was|were|been|being|into|over|under|about|after|before|up|down|out|off|very|just|also|too|same|other|new|one|two|three|first|second|next|last)$/i;
-  function isNumeric(t){
-    return /^[\d\s.,%+\-–—×x≈~<>$£€/]+$/.test(t) || /^[+\-–]?[\d.,]+\s*(%|×|x|wks|weeks|days|mo|months|years?)?$/i.test(t);
-  }
-  function termLike(t){
-    if(!t) return false;
-    if(t.length>60) return false;
-    if(isNumeric(t)) return false;
-    if(SKIP.test(t)) return false;
-    if(/^[—–-]/.test(t)) return false;
-    if(/^(step|stage)\b/i.test(t)) return false;
-    var words=t.split(' ').length;
-    if(words>8) return false;
-    if(/[.!?]$/.test(t) && words>4) return false;
-    if(!/[\p{L}]/u.test(t)) return false;
-    return true;
-  }
+  var termsData=JSON.parse(document.getElementById('rrKeyTermsData').textContent);
   function keyTerms(sec){
-    var out=[], seen={};
-    function add(t,def){
-      t=stripLead(t).replace(/\s*[:：]$/,'').replace(/\.$/,'');
-      if(!termLike(t)) return;
-      var k=t.toLowerCase();
-      if(seen[k]) return;
-      seen[k]=1; out.push({t:t,def:def||''});
-    }
-    function firstSentence(txt){
-      txt=clean(txt);
-      var m=txt.match(/^(.{0,90}?[.!?])(\s|$)/);
-      var s1=m?m[1]:txt;
-      if(s1.length>110) s1=s1.slice(0,107).replace(/\s+\S*$/,'')+'…';
-      return s1;
-    }
-    // 1) bold label at the start of a list item or paragraph, followed by a definition
-    [].forEach.call(sec.querySelectorAll('li, p, td'),function(host){
-      if(out.length>=5) return;
-      if(host.closest('svg')||host.closest('.cards')||host.closest('.tiles')) return;
-      var first=host.firstElementChild;
-      while(first && /^(SPAN|EM|I)$/.test(first.tagName) && !clean(host.textContent).startsWith(clean(first.textContent))) first=first.nextElementSibling;
-      var lead=host.firstChild;
-      if(lead && lead.nodeType===3 && !clean(lead.nodeValue)) lead=lead.nextSibling;
-      var b=(lead && lead.nodeType===1 && /^(B|STRONG)$/.test(lead.tagName))?lead:null;
-      if(!b || b.classList.contains('h')) return;
-      var label=clean(b.textContent);
-      var rest=clean(host.textContent.slice(clean(host.textContent).indexOf(label)+label.length));
-      if(!rest) return;
-      var def='';
-      var m=rest.match(/^\(([^)]+)\)\s*(is|are|=|means)\s+(.*)$/);
-      if(/^[A-Z](,\s*[A-Z])*$/.test(label)){
-        // letter codes: use the words right before the bracket, from the same sentence
-        var before=clean(host.textContent.slice(0,clean(host.textContent).indexOf(label)));
-        var seg=before.split(/[.;:()]/).pop();
-        seg=seg.replace(/^.*\b(and|or)\b\s+(?=[^,]*$)/,'').trim();
-        var letters=label.split(/,\s*/);
-        if(letters.length===1 && seg) def=seg.split(',').pop().replace(/^(a|an|the)\s+/i,'').trim();
-        else if(letters.length>1) def=seg;
-        add(letters.join(', '), def);
-        return;
-      }
-      if(/^[:：=]/.test(rest) || /^\s*(=|—|–|-)\s/.test(rest) || m){
-        def=firstSentence(rest.replace(/^[:：=—–-]\s*/,''));
-      } else if(label.length<=40 && rest.length>12){
-        def=firstSentence(rest);
-      }
-      add(label, def);
-    });
-    // 2) other short bold terms in the section
-    [].forEach.call(sec.querySelectorAll('b, strong'),function(b){
-      if(out.length>=5) return;
-      if(b.classList.contains('h')) return;
-      if(b.closest('svg')||b.closest('.cards')||b.closest('.tiles')||b.closest('.tile')||b.closest('.mark')||b.closest('h2,h3,h4')) return;
-      var t=clean(b.textContent);
-      if(/[▶⚡🏅✅←→]/.test(t)) return;
-      if(t.split(' ').length>5) return;
-      add(t,'');
-    });
-    // 3) definition tables
-    if(out.length<3){
-      var head=sec.querySelector('table tr');
-      var heads=head?[].map.call(head.children,function(c){return clean(c.textContent).toLowerCase();}).join(' '):'';
-      if(/label|meaning|clue|pattern|term|name|clue|rule|item|rating|concept/.test(heads) || head){
-        [].forEach.call(sec.querySelectorAll('table tr'),function(tr){
-          if(out.length>=5) return;
-          var cells=tr.children;
-          if(cells.length<2 || tr.querySelector('th')) return;
-          var a1=stripLead(cells[0].textContent);
-          if(a1 && a1.length<=40) add(a1, firstSentence(cells[1].textContent));
-        });
-      }
-    }
-    return out.slice(0,5);
+    return sec && Object.prototype.hasOwnProperty.call(termsData,sec.id) ? termsData[sec.id] : [];
   }
   function buildTerms(sec){
-    var terms=keyTerms(sec);
+    var terms=sec ? keyTerms(sec) : [];
     termsList.innerHTML='';
-    terms.forEach(function(t){ var li=document.createElement('li'); if(t.def){ var bb=document.createElement('b'); bb.textContent=t.t; li.appendChild(bb); li.appendChild(document.createTextNode(' — '+t.def)); } else li.textContent=t.t; termsList.appendChild(li); });
+    terms.forEach(function(line){
+      var li=document.createElement('li');
+      var split=line.indexOf(' — ');
+      if(split>=0){
+        var bb=document.createElement('b');
+        bb.textContent=line.slice(0,split);
+        li.appendChild(bb);
+        li.appendChild(document.createTextNode(line.slice(split)));
+      } else li.textContent=line;
+      termsList.appendChild(li);
+    });
     termsBox.hidden = terms.length===0;
     termsBox.setAttribute('data-count',String(terms.length));
   }
