@@ -1047,6 +1047,140 @@ main blockquote[style]{border-left-width:3px!important;border-radius:16px!import
 .quiz .opt.right{background:var(--good2);border-color:var(--good)}
 .btn.donebtn{background:var(--soft);color:var(--ink);border-color:var(--wood)}
 .btn.donebtn.isdone{background:var(--good2);color:var(--good);border-color:var(--good)}
+/* AI Agent Mastery — cozy dark mode.
+   Load after all existing styles. Applies only when html[data-theme="dark"]. */
+html[data-theme=dark] {
+ --bg:#1E1915; --rail:#231D18; --panel:#352C25; --raised:#42372E; --soft:#42372E;
+ --hero:#3A3029; --glow:#3A3029; --callout:#3D3228;
+ --line:#4A3E34; --line-strong:#826D5A;
+ --ink:#F1E8DA; --mut:#BFB2A0;
+ --tok:#E0B37A; --att:#E0B37A; --lev:#E0B37A; --on:#E0B37A; --play:#E0B37A; --gold:#E0B37A;
+ --bad:#E0B37A; --wood:#E0B37A; --clay:#E0B37A; --indigo:#E0B37A; --rr-accent:#E0B37A;
+ --tok2:#3D3228; --att2:#3D3228; --lev2:#3D3228; --on2:#3D3228; --play2:#3D3228;
+ --gold2:#3D3228; --bad2:#3D3228;
+ --good:#8FAE86; --sage:#8FAE86; --good2:#42372E;
+ --primary-hover:#EAC38F;
+ --shadow:none; color-scheme:dark;
+}
+html[data-theme=dark], html[data-theme=dark] body{ background:#1E1915; color:var(--ink); }
+html[data-theme=dark] #top{ background:var(--rail); color:var(--ink); border-bottom-color:var(--line); box-shadow:none; }
+html[data-theme=dark] #side{ background:var(--rail); border-color:var(--line); }
+@media screen and (min-width:1360px) {
+ html[data-theme=dark] .rr-rail {
+   background:var(--rail); border-radius:18px;
+   box-shadow:0 0 0 12px var(--rail);
+ }
+ html[data-theme=dark] .rr-terms { background:var(--panel); border:1px solid var(--line); }
+}
+html[data-theme=dark] .rr-rail h4, html[data-theme=dark] .rr-rail .sub, html[data-theme=dark] #side .prog, html[data-theme=dark] #side .grp, html[data-theme=dark] #nores, html[data-theme=dark] .ag-sep{ color:var(--mut); }
+html[data-theme=dark] .rr-outline a{ color:var(--mut); border-left-color:var(--line); }
+html[data-theme=dark] .rr-outline a.rr-active{ color:var(--tok); border-left-color:var(--tok); }
+html[data-theme=dark] .rr-track{ background:var(--line); }
+html[data-theme=dark] .rr-track span{ background:var(--tok); }
+
+html[data-theme=dark] #barwrap{ background:var(--line); }
+html[data-theme=dark] #bar{ background:var(--tok); }
+html[data-theme=dark] #search{ background:var(--bg); color:var(--ink); border-color:var(--line); }
+html[data-theme=dark] #search::placeholder{ color:var(--mut); opacity:1; }
+html[data-theme=dark] .xpbox{ background:var(--raised); color:var(--ink); border-color:var(--line); }
+html[data-theme=dark] .xpbox .lvl{ background:var(--panel); color:var(--ink); }
+
+html[data-theme=dark] .navitem{ color:var(--ink); }
+html[data-theme=dark] .navitem:hover{ background:var(--raised); }
+html[data-theme=dark] .navitem.act{ background:var(--raised); box-shadow:inset 3px 0 0 var(--tok); }
+html[data-theme=dark] .navitem .num, html[data-theme=dark] .navitem.act .num{ background:var(--raised); color:var(--ink); border:1px solid var(--line); }
+html[data-theme=dark] .navitem.done .num, html[data-theme=dark] .navitem.act.done .num{ background:var(--good2); color:var(--good); border-color:var(--good); box-shadow:none; }
+
+html[data-theme=dark] .hero{
+ background:radial-gradient(circle at 20% 0%, rgba(224,179,122,.12), transparent 60%), #3A3029;
+ color:var(--ink); border:1px solid var(--line); box-shadow:none;
+}
+html[data-theme=dark] .hero .kicker{ color:var(--tok); }
+html[data-theme=dark] .hero p{ color:var(--ink); }
+html[data-theme=dark] .card, html[data-theme=dark] .quiz, html[data-theme=dark] .flip .face{
+ background:var(--panel); color:var(--ink);
+}
+html[data-theme=dark] .card{ border:1px solid var(--line); box-shadow:none; }
+html[data-theme=dark] .tile, html[data-theme=dark] .tile:nth-child(n){ background:var(--raised); color:var(--ink); border-color:var(--line); box-shadow:none; }
+html[data-theme=dark] .tile b{ color:var(--tok); }
+html[data-theme=dark] .tile:hover{ border-color:var(--line-strong); }
+html[data-theme=dark] .blk, html[data-theme=dark] .blk.why, html[data-theme=dark] .blk.how, html[data-theme=dark] .blk.src, html[data-theme=dark] .blk.warn{
+ background:var(--callout); border-left:3px solid #D9A86C; color:var(--ink);
+}
+html[data-theme=dark] .blk .lbl{ color:var(--tok); }
+html[data-theme=dark] main blockquote{
+ background:var(--callout)!important; border-left:3px solid #D9A86C!important; color:var(--ink);
+}
+html[data-theme=dark] a{ color:var(--tok); }
+
+html[data-theme=dark] .tpl{ background:var(--bg); color:var(--ink); border:1px solid var(--line); }
+html[data-theme=dark] .tpl .lbl{ color:var(--tok); }
+html[data-theme=dark] table{ border-color:var(--line); background:var(--panel); }
+html[data-theme=dark] th{ background:var(--raised); color:var(--ink); border-bottom-color:var(--line); }
+html[data-theme=dark] td{ border-bottom-color:var(--line); }
+html[data-theme=dark] tbody tr:nth-child(even) td{ background:var(--rail); }
+html[data-theme=dark] .pill, html[data-theme=dark] .pill.tok, html[data-theme=dark] .pill.att, html[data-theme=dark] .pill.lev, html[data-theme=dark] .pill.on{ background:var(--raised); border-color:var(--line); color:var(--ink); }
+
+html[data-theme=dark] .chk label{ background:var(--bg); }
+html[data-theme=dark] .chk label:hover{ background:var(--raised); filter:none; }
+html[data-theme=dark] .chk input{ background:var(--panel); border-color:var(--line-strong); accent-color:var(--good); }
+html[data-theme=dark] .chk input:checked{ background:var(--good2); border-color:var(--good); }
+html[data-theme=dark] .chk input:checked::after{ color:var(--good); }
+html[data-theme=dark] .chk input:checked + span{ color:var(--mut); }
+html[data-theme=dark] .bg, html[data-theme=dark] .bg.bad, html[data-theme=dark] .bg.good{ background:var(--raised); border-color:var(--line); }
+html[data-theme=dark] .bg.bad .t, html[data-theme=dark] .bg.good .t{ color:var(--tok); }
+html[data-theme=dark] .cmp .toggle{ background:var(--bg); border-color:var(--line); }
+html[data-theme=dark] .cmp .toggle button{ color:var(--mut); }
+html[data-theme=dark] .cmp .toggle button.on, html[data-theme=dark] .cmp .toggle button.on[data-v=bad], html[data-theme=dark] .cmp .toggle button.on[data-v=good], html[data-theme=dark] .cmp .toggle button.on[data-v=both]{
+ background:var(--raised); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line-strong);
+}
+html[data-theme=dark] .flip .face{ border-color:var(--line); }
+html[data-theme=dark] .flip .back{ background:var(--raised); color:var(--ink); }
+html[data-theme=dark] .flip .hint{ color:var(--mut); }
+html[data-theme=dark] .flip .back .hint{ color:var(--ink); }
+html[data-theme=dark] .quiz{ border-color:var(--line-strong); }
+html[data-theme=dark] .quiz .opt{ background:var(--bg); color:var(--ink); border-color:var(--line); }
+html[data-theme=dark] .quiz .opt:hover{ border-color:var(--line-strong); }
+html[data-theme=dark] .quiz .opt.wrong{ background:var(--callout); border-color:var(--tok); }
+html[data-theme=dark] .quiz .opt.right{ background:var(--good2); border-color:var(--good); }
+html[data-theme=dark] details{ background:var(--panel); border-color:var(--line); }
+
+/* Primary and secondary buttons */
+html[data-theme=dark] .btn, html[data-theme=dark] .btn:not(.ghost):not(.donebtn){
+ background:var(--tok); color:var(--bg); border:1px solid var(--tok); box-shadow:none;
+}
+html[data-theme=dark] .btn:not(.ghost):not(.donebtn):hover{ background:var(--primary-hover); border-color:var(--primary-hover); color:var(--bg); }
+html[data-theme=dark] .btn.ghost, html[data-theme=dark] .btn.donebtn, html[data-theme=dark] .copy, html[data-theme=dark] .rr-quiz, html[data-theme=dark] #pwa-all-guides{
+ background:transparent; color:var(--ink); border-color:var(--line-strong); border-style:solid; box-shadow:none;
+}
+html[data-theme=dark] #menu, html[data-theme=dark] .iconbtn{
+ background:transparent; color:var(--ink); outline:1px solid var(--line-strong); outline-offset:-1px; box-shadow:none;
+}
+html[data-theme=dark] #menu:focus-visible, html[data-theme=dark] .iconbtn:focus-visible{outline:2px solid var(--tok);outline-offset:3px}
+html[data-theme=dark] .btn.ghost:hover, html[data-theme=dark] .btn.donebtn:hover, html[data-theme=dark] .copy:hover, html[data-theme=dark] .rr-quiz:hover, html[data-theme=dark] #menu:hover, html[data-theme=dark] .iconbtn:hover, html[data-theme=dark] #pwa-all-guides:hover{
+ background:var(--raised); color:var(--ink); border-color:var(--line-strong);
+}
+html[data-theme=dark] #pwa-all-guides{ --ag:var(--ink); --ag-bg:transparent; --ag-border:var(--line-strong); --ag-on:var(--ink); --ag-hover-bg:var(--raised); --ag-focus:var(--tok); }
+
+/* Green is reserved for completed states */
+html[data-theme=dark] .btn.donebtn.isdone, html[data-theme=dark] .btn.donebtn.isdone:hover, html[data-theme=dark] .copy.ok, html[data-theme=dark] .copy.ok:hover{
+ background:var(--good2); color:var(--good); border-color:var(--good); box-shadow:none;
+}
+html[data-theme=dark] .dots i{ background:var(--line); }
+html[data-theme=dark] .dots i.cur{ background:var(--tok); }
+html[data-theme=dark] .dots i.done{ background:var(--good); }
+html[data-theme=dark] .badge{ background:var(--bg); border-color:var(--line); color:var(--ink); }
+html[data-theme=dark] .badge.got{ background:var(--raised); border-color:var(--good); }
+html[data-theme=dark] #toast{ background:var(--raised); color:var(--ink); border-color:var(--line-strong); }
+html[data-theme=dark] mark{ background:var(--raised); color:var(--ink); }
+html[data-theme=dark] .kbd, html[data-theme=dark] code{ background:var(--bg); color:var(--ink); border-color:var(--line); }
+html[data-theme=dark] :focus-visible, html[data-theme=dark] #pwa-all-guides:focus-visible{ outline-color:var(--tok); }
+
+/* Completed states stay readable; keep green exclusive to completed/correct items. */
+html[data-theme=dark] .navitem.done .num, html[data-theme=dark] .navitem.act.done .num{background:var(--panel)}
+html[data-theme=dark] .hero a, html[data-theme=dark] .hero .kicker{color:var(--tok)}
+html[data-theme=dark] #top h1 span{opacity:1;color:var(--mut)}
+html[data-theme=dark] ::selection{background:var(--tok);color:var(--bg)}
 </style>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }

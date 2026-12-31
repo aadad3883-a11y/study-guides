@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#b45309">
 <style>
 :root{--bg:#fbf6ee;--panel:#fffdf9;--ink:#2b2118;--mut:#6f6255;--line:#eadfce;--acc:#b45309;--acc2:#f6e7d3}
-@media(prefers-color-scheme:dark){:root{--bg:#1b1612;--panel:#251e18;--ink:#f3e9dc;--mut:#b8a894;--line:#3a2f25;--acc:#f0a554;--acc2:#3a2a1c}}
+@media(prefers-color-scheme:dark){:root{--bg:#1E1915;--panel:#352C25;--ink:#F1E8DA;--mut:#BFB2A0;--line:#4A3E34;--acc:#E0B37A;--acc2:#42372E;color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
@@ -50,6 +50,10 @@ summary{cursor:pointer;font-size:18px;font-weight:700;padding:12px 0}
 .panel p{margin:0 0 10px;font-size:15px}
 footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}
 footer p{margin:0 0 8px}
+@media(prefers-color-scheme:dark){
+ .back{background:transparent;border-color:#826D5A;color:var(--ink)}
+ .back:hover{background:#42372E;border-color:#826D5A;color:var(--ink)}
+}
 </style>
 </head>
 <body>
