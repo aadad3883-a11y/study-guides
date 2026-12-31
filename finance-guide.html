@@ -19,6 +19,7 @@ button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(-
 #side a .ck{flex:0 0 14px;font-size:12px;color:var(--acc)}
 #prog{font-size:12px;color:var(--mut);margin:0 8px 6px}
 main{margin-left:280px;padding:78px 28px 80px;max-width:1040px}
+@media screen and (min-width:901px){main{margin-left:calc(280px + max(0px,(100% - 280px - 1040px)/2))}}
 .sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;box-shadow:var(--shadow)}
 .sec>h2{margin:0 0 4px;font-size:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sec h2 .tag{font-size:11px;font-weight:600;background:var(--acc2);color:var(--acc);padding:2px 8px;border-radius:99px}
