@@ -1,49 +1,50 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Complete Study Guide — O'Neil, How to Make Money in Stocks (笑傲股市, 4th ed.)</title>
+<link rel="stylesheet" href="./tokens.css">
 <style>
 :root{--bg:#F3F3E8;--rail:#E8EBDD;--panel:#FCFCF5;--raised:#E3E9DA;--line:#C8D0BC;--line-strong:#6F7D6B;--fg:#173126;--mut:#45584B;--acc:#785719;--rr-accent:#785719;--marker:#B28D36;--acc2:#E3E9DA;--core:#F1EBD3;--coreb:#785719;--up:#21683F;--down:#A23B32;--num:#F1EBD3;--numb:#785719;--bad:#F1EBD3;--badb:#A23B32;--tip:#F1EBD3;--tipb:#21683F;--svgline:#173126;--svgfill:#E3E9DA;--hi:#EDDFAE;--on-acc:#FCFCF5;--shadow:none;color-scheme:light}
 [data-theme=dark]{--bg:#101F19;--rail:#15271F;--panel:#1E352B;--raised:#2A4337;--line:#3B5547;--line-strong:#789183;--fg:#F5EEDB;--mut:#C0CCBC;--acc:#EACB83;--rr-accent:#EACB83;--marker:#DCB96B;--acc2:#2A4337;--core:#293D2E;--coreb:#EACB83;--up:#A3D7AF;--down:#F5ADA0;--num:#293D2E;--numb:#EACB83;--bad:#293D2E;--badb:#F5ADA0;--tip:#293D2E;--tipb:#A3D7AF;--svgline:#F5EEDB;--svgfill:#2A4337;--hi:#4C4930;--on-acc:#101F19;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs-body)/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 a{color:var(--acc)}
-#top{position:fixed;top:0;left:0;right:0;height:52px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:20}
-#top h1{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
-#search{flex:1;max-width:340px;margin-left:auto;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 10px;font-size:14px}
+#top{position:fixed;top:0;left:0;right:0;height:52px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-4);z-index:20}
+#top h1{font-size:var(--fs-body);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+#search{flex:1;max-width:340px;margin-left:auto;padding:var(--space-2) var(--space-2);border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:var(--fs-small)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:var(--space-2) var(--space-2);font-size:var(--fs-small)}
 #bar{position:fixed;top:52px;left:0;height:3px;background:var(--acc);width:0;z-index:21;transition:width .3s}
-#side{position:fixed;top:55px;bottom:0;left:0;width:280px;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:14px 10px 40px;font-size:14px}
-#side .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 8px 4px}
-#side a{display:flex;gap:7px;align-items:flex-start;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none;line-height:1.35}
+#side{position:fixed;top:55px;bottom:0;left:0;width:280px;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:var(--space-4) var(--space-2) 40px;font-size:var(--fs-small)}
+#side .grp{font-size:var(--fs-caption);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:var(--space-4) var(--space-2) var(--space-1)}
+#side a{display:flex;gap:var(--space-2);align-items:flex-start;padding:var(--space-1) var(--space-2);border-radius:6px;color:var(--fg);text-decoration:none;line-height:1.35}
 #side a:hover{background:var(--acc2)}#side a.act{background:var(--acc2);font-weight:600}#side a.done .t{opacity:.55;text-decoration:line-through}
-#side a .ck{flex:0 0 14px;font-size:12px;color:var(--acc)}
-#prog{font-size:12px;color:var(--mut);margin:0 8px 6px}
-main{margin-left:280px;padding:78px 28px 80px;max-width:1040px}
+#side a .ck{flex:0 0 14px;font-size:var(--fs-caption);color:var(--acc)}
+#prog{font-size:var(--fs-caption);color:var(--mut);margin:0 var(--space-2) var(--space-2)}
+main{margin-left:280px;padding:80px 28px 80px;max-width:1040px}
 @media screen and (min-width:901px){main{margin-left:calc(280px + max(0px,(100% - 280px - 1040px)/2))}}
-.sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:0 0 22px;box-shadow:var(--shadow)}
-.sec>h2{margin:0 0 4px;font-size:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sec h2 .tag{font-size:11px;font-weight:600;background:var(--acc2);color:var(--acc);padding:2px 8px;border-radius:99px}
-.sec h3{margin:22px 0 6px;font-size:17px}
-.sub{color:var(--mut);margin:0 0 12px;font-size:14px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:var(--space-5) var(--space-5);margin:0 0 var(--space-5);box-shadow:var(--shadow)}
+.sec>h2{margin:0 0 var(--space-1);font-size:var(--fs-section);display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+.sec h2 .tag{font-size:var(--fs-caption);font-weight:600;background:var(--acc2);color:var(--acc);padding:2px var(--space-2);border-radius:99px}
+.sec h3{margin:var(--space-5) 0 var(--space-2);font-size:var(--fs-title)}
+.sub{color:var(--mut);margin:0 0 var(--space-3);font-size:var(--fs-small)}
 .zh{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--acc);font-weight:600}
-.mark{margin-left:auto;font-size:13px;font-weight:400;color:var(--mut);display:flex;gap:6px;align-items:center;cursor:pointer}
-.co{border-left:4px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
-.co b.h{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.mark{margin-left:auto;font-size:var(--fs-small);font-weight:400;color:var(--mut);display:flex;gap:var(--space-2);align-items:center;cursor:pointer}
+.co{border-left:4px solid;border-radius:8px;padding:var(--space-2) var(--space-4);margin:var(--space-4) 0}
+.co b.h{display:block;font-size:var(--fs-caption);letter-spacing:.06em;text-transform:uppercase;margin-bottom:var(--space-1)}
 .co.core{background:var(--core);border-color:var(--coreb)}.co.core b.h{color:var(--coreb)}
 .co.num{background:var(--num);border-color:var(--numb)}.co.num b.h{color:var(--numb)}
 .co.bad{background:var(--bad);border-color:var(--badb)}.co.bad b.h{color:var(--badb)}
 .co.tip{background:var(--tip);border-color:var(--tipb)}.co.tip b.h{color:var(--tipb)}
-.co ul{margin:4px 0 0 18px;padding:0}.co p{margin:2px 0}
-table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
-th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.co ul{margin:var(--space-1) 0 0 var(--space-4);padding:0}.co p{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);margin:var(--space-2) 0}
+th,td{border:1px solid var(--line);padding:var(--space-2) var(--space-2);text-align:left;vertical-align:top}
 th{background:var(--acc2);font-weight:600}
 .tw{overflow-x:auto}
 #winners th{cursor:pointer;user-select:none}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
-.card b{display:block;font-size:22px;color:var(--acc)}.card span{font-size:13px;color:var(--mut)}
-.svgbox{border:1px solid var(--line);border-radius:10px;padding:8px;margin:12px 0;background:var(--bg)}
-.svgbox figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-2);margin:var(--space-3) 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:var(--space-2) var(--space-3);background:var(--bg)}
+.card b{display:block;font-size:var(--fs-section);color:var(--acc)}.card span{font-size:var(--fs-small);color:var(--mut)}
+.svgbox{border:1px solid var(--line);border-radius:10px;padding:var(--space-2);margin:var(--space-3) 0;background:var(--bg)}
+.svgbox figcaption{font-size:var(--fs-small);color:var(--mut);margin-top:var(--space-1)}
 svg{width:100%;height:auto;display:block}
 svg .ln{stroke:var(--svgline);fill:none;stroke-width:2}
 svg .thin{stroke:var(--svgline);fill:none;stroke-width:1;opacity:.5}
@@ -55,16 +56,16 @@ svg .volhi{fill:var(--coreb);opacity:.85}
 svg .box{fill:var(--svgfill);stroke:none}
 svg text{fill:var(--svgline);font:11.5px "Noto Sans TC",system-ui,sans-serif}
 svg text.b{font-weight:700}svg text.r{fill:var(--badb)}svg text.g{fill:var(--tipb);font-weight:700}svg text.c{fill:var(--coreb);font-weight:700}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:900px){#side{transform:translateX(-100%);transition:.2s;z-index:30;width:270px}#side.open{transform:none}main{margin-left:0;padding:70px 12px 60px}.grid2{grid-template-columns:1fr}#menu{display:inline-block!important}.sec{padding:16px}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+@media(max-width:900px){#side{transform:translateX(-100%);transition:.2s;z-index:30;width:270px}#side.open{transform:none}main{margin-left:0;padding:72px var(--space-3) 60px}.grid2{grid-template-columns:1fr}#menu{display:inline-block!important}.sec{padding:var(--space-4)}}
 #menu{display:none}
 mark{background:var(--hi);color:inherit;border-radius:3px;padding:0 1px}
-details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--bg)}summary{cursor:pointer;font-weight:600}
-.chk{list-style:none;margin:6px 0 0;padding:0}.chk li{padding:3px 0}.chk label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-.chk input{margin-top:5px}
+details{border:1px solid var(--line);border-radius:8px;padding:var(--space-2) var(--space-3);margin:var(--space-2) 0;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.chk{list-style:none;margin:var(--space-2) 0 0;padding:0}.chk li{padding:var(--space-1) 0}.chk label{display:flex;gap:var(--space-2);align-items:flex-start;cursor:pointer}
+.chk input{margin-top:var(--space-1)}
 .hide{display:none!important}
 #nores{display:none;padding:20px;text-align:center;color:var(--mut)}
-.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
+.pill{display:inline-block;font-size:var(--fs-caption);padding:1px var(--space-2);border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
 .pill.ok{color:var(--tipb);border-color:var(--tipb)}.pill.later{color:var(--numb);border-color:var(--numb)}
 @media print{#top,#side,#bar{display:none}main{margin:0;padding:0}.sec{break-inside:avoid;box-shadow:none}}
 </style><link rel="manifest" href="./manifest.json">
@@ -76,28 +77,28 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
  main>section.sec{display:none}
  main>section.sec.show{display:block}
 }
-.sec>.stepnav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
-.stepnav button{flex:1 1 0;min-width:0;padding:11px 14px;border-radius:10px;font-weight:600;overflow-wrap:anywhere}
+.sec>.stepnav{display:flex;gap:var(--space-2);align-items:center;justify-content:space-between;margin-top:28px;padding-top:var(--space-4);border-top:1px solid var(--line)}
+.stepnav button{flex:1 1 0;min-width:0;padding:var(--space-3) var(--space-4);border-radius:10px;font-weight:600;overflow-wrap:anywhere}
 .stepnav .step-prev{text-align:left}
 .stepnav .step-next{text-align:right;background:var(--acc);border-color:var(--acc);color:var(--panel)}
 .stepnav button:hover:not(:disabled){border-color:var(--acc)}
 .stepnav button:disabled{opacity:.4;cursor:default}
-.step-pos{flex:none;font-size:13px;color:var(--mut)}
-#search-results{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px}
+.step-pos{flex:none;font-size:var(--fs-small);color:var(--mut)}
+#search-results{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:var(--fs-small)}
 #search-results[hidden]{display:none}
-#search-result-select{flex:1 1 160px;min-width:0;max-width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
-@media(max-width:480px){.sec>.stepnav{display:grid;grid-template-columns:1fr 1fr}.step-pos{grid-column:1/-1;grid-row:1;text-align:center}.step-prev{padding:10px 8px}.step-next{padding:10px 8px}}
+#search-result-select{flex:1 1 160px;min-width:0;max-width:100%;padding:var(--space-2) var(--space-2);border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+@media(max-width:480px){.sec>.stepnav{display:grid;grid-template-columns:1fr 1fr}.step-pos{grid-column:1/-1;grid-row:1;text-align:center}.step-prev{padding:var(--space-2) var(--space-2)}.step-next{padding:var(--space-2) var(--space-2)}}
 @media print{
  main>section.sec,main>section.sec.hide{display:block!important}
  .stepnav,#search-results,#nores{display:none!important}
 }
 </style>
 </head><body>
-<div id="top"><a id="pwa-all-guides" href="./" aria-label="Back to all study guides"><span class="ag-full">← All Guides</span><span class="ag-short">← Guides</span></a><span class="ag-sep" aria-hidden="true">|</span><button id="menu" aria-label="Menu">☰</button><h1>📈 O'Neil Study Guide · Complete <span style="color:var(--mut);font-weight:400">笑傲股市</span></h1><input id="search" type="search" placeholder="Search…  ( / )" aria-label="Search"><button id="theme">🌙 Dark</button></div>
+<div id="top"><a id="pwa-all-guides" href="./" aria-label="Back to all study guides"><span class="ag-full"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All Guides</span><span class="ag-short"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Guides</span></a><span class="ag-sep" aria-hidden="true">|</span><button id="menu" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button><h1>O'Neil Study Guide · Complete <span style="color:var(--mut);font-weight:400">笑傲股市</span></h1><input id="search" type="search" placeholder="Search…  ( / )" aria-label="Search"><button id="theme" aria-label="Toggle theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="theme-label"> Dark</span></button></div>
 <div id="bar"></div>
 <nav id="side" aria-label="Table of contents"></nav>
 <main><section class="sec" id="start" data-nav="Start here" data-grp="Orientation" data-track>
-<h2>📖 Start here <span class="tag">Complete study guide</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Start here <span class="tag">Complete study guide</span></h2>
 <p class="sub">A chapter-by-chapter learning companion to <span class="zh">笑傲股市 (第四版)</span> — William J. O'Neil, <i>How to Make Money in Stocks</i>, 4th edition (2009). Built from a 469-page scan of the Simplified-Chinese edition (华章经典) and the Part-1 notes from the Traditional-Chinese edition. Everything is written in my own words and is <b>not</b> a substitute for the book.</p>
 <div class="cards">
 <div class="card"><b>20</b><span>chapters + reader stories, all covered</span></div>
@@ -114,7 +115,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="map" data-nav="Book map" data-track>
-<h2>🗺 Book map <span class="tag">Where everything is</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg> Book map <span class="tag">Where everything is</span></h2>
 <p class="sub">Scan page numbers are the flipbook image numbers (printed page numbers run ≈11–12 lower).</p>
 <div class="tw"><table>
 <tr><th>Part / chapter</th><th>Topic (own wording)</th><th>Scan pp.</th><th>Section</th></tr>
@@ -137,7 +138,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </table></div>
 </section>
 <section class="sec" id="fore" data-nav="Two forewords" data-grp="Front matter & Introduction" data-track>
-<h2>✍ Two forewords <span class="tag">Taiwan editions' guest authors</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> Two forewords <span class="tag">Taiwan editions' guest authors</span></h2>
 <h3>Foreword 1 — “Quantitative analysis to win in stocks” (<span class="zh">朱成志</span>)</h3>
 <ul>
 <li>Frames CANSLIM as <b>quantitative</b> stock picking: it blends fundamentals, technicals and supply/demand (<span class="zh">籌碼</span>) in seven tests, built from studying past top performers.</li>
@@ -154,7 +155,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </ul>
 <div class="co tip"><b class="h">Why this matters</b><p>Both forewords warn you before the book starts: the method is rules-based, demands discipline, and is not a get-rich-quick trick.</p></div>
 </section><section class="sec" id="intro" data-nav="Introduction: the winners' lessons" data-track>
-<h2>🚀 Introduction <span class="tag"><span class="zh">簡介</span> · Learn from America's century of super-stocks</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Introduction <span class="tag"><span class="zh">簡介</span> · Learn from America's century of super-stocks</span></h2>
 <h3>Why the author wrote it</h3>
 <p>After the 2000 and 2008 crashes, many investors realised they must take back control of their own money. You don't need a Madoff-style “genius” — you need solid principles, proven rules, and ways to protect and grow savings. The author admits he made every beginner mistake himself, then distilled six lessons.</p>
 <div class="tw"><table>
@@ -195,7 +196,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <p>The author stresses it has lasted because it is built on what <i>actually happened</i> in the market, not on opinion, fashion, or the economic cycle of the day.</p>
 <div class="co bad"><b class="h">Common mistakes this intro warns about</b><ul><li>Trusting experts' opinions over price evidence.</li><li>Buying cheap-looking stocks in a downtrend.</li><li>Holding losers hoping.</li><li>Thinking charts are only for pros.</li></ul></div>
 </section><section class="sec" id="read" data-nav="How to read the charts" data-grp="Part I · Ch.1 — Chart reading & the 100 winners" data-track>
-<h2>🔍 How to read the charts <span class="tag">Ch.1 · <span class="zh">最神奇的選股秘密</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> How to read the charts <span class="tag">Ch.1 · <span class="zh">最神奇的選股秘密</span></span></h2>
 <p class="sub">Chapter 1 is almost all pictures: 100 weekly charts, each headed “stock: up X% in N weeks” and covered in hand-written call-outs. Learn the conventions once, then every chart is a lesson.</p>
 <figure class="svgbox"><svg viewBox="0 0 520 262" role="img" aria-label="Annotated anatomy of a weekly chart">
 <rect class="box" x="10" y="10" width="500" height="150" rx="4"/>
@@ -213,7 +214,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <text x="318" y="152">price far above it = climax risk</text>
 <text x="20" y="182" class="b">④ Volume bars</text>
 <text x="318" y="190" class="c">Heavy volume = institutions</text><text x="318" y="204">quiet volume = no selling (“dry-up”)</text>
-<text x="20" y="226" style="font-size:11px">Also on the real charts: ⑤ relative-strength line vs. Dow/S&amp;P · ⑥ trailing-12-month EPS line</text><text x="20" y="242" style="font-size:11px">with report-date ticks · ⑦ split markers · ⑧ market-correction brackets</text>
+<text x="20" y="226" style="font-size:var(--fs-caption)">Also on the real charts: ⑤ relative-strength line vs. Dow/S&amp;P · ⑥ trailing-12-month EPS line</text><text x="20" y="242" style="font-size:var(--fs-caption)">with report-date ticks · ⑦ split markers · ⑧ market-correction brackets</text>
 </svg><figcaption>Fig. A — anatomy of a Chapter-1 chart (schematic, not a real stock).</figcaption></figure>
 <h3>Conventions worth memorising</h3>
 <ul>
@@ -241,7 +242,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <tr><td><span class="zh">漲勢確立日</span></td><td>Follow-through day — the market-wide “uptrend confirmed” signal (taught in Ch.9)</td></tr>
 </table></div>
 </section><section class="sec" id="patterns" data-nav="Pattern gallery" data-track>
-<h2>📐 Pattern gallery <span class="tag">Six base shapes seen in the 100 charts</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Pattern gallery <span class="tag">Six base shapes seen in the 100 charts</span></h2>
 <p class="sub">A <b>base</b> (<span class="zh">底部區</span>) is the rest period a stock builds after an advance; the buy comes when it breaks out of it. 80–90% of bases form while the general market is in a correction — a reason not to stop hunting when the index looks weak.</p>
 <div class="grid2">
 <figure class="svgbox"><svg viewBox="0 0 400 220" aria-label="Cup with handle">
@@ -252,7 +253,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <text x="8" y="44" class="b">① uptrend ≥30%</text>
 <text x="105" y="196" class="b">② U-shaped cup</text><text x="95" y="210">7–65 wks, mostly 3–6 mo</text>
 <text x="262" y="112">③ handle: upper half,</text><text x="262" y="125">1–2+ wks, shakeout</text>
-<text x="60" y="110" style="font-size:10.5px">depth ≈12–33%</text>
+<text x="60" y="110" style="font-size:var(--fs-caption)">depth ≈12–33%</text>
 </svg><figcaption>Cup with handle <span class="zh">帶柄咖啡杯</span> — the book's most common winner shape.</figcaption></figure>
 <figure class="svgbox"><svg viewBox="0 0 400 220" aria-label="Double bottom">
 <path class="ln" d="M10 40 L55 60 L95 160 L150 90 L215 170 L265 90 L305 75 L330 85 L350 70"/>
@@ -311,13 +312,13 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <li>90% of cup-with-handles form during market corrections.</li>
 </ul></div>
 </section><section class="sec" id="flaws" data-nav="Flawed bases to skip" data-track>
-<h2>⛔ Flawed bases — when NOT to buy <span class="tag">The charts' red lights</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg> Flawed bases — when NOT to buy <span class="tag">The charts' red lights</span></h2>
 <p class="sub">Nearly as many call-outs say “don't buy” as “buy”. Spot these and you avoid the traps that wreck most portfolios.</p>
 <figure class="svgbox"><svg viewBox="0 0 560 190" aria-label="Four flawed bases">
-<g transform="translate(0,0)"><path class="ln" d="M10 40 L40 150 L70 40 L88 36"/><text x="8" y="172" class="r">V-shape</text><text x="8" y="185" style="font-size:10px">no time to shake out</text></g>
-<g transform="translate(140,0)"><path class="ln" d="M10 30 C20 110 60 120 95 80 L105 50 L112 58 L120 64 L128 56 L138 60"/><path class="dash" d="M105 50 L138 62"/><text x="8" y="172" class="r">Wedging handle</text><text x="8" y="185" style="font-size:10px">lows rise: no shakeout</text></g>
-<g transform="translate(280,0)"><path class="ln" d="M10 30 C20 150 60 160 100 140 L120 130 L128 142 L136 134"/><line class="thin" x1="5" y1="95" x2="140" y2="95"/><text x="8" y="172" class="r">Handle in lower half</text><text x="8" y="185" style="font-size:10px">weak demand</text></g>
-<g transform="translate(420,0)"><path class="ln" d="M5 25 L25 120 L45 50 L65 140 L85 60 L105 150 L125 65"/><text x="8" y="172" class="r">Wide &amp; loose</text><text x="8" y="185" style="font-size:10px">big, sloppy swings</text></g>
+<g transform="translate(0,0)"><path class="ln" d="M10 40 L40 150 L70 40 L88 36"/><text x="8" y="172" class="r">V-shape</text><text x="8" y="185" style="font-size:var(--fs-caption)">no time to shake out</text></g>
+<g transform="translate(140,0)"><path class="ln" d="M10 30 C20 110 60 120 95 80 L105 50 L112 58 L120 64 L128 56 L138 60"/><path class="dash" d="M105 50 L138 62"/><text x="8" y="172" class="r">Wedging handle</text><text x="8" y="185" style="font-size:var(--fs-caption)">lows rise: no shakeout</text></g>
+<g transform="translate(280,0)"><path class="ln" d="M10 30 C20 150 60 160 100 140 L120 130 L128 142 L136 134"/><line class="thin" x1="5" y1="95" x2="140" y2="95"/><text x="8" y="172" class="r">Handle in lower half</text><text x="8" y="185" style="font-size:var(--fs-caption)">weak demand</text></g>
+<g transform="translate(420,0)"><path class="ln" d="M5 25 L25 120 L45 50 L65 140 L85 60 L105 150 L125 65"/><text x="8" y="172" class="r">Wide &amp; loose</text><text x="8" y="185" style="font-size:var(--fs-caption)">big, sloppy swings</text></g>
 </svg><figcaption>Fig. B — four defects the call-outs repeatedly flag.</figcaption></figure>
 <div class="co bad"><b class="h">Common mistakes to avoid</b><ul>
 <li><b>Late-stage bases.</b> A 3rd- or 4th-stage base is so obvious to everyone that it tends to fail (RCA 1927, Wright 1927, Liz Claiborne 1982, Pic 'N' Save 1979).</li>
@@ -360,7 +361,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <path class="thin" d="M320 70 L405 14"/><path class="thin" d="M255 120 L420 10" stroke-dasharray="3 3"/>
 <circle cx="425" cy="34" r="5" fill="var(--badb)"/><text x="436" y="30" class="r">SELL: climax top</text>
 <text x="200" y="208">after the top: a close under the 10-wk line on heavy volume → exit</text>
-<text x="10" y="242" style="font-size:11px">Schematic of the playbook shown on the JLG 1995, Microsoft 1986 and Limited 1982 charts.</text>
+<text x="10" y="242" style="font-size:var(--fs-caption)">Schematic of the playbook shown on the JLG 1995, Microsoft 1986 and Limited 1982 charts.</text>
 </svg><figcaption>Fig. C — buy, stop, add, hold and sell on one picture.</figcaption></figure>
 </section><section class="sec" id="sell" data-nav="Holding & selling signals" data-track>
 <h2>🔴 Holding &amp; selling — what Chapter 1's charts show</h2>
@@ -388,7 +389,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <li>Letting tax timing override a sell rule: the book only mentions the US 12-month capital-gains threshold when the sell rules already permit selling (a US rule — check your own country).</li>
 </ul></div>
 </section><section class="sec" id="fund" data-nav="Fundamentals on the charts" data-track>
-<h2>📊 Fundamentals the charts keep pointing to</h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Fundamentals the charts keep pointing to</h2>
 <p class="sub">The book insists fundamentals and chart patterns work <i>together</i>. Recurring call-outs:</p>
 <div class="tw"><table>
 <tr><th>Clue</th><th>What to look for</th><th>Illustrations (as printed)</th></tr>
@@ -403,19 +404,19 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </table></div>
 <p class="sub">Numbers are quoted from chart commentary and read from scanned pages; treat them as indicative and check the book for exact figures.</p>
 </section><section class="sec" id="era" data-nav="The 100 by era + stats" data-track>
-<h2>⏳ The 100 winners by era <span class="tag">Data from the chart headlines</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> The 100 winners by era <span class="tag">Data from the chart headlines</span></h2>
 <div class="cards"><div class="card"><b>100</b><span>winners charted, 1885–2007</span></div><div class="card"><b>+671%</b><span>median gain</span></div><div class="card"><b>86 wks</b><span>median length of run</span></div><div class="card"><b>+6,723%</b><span>biggest: Yahoo 1997</span></div></div>
-<figure class="svgbox"><svg viewBox="0 0 560 220" aria-label="Winners per decade"><rect x="15" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="33" y="163" text-anchor="middle" class="b">1</text><text x="33" y="195" text-anchor="middle" style="font-size:10px">1880s</text><rect x="57" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="75" y="163" text-anchor="middle" class="b">1</text><text x="75" y="195" text-anchor="middle" style="font-size:10px">1890s</text><rect x="99" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="117" y="163" text-anchor="middle" class="b">1</text><text x="117" y="195" text-anchor="middle" style="font-size:10px">1900s</text><rect x="141" y="160" width="36" height="15" rx="3" fill="var(--acc)" opacity=".85"/><text x="159" y="155" text-anchor="middle" class="b">2</text><text x="159" y="195" text-anchor="middle" style="font-size:10px">1910s</text><rect x="183" y="123" width="36" height="52" rx="3" fill="var(--acc)" opacity=".85"/><text x="201" y="118" text-anchor="middle" class="b">7</text><text x="201" y="195" text-anchor="middle" style="font-size:10px">1920s</text><rect x="225" y="153" width="36" height="22" rx="3" fill="var(--acc)" opacity=".85"/><text x="243" y="148" text-anchor="middle" class="b">3</text><text x="243" y="195" text-anchor="middle" style="font-size:10px">1930s</text><rect x="267" y="153" width="36" height="22" rx="3" fill="var(--acc)" opacity=".85"/><text x="285" y="148" text-anchor="middle" class="b">3</text><text x="285" y="195" text-anchor="middle" style="font-size:10px">1940s</text><rect x="309" y="100" width="36" height="75" rx="3" fill="var(--acc)" opacity=".85"/><text x="327" y="95" text-anchor="middle" class="b">10</text><text x="327" y="195" text-anchor="middle" style="font-size:10px">1950s</text><rect x="351" y="78" width="36" height="97" rx="3" fill="var(--acc)" opacity=".85"/><text x="369" y="73" text-anchor="middle" class="b">13</text><text x="369" y="195" text-anchor="middle" style="font-size:10px">1960s</text><rect x="393" y="93" width="36" height="82" rx="3" fill="var(--acc)" opacity=".85"/><text x="411" y="88" text-anchor="middle" class="b">11</text><text x="411" y="195" text-anchor="middle" style="font-size:10px">1970s</text><rect x="435" y="78" width="36" height="97" rx="3" fill="var(--acc)" opacity=".85"/><text x="453" y="73" text-anchor="middle" class="b">13</text><text x="453" y="195" text-anchor="middle" style="font-size:10px">1980s</text><rect x="477" y="25" width="36" height="150" rx="3" fill="var(--acc)" opacity=".85"/><text x="495" y="20" text-anchor="middle" class="b">20</text><text x="495" y="195" text-anchor="middle" style="font-size:10px">1990s</text><rect x="519" y="63" width="36" height="112" rx="3" fill="var(--acc)" opacity=".85"/><text x="537" y="58" text-anchor="middle" class="b">15</text><text x="537" y="195" text-anchor="middle" style="font-size:10px">2000s</text><line class="thin" x1="10" y1="176" x2="555" y2="176"/><text x="10" y="214" style="font-size:11px">Number of the 100 charted winners whose base started in each decade (from the chart headlines).</text></svg><figcaption>Fig. E — winners per decade.</figcaption></figure>
+<figure class="svgbox"><svg viewBox="0 0 560 220" aria-label="Winners per decade"><rect x="15" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="33" y="163" text-anchor="middle" class="b">1</text><text x="33" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1880s</text><rect x="57" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="75" y="163" text-anchor="middle" class="b">1</text><text x="75" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1890s</text><rect x="99" y="168" width="36" height="7" rx="3" fill="var(--acc)" opacity=".85"/><text x="117" y="163" text-anchor="middle" class="b">1</text><text x="117" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1900s</text><rect x="141" y="160" width="36" height="15" rx="3" fill="var(--acc)" opacity=".85"/><text x="159" y="155" text-anchor="middle" class="b">2</text><text x="159" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1910s</text><rect x="183" y="123" width="36" height="52" rx="3" fill="var(--acc)" opacity=".85"/><text x="201" y="118" text-anchor="middle" class="b">7</text><text x="201" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1920s</text><rect x="225" y="153" width="36" height="22" rx="3" fill="var(--acc)" opacity=".85"/><text x="243" y="148" text-anchor="middle" class="b">3</text><text x="243" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1930s</text><rect x="267" y="153" width="36" height="22" rx="3" fill="var(--acc)" opacity=".85"/><text x="285" y="148" text-anchor="middle" class="b">3</text><text x="285" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1940s</text><rect x="309" y="100" width="36" height="75" rx="3" fill="var(--acc)" opacity=".85"/><text x="327" y="95" text-anchor="middle" class="b">10</text><text x="327" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1950s</text><rect x="351" y="78" width="36" height="97" rx="3" fill="var(--acc)" opacity=".85"/><text x="369" y="73" text-anchor="middle" class="b">13</text><text x="369" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1960s</text><rect x="393" y="93" width="36" height="82" rx="3" fill="var(--acc)" opacity=".85"/><text x="411" y="88" text-anchor="middle" class="b">11</text><text x="411" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1970s</text><rect x="435" y="78" width="36" height="97" rx="3" fill="var(--acc)" opacity=".85"/><text x="453" y="73" text-anchor="middle" class="b">13</text><text x="453" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1980s</text><rect x="477" y="25" width="36" height="150" rx="3" fill="var(--acc)" opacity=".85"/><text x="495" y="20" text-anchor="middle" class="b">20</text><text x="495" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">1990s</text><rect x="519" y="63" width="36" height="112" rx="3" fill="var(--acc)" opacity=".85"/><text x="537" y="58" text-anchor="middle" class="b">15</text><text x="537" y="195" text-anchor="middle" style="font-size:var(--fs-caption)">2000s</text><line class="thin" x1="10" y1="176" x2="555" y2="176"/><text x="10" y="214" style="font-size:var(--fs-caption)">Number of the 100 charted winners whose base started in each decade (from the chart headlines).</text></svg><figcaption>Fig. E — winners per decade.</figcaption></figure>
 <div class="co core"><b class="h">What the data say</b><ul><li>Winners cluster in <b>bull-market decades</b> — the 1990s alone supply 20 of the 100.</li><li>The typical big run takes <b>1½–2 years</b> (median ≈ 86 weeks), though the fastest took only 23 weeks (Adobe 1988, AOL 1998) and the slowest more than four years (Du Pont 225 wks).</li><li>Median gain ≈ <b>+670%</b>; every chart in the book is at least +200%.</li></ul></div>
 <h3>Top 10 by gain</h3>
 <div class="tw"><table><tr><th>#</th><th>Stock</th><th>Year</th><th>Weeks</th><th>Gain</th></tr><tr><td>1</td><td>Yahoo <span class="zh">雅虎</span></td><td>1997</td><td>130</td><td>+6,723%</td></tr><tr><td>2</td><td>TASER International <span class="zh">泰瑟國際</span></td><td>2003</td><td>39</td><td>+2,228%</td></tr><tr><td>3</td><td>Qualcomm <span class="zh">高通</span></td><td>1999</td><td>45</td><td>+2,091%</td></tr><tr><td>4</td><td>Burroughs Adding Machines <span class="zh">布洛斯加法機</span></td><td>1926</td><td>168</td><td>+1,992%</td></tr><tr><td>5</td><td>JDS Uniphase <span class="zh">捷迪訊</span></td><td>1998</td><td>66</td><td>+1,946%</td></tr><tr><td>6</td><td>Cisco Systems <span class="zh">思科系統</span></td><td>1990</td><td>169</td><td>+1,602%</td></tr><tr><td>7</td><td>Brunswick <span class="zh">布倫斯威克</span></td><td>1958</td><td>162</td><td>+1,500%</td></tr><tr><td>8</td><td>Bethlehem Steel <span class="zh">伯利恆鋼鐵</span></td><td>1914</td><td>99</td><td>+1,479%</td></tr><tr><td>9</td><td>Apple <span class="zh">蘋果</span></td><td>2004</td><td>199</td><td>+1,418%</td></tr><tr><td>10</td><td>Ascend Communications <span class="zh">恆升通訊</span></td><td>1994</td><td>75</td><td>+1,384%</td></tr></table></div>
 </section><section class="sec" id="table" data-nav="All 100 charts (table)" data-track>
-<h2>🗂 All 100 charts — reference table</h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> All 100 charts — reference table</h2>
 <p class="sub">Click a column to sort; type to filter. “Fig.” is the figure number in the book (1-1 … 1-100). English names are my rendering of the Taiwan transliterations.</p>
-<input id="wfilter" placeholder="Filter: name, year, e.g. Cisco or 1990…" style="width:100%;max-width:420px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px">
+<input id="wfilter" placeholder="Filter: name, year, e.g. Cisco or 1990…" style="width:100%;max-width:420px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:var(--fs-small)">
 <div class="tw"><table id="winners"><thead><tr><th data-n>Fig.</th><th>Stock</th><th data-n>Start year</th><th data-n>Weeks</th><th data-n>Gain %</th></tr></thead><tbody><tr><td data-v="1">1-1</td><td>Richmond &amp; Danville <span class="zh">列治文與戴維爾</span></td><td>1885</td><td>70</td><td data-v="257">+257%</td></tr><tr><td data-v="2">1-2</td><td>Tennessee Coal &amp; Iron <span class="zh">田納西煤礦與製鐵</span></td><td>1898</td><td>39</td><td data-v="265">+265%</td></tr><tr><td data-v="3">1-3</td><td>Northern Pacific <span class="zh">北太平洋鐵路</span></td><td>1900</td><td>29</td><td data-v="1181">+1,181%</td></tr><tr><td data-v="4">1-4</td><td>Bethlehem Steel <span class="zh">伯利恆鋼鐵</span></td><td>1914</td><td>99</td><td data-v="1479">+1,479%</td></tr><tr><td data-v="5">1-5</td><td>General Motors <span class="zh">通用汽車</span></td><td>1915</td><td>39</td><td data-v="471">+471%</td></tr><tr><td data-v="6">1-6</td><td>S.S. Kresge <span class="zh"></span></td><td>1923</td><td>154</td><td data-v="836">+836%</td></tr><tr><td data-v="7">1-7</td><td>Utah Securities <span class="zh">猶他保全</span></td><td>1924</td><td>63</td><td data-v="538">+538%</td></tr><tr><td data-v="8">1-8</td><td>Du Pont <span class="zh">杜邦</span></td><td>1925</td><td>225</td><td data-v="1074">+1,074%</td></tr><tr><td data-v="9">1-9</td><td>Burroughs Adding Machines <span class="zh">布洛斯加法機</span></td><td>1926</td><td>168</td><td data-v="1992">+1,992%</td></tr><tr><td data-v="10">1-10</td><td>IBM <span class="zh"></span></td><td>1926</td><td>161</td><td data-v="400">+400%</td></tr><tr><td data-v="11">1-11</td><td>Wright Aeronautical <span class="zh">萊特航空</span></td><td>1927</td><td>76</td><td data-v="464">+464%</td></tr><tr><td data-v="12">1-12</td><td>RCA <span class="zh">美國無線電</span></td><td>1927</td><td>74</td><td data-v="739">+739%</td></tr><tr><td data-v="13">1-13</td><td>Minneapolis-Honeywell Regulator <span class="zh">明尼亞波里斯-漢威調節器</span></td><td>1933</td><td>170</td><td data-v="987">+987%</td></tr><tr><td data-v="14">1-14</td><td>Coca-Cola <span class="zh">可口可樂</span></td><td>1934</td><td>165</td><td data-v="565">+565%</td></tr><tr><td data-v="15">1-15</td><td>Deere &amp; Co <span class="zh">迪爾</span></td><td>1935</td><td>104</td><td data-v="307">+307%</td></tr><tr><td data-v="16">1-16</td><td>Schenley Distillers <span class="zh">史坎利蒸餾</span></td><td>1943</td><td>185</td><td data-v="1164">+1,164%</td></tr><tr><td data-v="17">1-17</td><td>Condé Nast Publications <span class="zh">康泰納仕出版</span></td><td>1944</td><td>101</td><td data-v="514">+514%</td></tr><tr><td data-v="18">1-18</td><td>Gimbel Bros. <span class="zh">金貝爾兄弟</span></td><td>1944</td><td>103</td><td data-v="674">+674%</td></tr><tr><td data-v="19">1-19</td><td>Outboard Marine <span class="zh">船外海運</span></td><td>1954</td><td>177</td><td data-v="720">+720%</td></tr><tr><td data-v="20">1-20</td><td>Kaiser Aluminum <span class="zh">凱瑟鋁業</span></td><td>1954</td><td>93</td><td data-v="379">+379%</td></tr><tr><td data-v="21">1-21</td><td>Thiokol Chemical <span class="zh">西歐柯化學</span></td><td>1957</td><td>109</td><td data-v="860">+860%</td></tr><tr><td data-v="22">1-22</td><td>Brunswick <span class="zh">布倫斯威克</span></td><td>1958</td><td>162</td><td data-v="1500">+1,500%</td></tr><tr><td data-v="23">1-23</td><td>Zenith Radio <span class="zh">詹尼斯收音機</span></td><td>1958</td><td>66</td><td data-v="493">+493%</td></tr><tr><td data-v="24">1-24</td><td>Texas Instruments <span class="zh">德州儀器</span></td><td>1958</td><td>116</td><td data-v="772">+772%</td></tr><tr><td data-v="25">1-25</td><td>Universal Controls <span class="zh">環球控制</span></td><td>1958</td><td>51</td><td data-v="645">+645%</td></tr><tr><td data-v="26">1-26</td><td>Xerox <span class="zh">全錄</span></td><td>1958</td><td>188</td><td data-v="1201">+1,201%</td></tr><tr><td data-v="27">1-27</td><td>American Photocopy Equipment <span class="zh">美國影印設備</span></td><td>1958</td><td>133</td><td data-v="696">+696%</td></tr><tr><td data-v="28">1-28</td><td>Fairchild Camera &amp; Instrument <span class="zh">飛兆照相機與儀器</span></td><td>1959</td><td>73</td><td data-v="582">+582%</td></tr><tr><td data-v="29">1-29</td><td>Chrysler <span class="zh">克萊斯勒</span></td><td>1962</td><td>51</td><td data-v="215">+215%</td></tr><tr><td data-v="30">1-30</td><td>National Airlines <span class="zh">國家航空</span></td><td>1962</td><td>179</td><td data-v="1004">+1,004%</td></tr><tr><td data-v="31">1-31</td><td>Northwest Airlines <span class="zh">西北航空</span></td><td>1962</td><td>186</td><td data-v="1240">+1,240%</td></tr><tr><td data-v="32">1-32</td><td>Xerox <span class="zh">全錄</span></td><td>1963</td><td>168</td><td data-v="660">+660%</td></tr><tr><td data-v="33">1-33</td><td>Syntex <span class="zh">墨合</span></td><td>1963</td><td>25</td><td data-v="451">+451%</td></tr><tr><td data-v="34">1-34</td><td>Rollins <span class="zh">羅林斯</span></td><td>1964</td><td>36</td><td data-v="254">+254%</td></tr><tr><td data-v="35">1-35</td><td>(name as printed in book) <span class="zh">賽孟德精密產品</span></td><td>1965</td><td>38</td><td data-v="672">+672%</td></tr><tr><td data-v="36">1-36</td><td>Monogram Industries <span class="zh">組合圖案工業</span></td><td>1966</td><td>57</td><td data-v="891">+891%</td></tr><tr><td data-v="37">1-37</td><td>Digital Equipment <span class="zh">迪吉多設備</span></td><td>1967</td><td>156</td><td data-v="743">+743%</td></tr><tr><td data-v="38">1-38</td><td>Loews <span class="zh">洛茲</span></td><td>1967</td><td>101</td><td data-v="1025">+1,025%</td></tr><tr><td data-v="39">1-39</td><td>Mattel <span class="zh">美泰兒</span></td><td>1967</td><td>66</td><td data-v="441">+441%</td></tr><tr><td data-v="40">1-40</td><td>Skyline <span class="zh">地平線</span></td><td>1967</td><td>98</td><td data-v="715">+715%</td></tr><tr><td data-v="41">1-41</td><td>Redman Industries <span class="zh">紅人工業</span></td><td>1968</td><td>49</td><td data-v="683">+683%</td></tr><tr><td data-v="42">1-42</td><td>Levitz Furniture <span class="zh">李維茲家具</span></td><td>1970</td><td>87</td><td data-v="608">+608%</td></tr><tr><td data-v="43">1-43</td><td>Rite Aid <span class="zh">萊戴德藥妝店</span></td><td>1970</td><td>71</td><td data-v="421">+421%</td></tr><tr><td data-v="44">1-44</td><td>McDonald&#x27;s <span class="zh">麥當勞</span></td><td>1970</td><td>108</td><td data-v="422">+422%</td></tr><tr><td data-v="45">1-45</td><td>Sambo&#x27;s Restaurants <span class="zh">山寶斯餐廳</span></td><td>1971</td><td>104</td><td data-v="458">+458%</td></tr><tr><td data-v="46">1-46</td><td>Sea Containers <span class="zh">海洋貨櫃</span></td><td>1976</td><td>59</td><td data-v="448">+448%</td></tr><tr><td data-v="47">1-47</td><td>FlightSafety International <span class="zh">安全飛行國際</span></td><td>1977</td><td>195</td><td data-v="958">+958%</td></tr><tr><td data-v="48">1-48</td><td>Wang Laboratories <span class="zh">王安實驗室</span></td><td>1978</td><td>139</td><td data-v="1348">+1,348%</td></tr><tr><td data-v="49">1-49</td><td>Resorts International <span class="zh">度假國際</span></td><td>1978</td><td>24</td><td data-v="630">+630%</td></tr><tr><td data-v="50">1-50</td><td>Texas Oil &amp; Gas <span class="zh">德州石油與天然氣</span></td><td>1978</td><td>101</td><td data-v="529">+529%</td></tr><tr><td data-v="51">1-51</td><td>Global Marine <span class="zh">全球海運</span></td><td>1979</td><td>94</td><td data-v="752">+752%</td></tr><tr><td data-v="52">1-52</td><td>Pic &#x27;N&#x27; Save <span class="zh">貿就省超市</span></td><td>1979</td><td>206</td><td data-v="546">+546%</td></tr><tr><td data-v="53">1-53</td><td>Wal-Mart <span class="zh">沃爾瑪百貨</span></td><td>1980</td><td>158</td><td data-v="882">+882%</td></tr><tr><td data-v="54">1-54</td><td>The Limited <span class="zh"></span></td><td>1982</td><td>71</td><td data-v="673">+673%</td></tr><tr><td data-v="55">1-55</td><td>Home Depot <span class="zh">家得寶</span></td><td>1982</td><td>64</td><td data-v="892">+892%</td></tr><tr><td data-v="56">1-56</td><td>Price Co. <span class="zh">普萊斯</span></td><td>1982</td><td>60</td><td data-v="417">+417%</td></tr><tr><td data-v="57">1-57</td><td>Stop &amp; Shop <span class="zh"></span></td><td>1982</td><td>74</td><td data-v="536">+536%</td></tr><tr><td data-v="58">1-58</td><td>Digital Switch <span class="zh">數位切換器</span></td><td>1982</td><td>46</td><td data-v="843">+843%</td></tr><tr><td data-v="59">1-59</td><td>Pulte Home <span class="zh">普得家庭用品</span></td><td>1982</td><td>47</td><td data-v="733">+733%</td></tr><tr><td data-v="60">1-60</td><td>Liz Claiborne <span class="zh">麗詩卡邦</span></td><td>1982</td><td>43</td><td data-v="211">+211%</td></tr><tr><td data-v="61">1-61</td><td>Franklin Resources <span class="zh">富蘭克林資源</span></td><td>1984</td><td>78</td><td data-v="811">+811%</td></tr><tr><td data-v="62">1-62</td><td>Microsoft <span class="zh">微軟</span></td><td>1986</td><td>30</td><td data-v="272">+272%</td></tr><tr><td data-v="63">1-63</td><td>Adobe Systems <span class="zh">奧多比系統</span></td><td>1988</td><td>23</td><td data-v="307">+307%</td></tr><tr><td data-v="64">1-64</td><td>Costco <span class="zh">好市多批發</span></td><td>1988</td><td>163</td><td data-v="712">+712%</td></tr><tr><td data-v="65">1-65</td><td>Microsoft <span class="zh">微軟</span></td><td>1989</td><td>121</td><td data-v="517">+517%</td></tr><tr><td data-v="66">1-66</td><td>American Power Conversion <span class="zh">美國電力轉換</span></td><td>1990</td><td>96</td><td data-v="745">+745%</td></tr><tr><td data-v="67">1-67</td><td>Amgen <span class="zh">安進（美國基因工程）</span></td><td>1990</td><td>96</td><td data-v="681">+681%</td></tr><tr><td data-v="68">1-68</td><td>United States Surgical <span class="zh">美國外科手術</span></td><td>1990</td><td>93</td><td data-v="786">+786%</td></tr><tr><td data-v="69">1-69</td><td>Healthcare Compare <span class="zh">健康醫療比較</span></td><td>1990</td><td>61</td><td data-v="540">+540%</td></tr><tr><td data-v="70">1-70</td><td>Cisco Systems <span class="zh">思科系統</span></td><td>1990</td><td>169</td><td data-v="1602">+1,602%</td></tr><tr><td data-v="71">1-71</td><td>Newbridge Networks <span class="zh">新橋網路</span></td><td>1992</td><td>49</td><td data-v="699">+699%</td></tr><tr><td data-v="72">1-72</td><td>EMC <span class="zh"></span></td><td>1992</td><td>56</td><td data-v="471">+471%</td></tr><tr><td data-v="73">1-73</td><td>Gartner Group <span class="zh">顧能集團</span></td><td>1994</td><td>98</td><td data-v="667">+667%</td></tr><tr><td data-v="74">1-74</td><td>PeopleSoft <span class="zh">仁科</span></td><td>1994</td><td>129</td><td data-v="1145">+1,145%</td></tr><tr><td data-v="75">1-75</td><td>Alliance Semiconductor <span class="zh">聯合半導體</span></td><td>1994</td><td>47</td><td data-v="539">+539%</td></tr><tr><td data-v="76">1-76</td><td>America Online <span class="zh">美國線上</span></td><td>1994</td><td>75</td><td data-v="570">+570%</td></tr><tr><td data-v="77">1-77</td><td>Ascend Communications <span class="zh">恆升通訊</span></td><td>1994</td><td>75</td><td data-v="1384">+1,384%</td></tr><tr><td data-v="78">1-78</td><td>AccuStaff <span class="zh">阿卡史塔夫人力資源</span></td><td>1995</td><td>68</td><td data-v="1359">+1,359%</td></tr><tr><td data-v="79">1-79</td><td>JLG Industries <span class="zh">JLG 工業</span></td><td>1995</td><td>53</td><td data-v="670">+670%</td></tr><tr><td data-v="80">1-80</td><td>Dell Computer <span class="zh">戴爾電腦</span></td><td>1996</td><td>61</td><td data-v="587">+587%</td></tr><tr><td data-v="81">1-81</td><td>Yahoo <span class="zh">雅虎</span></td><td>1997</td><td>130</td><td data-v="6723">+6,723%</td></tr><tr><td data-v="82">1-82</td><td>Charles Schwab <span class="zh">嘉信證券</span></td><td>1998</td><td>26</td><td data-v="409">+409%</td></tr><tr><td data-v="83">1-83</td><td>America Online <span class="zh">美國線上</span></td><td>1998</td><td>23</td><td data-v="451">+451%</td></tr><tr><td data-v="84">1-84</td><td>JDS Uniphase <span class="zh">捷迪訊</span></td><td>1998</td><td>66</td><td data-v="1946">+1,946%</td></tr><tr><td data-v="85">1-85</td><td>Qualcomm <span class="zh">高通</span></td><td>1999</td><td>45</td><td data-v="2091">+2,091%</td></tr><tr><td data-v="86">1-86</td><td>Taro Pharmaceutical <span class="zh">塔洛醫藥</span></td><td>2000</td><td>39</td><td data-v="382">+382%</td></tr><tr><td data-v="87">1-87</td><td>eBay <span class="zh"></span></td><td>2002</td><td>115</td><td data-v="282">+282%</td></tr><tr><td data-v="88">1-88</td><td>Deckers Outdoor <span class="zh">迪克戶外用品</span></td><td>2003</td><td>88</td><td data-v="766">+766%</td></tr><tr><td data-v="89">1-89</td><td>TASER International <span class="zh">泰瑟國際</span></td><td>2003</td><td>39</td><td data-v="2228">+2,228%</td></tr><tr><td data-v="90">1-90</td><td>Apple <span class="zh">蘋果</span></td><td>2004</td><td>199</td><td data-v="1418">+1,418%</td></tr><tr><td data-v="91">1-91</td><td>Southwestern Energy <span class="zh">西南能源</span></td><td>2004</td><td>83</td><td data-v="556">+556%</td></tr><tr><td data-v="92">1-92</td><td>CB Richard Ellis <span class="zh">世邦魏理仕</span></td><td>2004</td><td>149</td><td data-v="538">+538%</td></tr><tr><td data-v="93">1-93</td><td>Google <span class="zh"></span></td><td>2004</td><td>164</td><td data-v="536">+536%</td></tr><tr><td data-v="94">1-94</td><td>Hansen Natural <span class="zh">漢森天然飲料</span></td><td>2004</td><td>86</td><td data-v="1219">+1,219%</td></tr><tr><td data-v="95">1-95</td><td>Titanium Metals <span class="zh">鈦金屬</span></td><td>2005</td><td>49</td><td data-v="764">+764%</td></tr><tr><td data-v="96">1-96</td><td>Precision Castparts <span class="zh">精密鑄件</span></td><td>2005</td><td>115</td><td data-v="259">+259%</td></tr><tr><td data-v="97">1-97</td><td>Intuitive Surgical <span class="zh">直覺外科</span></td><td>2005</td><td>123</td><td data-v="418">+418%</td></tr><tr><td data-v="98">1-98</td><td>Priceline.com <span class="zh"></span></td><td>2006</td><td>85</td><td data-v="320">+320%</td></tr><tr><td data-v="99">1-99</td><td>First Solar <span class="zh">第一太陽能</span></td><td>2007</td><td>47</td><td data-v="807">+807%</td></tr><tr><td data-v="100">1-100</td><td>Mosaic <span class="zh">馬賽克</span></td><td>2007</td><td>40</td><td data-v="265">+265%</td></tr></tbody></table></div>
 </section><section class="sec" id="c2-why" data-nav="Why charts matter" data-grp="Part I · Ch.2 — Bases, pivots & bear markets" data-track>
-<h2>🩻 Why you must read charts <span class="tag">Ch.2 · <span class="zh">解盤像行家，選股一把罩</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Why you must read charts <span class="tag">Ch.2 · <span class="zh">解盤像行家，選股一把罩</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>A chart is to an investor what an X-ray, ECG or map is to others: the plain record that shows whether a stock is healthy and being quietly accumulated — or sick and about to fail. Skipping it is like operating without scans or driving cross-country without a map.</p></div>
 <ul>
 <li>A chart is the honest record of thousands of buyers and sellers meeting in the world's biggest auction; reading it correctly gives you an edge over people who rely on opinions or never look.</li>
@@ -427,7 +428,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </ul>
 <div class="co tip"><b class="h">Use it like this</b><p>Before any buy, answer three questions from the chart: (1) is the base sound? (2) is volume showing accumulation, not distribution? (3) am I still near the pivot? If any answer is “no”, wait.</p></div>
 </section><section class="sec" id="c2-hist" data-nav="History repeats" data-track>
-<h2>♻ History repeats <span class="tag">Use past winners as templates</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> History repeats <span class="tag">Use past winners as templates</span></h2>
 <p>The selection system rests on <i>what actually happened</i>, not on anyone's view. Studying the biggest past winners revealed the seven CANSLIM traits and a small family of price patterns that keep reappearing, because human nature and the law of supply and demand don't change.</p>
 <ul>
 <li>When you analyse a candidate, compare it with past winners' patterns and look for the same shape — and for warning signs that mean it is flawed.</li>
@@ -435,7 +436,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <li>Later chart examples in the book cross-reference older ones (e.g. Apple 2004 resembles Tennessee Coal &amp; Iron 1898, Brunswick 1958, Liz Claiborne 1982 and Wal-Mart 1980).</li>
 </ul>
 </section><section class="sec" id="c2-cup" data-nav="Cup with handle: the numbers" data-track>
-<h2>☕ Cup with handle <span class="tag"><span class="zh">帶柄咖啡杯</span> · the most important base</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg> Cup with handle <span class="tag"><span class="zh">帶柄咖啡杯</span> · the most important base</span></h2>
 <p class="sub">Side-on, the shape looks like a tea-cup: left rim, rounded bowl, right rim, a small handle.</p>
 <div class="co num"><b class="h">Key numbers &amp; rules</b>
 <table><tr><th>Feature</th><th>Guideline</th></tr>
@@ -460,10 +461,10 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </ul>
 <div class="co bad"><b class="h">Common mistakes to avoid</b><ul><li>Buying the cup <i>before</i> the handle and breakout are complete.</li><li>Accepting a wide, loose cup because the company “looks great”.</li><li>Counting a V-shaped drop as a cup.</li></ul></div>
 </section><section class="sec" id="c2-handle" data-nav="The handle in detail" data-track>
-<h2>🫖 The handle in detail</h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg> The handle in detail</h2>
 <figure class="svgbox"><svg viewBox="0 0 520 230" aria-label="Healthy versus weak handle placement">
 <g><path class="ln" d="M10 190 L40 30 C60 140 100 165 140 160 C185 155 215 100 232 36 L242 48 L252 56 L262 46 L270 38"/><line class="thin" x1="40" y1="30" x2="280" y2="30"/><line class="thin" x1="10" y1="108" x2="280" y2="108"/>
-<text x="120" y="102" style="font-size:10px">midpoint of the whole base</text>
+<text x="120" y="102" style="font-size:var(--fs-caption)">midpoint of the whole base</text>
 <text x="10" y="215" class="g">✔ handle in the upper half</text></g>
 <g transform="translate(250,0)"><path class="ln" d="M10 190 L40 30 C60 140 100 165 140 160 C170 156 190 138 205 128 L212 140 L222 148 L230 138 L238 130"/><line class="thin" x1="40" y1="30" x2="280" y2="30"/><line class="thin" x1="10" y1="108" x2="270" y2="108"/>
 <text x="10" y="215" class="r">✘ handle in the lower half</text></g>
@@ -480,7 +481,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <div class="co tip"><b class="h">Practice</b><p>Pull up 5 charts of recent leaders: for each, mark the cup high, low, handle, 10-week line and midpoint — then rate the handle ✔ or ✘ using the table above.</p></div>
 </section>
 <section class="sec" id="c2-pivot" data-nav="Pivot, breakout & volume" data-track>
-<h2>🎯 Buy point, breakout volume &amp; tight action <span class="tag">Ch.2 · <span class="zh">買入點／成交量</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Buy point, breakout volume &amp; tight action <span class="tag">Ch.2 · <span class="zh">買入點／成交量</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>The best buy is <b>not</b> the cheapest price — it is the moment a sound base finally breaks out of its <i>pivot</i> on a surge of volume. Most people are too nervous to buy there; that is exactly why it works.</p></div>
 <div class="co num"><b class="h">Numbers to remember</b><table>
 <tr><th>Item</th><th>Guideline</th></tr>
@@ -501,7 +502,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c2-bear" data-nav="Why corrections matter" data-track>
-<h2>🐻 The value of market corrections <span class="tag">Ch.2</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> The value of market corrections <span class="tag">Ch.2</span></h2>
 <ul>
 <li>Because 80–90% of bases form during market declines, do not despair in a bear market — it is where the next leaders are being built. Bears last about 3, 6 or 9 months, sometimes up to 2 years and (rarely) 3.</li>
 <li>Following the sell rules lets you sit in cash through most of the damage. In a late-2008 survey the paper ran, about 60% of its readers had sold in Dec 2007 or Jun 2008.</li>
@@ -511,7 +512,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c2-bases" data-nav="Other bases: saucer, double bottom" data-track>
-<h2>🥣 Other bases: saucer-with-handle &amp; double bottom <span class="tag"><span class="zh">茶碟形／雙重底</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Other bases: saucer-with-handle &amp; double bottom <span class="tag"><span class="zh">茶碟形／雙重底</span></span></h2>
 <p><b>Saucer-with-handle.</b> Same idea as a cup-with-handle but the bowl is a flatter, longer saucer shape (Jack Eckerd, Apr 1967, is the book's model).</p>
 <figure class="svgbox"><svg viewBox="0 0 560 230" aria-label="Double bottom W shape with labelled points">
 <path class="ln" d="M20 40 L90 150 L140 100 L200 175 L270 38"/>
@@ -537,7 +538,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c2-flat" data-nav="Flat base, square box, high tight flag" data-track>
-<h2>📦 Flat base, square box &amp; high tight flag <span class="tag"><span class="zh">平底／方盒／高窄旗形</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/></svg> Flat base, square box &amp; high tight flag <span class="tag"><span class="zh">平底／方盒／高窄旗形</span></span></h2>
 <p>These are <b>second-stage</b> patterns: they appear <i>after</i> a stock has already broken out of a cup, saucer or double bottom and run up. If you missed the first breakout, keep the stock on your list — one of these can give you another entry.</p>
 <div class="tw"><table>
 <tr><th>Pattern</th><th>When it forms</th><th>Duration</th><th>Depth</th><th>Look</th></tr>
@@ -557,7 +558,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c2-double-asc" data-nav="Double pattern & ascending base" data-track>
-<h2>🔁 “Double pattern” &amp; ascending base <span class="tag"><span class="zh">雙重形態／盤升形態</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> “Double pattern” &amp; ascending base <span class="tag"><span class="zh">雙重形態／盤升形態</span></span></h2>
 <h3>Double pattern (base on top of a failed breakout)</h3>
 <p>Late in a bear market a strong stock may break out, but the market's slide stops it from rising even 20–30%. It then rebuilds a second base around the old one. When the bear ends, such a stock often leads the new uptrend — like a spring released after the weight is removed. Cases cited: two 1978 picks (one +180%, Boeing +950%), another stock +~1,500% in 17 months, Oracle in 1999 (≈+300%) and Coca-Cola after the 1934 recovery. Lesson: never lose faith because of gloomy news — the next big rotation may be months away.</p>
 <h3>Ascending base</h3>
@@ -574,7 +575,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c2-loose" data-nav="Loose bases & old chart myths" data-track>
-<h2>⚠ Loose, defective bases &amp; outdated pattern books <span class="tag"><span class="zh">有缺陷的形態</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Loose, defective bases &amp; outdated pattern books <span class="tag"><span class="zh">有缺陷的形態</span></span></h2>
 <div class="co bad"><b class="h">Skip these</b><ul>
 <li><b>Wide and loose.</b> Large weekly ranges, deep falls (a 40% drop over ~6 months), little shaking-out, a wedging handle, a sloping-down relative-strength line, or a 3-month rally after a 17-month decline — all signs of poor shape.</li>
 <li><b>Short “bases”</b>: triangles, rings, pennants and similar formations last only 1–3 weeks — too brief to digest supply. Minimum sensible times: flat ≈5–6 wks, square box ≈4–7 wks; the most dependable bases take ≥7–8 weeks.</li>
@@ -590,7 +591,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c2-rs-supply" data-nav="Relative strength, supply & new issues" data-track>
-<h2>🧱 Relative strength, overhead supply &amp; new issues <span class="tag"><span class="zh">保值型供給</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Relative strength, overhead supply &amp; new issues <span class="tag"><span class="zh">保值型供給</span></span></h2>
 <ul>
 <li><b>Relative strength alone isn't enough.</b> Don't just buy the highest-RS stock. Prefer one that is <i>forming or has just formed</i> a valid base and is set to out-run the market. Leaders that already ran far and have finished their patterns are the late entry.</li>
 <li><b>Overhead supply (“保值型供給”).</b> After a decline, former buyers who are under water sell when price climbs back to their cost (“get me out even”). Example: a stock goes 25 → 40 → 30; anyone who bought near 30–40 may sell on a return there. Skilled chart readers avoid buying right under such zones; stocks that clear them on strong volume show they can absorb supply. Zones older than ≈2 years offer less resistance; a stock at <b>new highs</b> has none.</li>
@@ -807,7 +808,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c10-stop" data-nav="Ch.10 · Cut losses: the 7–8% rule" data-grp="Part II — Sell, size & avoid mistakes (Ch.10–13)" data-track>
-<h2>✂ Cut losses short — the 7–8% rule <span class="tag">Ch.10 · <span class="zh">抛售止损策略</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg> Cut losses short — the 7–8% rule <span class="tag">Ch.10 · <span class="zh">抛售止损策略</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>Defence wins games. You will be wrong often — even the best are — so <b>one fixed, unconditional rule must cap every loss</b>: sell if a stock falls 7–8% below your purchase price. No exceptions, no excuses.</p></div>
 <div class="co num"><b class="h">Numbers to remember</b><table>
 <tr><th>Item</th><th>Rule</th></tr>
@@ -843,7 +844,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c11-sell" data-nav="Ch.11 · Taking profits" data-track>
-<h2>💰 When to take profits <span class="tag">Ch.11 · <span class="zh">賣出獲利策略</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> When to take profits <span class="tag">Ch.11 · <span class="zh">賣出獲利策略</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>You only make money when you <b>sell</b>. The best time to sell is <b>while the stock is still strong</b> and everyone else is excited — not after the top. You will never sell at the exact peak; be content to sell early. “Bulls and bears make money; pigs get slaughtered.”</p></div>
 <ul>
 <li>Baruch, Rothschild, Joe Kennedy, Loeb, Dreyfus all said versions of the same thing: leave the elevator on the way up; scale out as the price rises beyond a justified level; sell when everyone is optimistic.</li>
@@ -895,7 +896,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c12-alloc" data-nav="Ch.12 · Portfolio rules & other investments" data-track>
-<h2>🧺 Portfolio construction &amp; what to avoid <span class="tag">Ch.12 · <span class="zh">資產配置策略</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/></svg> Portfolio construction &amp; what to avoid <span class="tag">Ch.12 · <span class="zh">資產配置策略</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>Keep it simple. Concentrate on a few excellent stocks you know well, follow strict buy/sell rules, and avoid the exotic. Over-diversification is a cover for not knowing what you're doing.</p></div>
 <div class="co num"><b class="h">How many stocks?</b><table>
 <tr><th>Portfolio size</th><th>Suggested holdings</th></tr>
@@ -927,7 +928,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c13-mistakes" data-nav="Ch.13 · The 21 costly mistakes" data-track>
-<h2>🚫 The 21 mistakes investors keep making <span class="tag">Ch.13 · <span class="zh">投資者常犯的21個錯誤</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg> The 21 mistakes investors keep making <span class="tag">Ch.13 · <span class="zh">投資者常犯的21個錯誤</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>Strengths don't fix a bad record — <b>unrecognised weaknesses do</b>. The author claims ≈98% of investors never work out what they are doing wrong. Experience doesn't help if it just entrenches bad habits.</p></div>
 <div class="tw"><table>
 <tr><th>#</th><th>Mistake</th><th>Fix</th></tr>
@@ -957,7 +958,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c14-more" data-nav="Ch.14 · More model winners" data-grp="Part III — Invest like a pro (Ch.14–20)" data-track>
-<h2>🏆 More model winners &amp; a small account that grew <span class="tag">Ch.14 · <span class="zh">解讀更多典型的牛股</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> More model winners &amp; a small account that grew <span class="tag">Ch.14 · <span class="zh">解讀更多典型的牛股</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>Small money can win if the method is followed over time. The author's classroom fund and 50 more charts show the same patterns recurring — recognising them early is the skill.</p></div>
 <ul>
 <li><b>The PMD fund:</b> in 1961, classmates put roughly $10 each into an $850 pooled account. By Sept 1986 (≈25 years), after taxes, it showed profit of more than $50,000 on well under $1,000 invested — roughly 50× — with real buy/sell logs published in the book.</li>
@@ -977,7 +978,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c15-groups" data-nav="Ch.15 · Industry groups" data-track>
-<h2>🏭 Strong industry groups breed superstars <span class="tag">Ch.15 · <span class="zh">強勢行業孕育超級牛股</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg> Strong industry groups breed superstars <span class="tag">Ch.15 · <span class="zh">強勢行業孕育超級牛股</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>About <b>37%</b> of a stock's move is explained by its industry group and another <b>12%</b> by the wider sector — roughly half the price action comes from the group. Buy leaders of leading groups.</p></div>
 <ul>
 <li><b>Sector ➜ group ➜ sub-group.</b> The paper tracks <b>197 industry groups</b> (finer than most services) because stocks in one industry don't move alike; you need the group's winners vs. mediocre names.</li>
@@ -993,7 +994,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c16-ibd" data-nav="Ch.16 · Screening tools (IBD)" data-track>
-<h2>🧰 Finding leaders with ready-made rankings <span class="tag">Ch.16 · <span class="zh">如何運用《投資者商業日報》</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Finding leaders with ready-made rankings <span class="tag">Ch.16 · <span class="zh">如何運用《投資者商業日報》</span></span></h2>
 <p class="sub">This chapter is a manual for the author's own newspaper (IBD) — useful as a model of <i>what data to look for</i>, even if you use a different screener. Treat it as a product tutorial, not extra theory.</p>
 <div class="tw"><table>
 <tr><th>Tool</th><th>What it measures</th><th>Use</th></tr>
@@ -1011,7 +1012,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c17-market" data-nav="Ch.17 · Acting with the market" data-track>
-<h2>🧭 Acting in step with the market <span class="tag">Ch.17 · <span class="zh">緊跟大盤採取行動</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> Acting in step with the market <span class="tag">Ch.17 · <span class="zh">緊跟大盤採取行動</span></span></h2>
 <ul>
 <li><b>Make a buy list, then wait.</b> Each week list stocks with sound bases and their pivots; carry it daily. When one nears its pivot, buy only on a ≥50%-above-average-volume breakout and a healthy market. If it has run too far past the pivot, leave it.</li>
 <li><b>Chapter focus on traps:</b> mistrust tips and inside information; “buy on bad news” is a favourite institutional story that often fails; if a stock looks obviously cheap to everyone, nearly everyone who could buy it already has — the majority is usually wrong.</li>
@@ -1020,7 +1021,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c18-funds" data-nav="Ch.18 · Mutual funds" data-track>
-<h2>🏦 Mutual funds — the slow route to wealth <span class="tag">Ch.18 · <span class="zh">共同基金成為百萬富翁</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Mutual funds — the slow route to wealth <span class="tag">Ch.18 · <span class="zh">共同基金成為百萬富翁</span></span></h2>
 <div class="co core"><b class="h">Core idea</b><p>A diversified US growth fund held through several market cycles and fed regularly can compound dramatically — but only if you stay in for years. The method suits people with little time to manage stocks.</p></div>
 <div class="co num"><b class="h">How to do it</b><table>
 <tr><th>Step</th><th>Detail</th></tr>
@@ -1038,7 +1039,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c19-pros" data-nav="Ch.19 · How the pros work" data-track>
-<h2>🏛 Inside professional money management <span class="tag">Ch.19 · <span class="zh">熟悉專業機構的投資管理</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg> Inside professional money management <span class="tag">Ch.19 · <span class="zh">熟悉專業機構的投資管理</span></span></h2>
 <ul>
 <li><b>Institutions dominate volume</b> and buy with cash (not 90% margin as the public did in 1929). Their buying is what pushes big moves, so follow their footprints in price and volume.</li>
 <li><b>Be early.</b> Buy when a stock's potential isn't yet widely known; when research reports flood in, selling may be near. The book's examples include Dome Petroleum (1977; EPS up ≈5× and a new institutional buyer) and Pic ’N’ Save, bought on 285 separate days.</li>
@@ -1051,7 +1052,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="c20-rules" data-nav="Ch.20 · Rules to remember" data-track>
-<h2>📌 Rules to remember <span class="tag">Ch.20 · <span class="zh">謹記重要的投資法則</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg> Rules to remember <span class="tag">Ch.20 · <span class="zh">謹記重要的投資法則</span></span></h2>
 <p class="sub">The closing checklist — 23 numbered rules, restated in my own words and grouped by theme.</p>
 <div class="tw"><table>
 <tr><th>#</th><th>Rule</th></tr>
@@ -1087,7 +1088,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 </section>
 
 <section class="sec" id="appx" data-nav="Appendix · Reader success stories" data-track>
-<h2>🌱 Appendix — reader success stories <span class="tag"><span class="zh">投資領域的成功範例</span></span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg> Appendix — reader success stories <span class="tag"><span class="zh">投資領域的成功範例</span></span></h2>
 <p>About 12 pages of testimonials from readers of every age and background. They aren't a method, but the repeated themes are useful reminders:</p>
 <ul>
 <li>Sell rules and cash saved many readers in 2008 — some ended the year +4%, +10%, even higher while the market fell ≈35–50%.</li>
@@ -1098,7 +1099,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <p class="sub">Individual claims are the readers' own and are not verified here.</p>
 </section>
 <section class="sec" id="quick" data-nav="Master checklist" data-grp="Reference & Self-Test" data-track>
-<h2>✅ Master checklist — the whole book <span class="tag">Tick as you practise</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Master checklist — the whole book <span class="tag">Tick as you practise</span></h2>
 <p class="sub">Ticks are saved in your browser (this file only). Use it as a pre-trade routine on real chart examples.</p>
 <div class="grid2">
 <div><h3>① Stock screen (C-A-N-S-L-I)</h3><ul class="chk">
@@ -1167,7 +1168,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <tr><td>$15–300 · $20–300</td><td>Price range preferred on Nasdaq · NYSE</td></tr></table></div>
 </section>
 <section class="sec" id="quiz" data-nav="Self-test (32 questions)" data-track>
-<h2>🧠 Self-test <span class="tag">Click to reveal</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg> Self-test <span class="tag">Click to reveal</span></h2>
 <details><summary>1. Why buy strength (near highs) rather than “cheap” stocks?</summary><p>Leaders break out from bases to new highs under heavy institutional buying; stocks sliding below their 10-week lines succeed far less often.</p></details>
 <details><summary>2. What do the seven letters C-A-N-S-L-I-M stand for?</summary><p>Current earnings, Annual earnings, New, Supply &amp; demand, Leader, Institutional sponsorship, Market direction.</p></details>
 <details><summary>3. How long is a cup, and how deep is a normal one?</summary><p>7–65 weeks; usually ≈12–15% deep, sometimes up to ≈33%.</p></details>
@@ -1202,7 +1203,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8
 <details><summary>32. How should you treat tips and news?</summary><p>Distrust them; rely on your own price/volume evidence.</p></details>
 </section>
 <section class="sec" id="coverage" data-nav="Coverage & scan notes" data-track>
-<h2>🧾 Coverage &amp; scan notes <span class="tag">Proof of what was read</span></h2>
+<h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Coverage &amp; scan notes <span class="tag">Proof of what was read</span></h2>
 <p>The FlipHTML5 volume “笑傲股市 第四版 高清 2010版” holds <b>469 page images</b>. It is image-only (no text layer), so every page was downloaded and machine-read (OCR), then spot-checked against the page images.</p>
 <div class="tw"><table>
 <tr><th>Scan pages</th><th>Content</th><th>Notes</th></tr>
@@ -1274,7 +1275,7 @@ if(rb)rb.addEventListener('click',function(){chk={};save(CK,chk);[].forEach.call
 /* theme */
 var root=document.documentElement;
 var th=load(TK,null)||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-function setTheme(t){root.setAttribute('data-theme',t);save(TK,t);document.getElementById('theme').textContent=t==='dark'?'☀ Light':'🌙 Dark'}
+function setTheme(t){root.setAttribute('data-theme',t);save(TK,t);document.getElementById('theme').innerHTML=(t==='dark'?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span class="theme-label"> Light</span>':'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="theme-label"> Dark</span>')}
 setTheme(th);
 document.getElementById('theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
 document.getElementById('menu').addEventListener('click',function(){side.classList.toggle('open')});
@@ -1510,11 +1511,11 @@ window.addEventListener('load',function(){
 })();
 </script>
 <style>
-#pwa-all-guides{position:static;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-height:38px;font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ag);background:var(--ag-bg);border:1.5px solid var(--ag-border,var(--ag));border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap;box-shadow:none;transition:background-color .15s,color .15s}
+#pwa-all-guides{position:static;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-height:38px;font:700 var(--fs-body)/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ag);background:var(--ag-bg);border:1.5px solid var(--ag-border,var(--ag));border-radius:999px;padding:var(--space-2) var(--space-4);text-decoration:none;white-space:nowrap;box-shadow:none;transition:background-color .15s,color .15s}
 #pwa-all-guides:hover{background:var(--ag-hover-bg,var(--ag));color:var(--ag-on)}
 #pwa-all-guides:focus-visible{outline:3px solid var(--ag-focus);outline-offset:2px}
 #pwa-all-guides .ag-short{display:none}
-.ag-sep{flex:none;font-size:16px;line-height:1;user-select:none}
+.ag-sep{flex:none;font-size:var(--fs-body);line-height:1;user-select:none}
 #top h1{min-width:0;flex:0 1 auto}
 #top #theme,#top .xpbox{flex:none}
 #pwa-all-guides{--ag:#0b6e4f;--ag-bg:#e8f4ef;--ag-on:#fff;--ag-focus:#0b6e4f}
@@ -1525,13 +1526,13 @@ window.addEventListener('load',function(){
  #top .ag-sep{display:none}
 }
 @media (max-width:680px){
- #pwa-all-guides{font-size:14px;min-height:36px;padding:8px 11px}
+ #pwa-all-guides{font-size:var(--fs-small);min-height:36px;padding:var(--space-2) var(--space-3)}
  #pwa-all-guides .ag-full{display:none}
  #pwa-all-guides .ag-short{display:inline}
- #top{padding:0 8px;gap:6px}
- #top #search{flex:1 0 78px;width:78px;min-width:60px;padding:7px 6px;margin-left:auto}
- #menu,#theme{flex:none;padding:6px 8px;white-space:nowrap}
- #top h1{flex:0 1 auto;font-size:13px}
+ #top{padding:0 var(--space-2);gap:var(--space-2)}
+ #top #search{flex:1 0 78px;width:78px;min-width:60px;padding:var(--space-2) var(--space-2);margin-left:auto}
+ #menu,#theme{flex:none;padding:var(--space-2) var(--space-2);white-space:nowrap}
+ #top h1{flex:0 1 auto;font-size:var(--fs-small)}
 }
 @media print{#pwa-all-guides,.ag-sep{display:none}}
 /* ===== Desktop right rail (desktop only, >=1360px). Separate from mobile styles. ===== */
@@ -1543,31 +1544,31 @@ window.addEventListener('load',function(){
     --rr-main:calc(var(--rr-group) - var(--rr-side) - var(--rr-rail) - 2*var(--rr-gap));
     --rr-accent:var(--acc)}
   #side{--rr-side-extra:clamp(0px, calc(var(--rr-outer) - 12px), 40px);left:calc(var(--rr-outer) - var(--rr-side-extra));width:calc(var(--rr-side) + var(--rr-side-extra));border-right:none;border:1px solid var(--line);border-radius:12px;top:calc(var(--rr-top) + 23px);bottom:16px}
-  main{margin-left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap));margin-right:0;width:var(--rr-main);max-width:none;padding-left:26px;padding-right:26px}
-  .rr-rail{display:flex;flex-direction:column;gap:24px;position:fixed;z-index:15;
+  main{margin-left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap));margin-right:0;width:var(--rr-main);max-width:none;padding-left:var(--space-5);padding-right:var(--space-5)}
+  .rr-rail{display:flex;flex-direction:column;gap:var(--space-5);position:fixed;z-index:15;
     left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap) + var(--rr-main) + var(--rr-gap));
     top:calc(var(--rr-top) + 45px);width:var(--rr-rail);height:calc(100vh - var(--rr-top) - 61px);max-height:calc(100vh - var(--rr-top) - 61px);
-    overflow-y:auto;overscroll-behavior:contain;font-family:inherit;font-size:13.5px;line-height:1.5;color:var(--mut);
+    overflow-y:auto;overscroll-behavior:contain;font-family:inherit;font-size:var(--fs-small);line-height:1.5;color:var(--mut);
     background:transparent;box-shadow:none}
-  .rr-rail h4{font:inherit;font-size:14px;line-height:22px;font-weight:600;color:var(--mut);margin:0 0 10px}
-  .rr-outline a{display:block;color:var(--mut);text-decoration:none;padding:7px 0 7px 12px;border-left:2px solid var(--line);line-height:1.4}
+  .rr-rail h4{font:inherit;font-size:var(--fs-small);line-height:22px;font-weight:600;color:var(--mut);margin:0 0 var(--space-2)}
+  .rr-outline a{display:block;color:var(--mut);text-decoration:none;padding:var(--space-2) 0 var(--space-2) var(--space-3);border-left:2px solid var(--line);line-height:1.4}
   .rr-outline a.rr-active{border-left-color:var(--rr-accent);color:var(--rr-accent);font-weight:600}
-  .rr-terms{border:1px solid var(--line);border-radius:10px;padding:14px 12px;font-size:13px}
+  .rr-terms{border:1px solid var(--line);border-radius:10px;padding:var(--space-4) var(--space-3);font-size:var(--fs-small)}
   .rr-terms ul{list-style:none;margin:0;padding:0}
-  .rr-terms li{margin:0 0 8px}
+  .rr-terms li{margin:0 0 var(--space-2)}
   .rr-terms li:last-child{margin:0}
   .rr-terms b{font-weight:600;color:var(--mut)}
-  .rr-progress{margin-top:auto;display:flex;flex-direction:column;gap:10px;flex:none}
+  .rr-progress{margin-top:auto;display:flex;flex-direction:column;gap:var(--space-2);flex:none}
   .rr-track{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
   .rr-track span{display:block;width:0;height:100%;background:var(--rr-accent)}
-  .rr-quiz{align-self:flex-start;margin-top:4px;background:transparent;border:1px solid var(--mut);color:var(--mut);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:8px;box-shadow:none;text-decoration:none;cursor:pointer}
+  .rr-quiz{align-self:flex-start;margin-top:var(--space-1);background:transparent;border:1px solid var(--mut);color:var(--mut);font:inherit;font-size:var(--fs-small);padding:var(--space-2) var(--space-4);border-radius:8px;box-shadow:none;text-decoration:none;cursor:pointer}
   .rr-rail [hidden]{display:none!important}
 }
 @media screen and (min-width:1360px) and (max-width:1439px){
   .rr-terms,.rr-progress{display:none!important}
 }
 @media screen and (min-width:1440px){
-  :root{--rr-gap:48px}
+  :root{--rr-gap:var(--space-7)}
 }
 @media print{.rr-rail{display:none!important}}
 /* O'Neil palette: Forest Study — ink green, cream and gold */

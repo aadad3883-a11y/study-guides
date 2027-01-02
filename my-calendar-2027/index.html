@@ -32,9 +32,9 @@
 
   <main id="monthView">
     <div class="monthnav">
-      <button type="button" id="prev" aria-label="上一个月">‹</button>
+      <button type="button" id="prev" aria-label="上一个月"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
       <h2><span id="monthTitle">一月 2027</span><span class="month-lunar" id="monthLunar"></span></h2>
-      <button type="button" id="next" aria-label="下一个月">›</button>
+      <button type="button" id="next" aria-label="下一个月"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
     <table class="cal" aria-label="月历">
       <thead><tr><th scope="col" aria-label="星期日"><small>星期日</small><b>SUN</b><small>AHAD</small></th><th scope="col" aria-label="星期一"><small>星期一</small><b>MON</b><small>ISNIN</small></th><th scope="col" aria-label="星期二"><small>星期二</small><b>TUE</b><small>SELASA</small></th><th scope="col" aria-label="星期三"><small>星期三</small><b>WED</b><small>RABU</small></th><th scope="col" aria-label="星期四"><small>星期四</small><b>THU</b><small>KHAMIS</small></th><th scope="col" aria-label="星期五"><small>星期五</small><b>FRI</b><small>JUMAAT</small></th><th scope="col" aria-label="星期六"><small>星期六</small><b>SAT</b><small>SABTU</small></th></tr></thead>
@@ -64,7 +64,7 @@
 
 <dialog id="detail" aria-labelledby="dlgTitle">
   <div class="dlg">
-    <header><h3 id="dlgTitle"></h3><button type="button" class="close" id="dlgClose" aria-label="关闭">×</button></header>
+    <header><h3 id="dlgTitle"></h3><button type="button" class="close" id="dlgClose" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
     <div id="dlgBody"></div>
   </div>
 </dialog>

@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="theme-color" content="#EDECE3">
+<link rel="stylesheet" href="./tokens.css">
 <style>
 :root{
   --bg:#EDECE3; --rail:#F7F5EC; --panel:#F7F5EC; --raised:#E6D8BE; --soft:#E9DDC7;
@@ -25,51 +26,51 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-wrap:break-word}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.6 var(--font);overflow-wrap:break-word}
 a{color:var(--acc);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--rail);border-bottom:1px solid var(--line)}
-#pwa-all-guides{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:38px;padding:8px 14px;border:1.5px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink);font:700 14px/1 var(--font);text-decoration:none;white-space:nowrap}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:var(--space-2);min-height:52px;padding:var(--space-2) var(--space-4);padding-top:calc(var(--space-2) + env(safe-area-inset-top));background:var(--rail);border-bottom:1px solid var(--line)}
+#pwa-all-guides{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:38px;padding:var(--space-2) var(--space-4);border:1.5px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink);font:700 var(--fs-small)/1 var(--font);text-decoration:none;white-space:nowrap}
 #pwa-all-guides:hover{background:var(--raised)}
-#top h1{margin:0;min-width:0;flex:1;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#theme{flex:none;min-width:42px;min-height:38px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:12px;background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+#top h1{margin:0;min-width:0;flex:1;font-size:var(--fs-body);font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#theme{flex:none;min-width:42px;min-height:38px;padding:var(--space-2) var(--space-2);border:1px solid var(--line-strong);border-radius:12px;background:transparent;color:var(--ink);font-size:var(--fs-body);cursor:pointer}
 #theme:hover{background:var(--raised)}
-.wrap{max-width:720px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom))}
-.kicker{margin:0 0 6px;color:var(--acc);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.page-title{margin:0 0 10px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+.wrap{max-width:720px;margin:0 auto;padding:var(--space-5) var(--space-4) calc(40px + env(safe-area-inset-bottom))}
+.kicker{margin:0 0 var(--space-2);color:var(--acc);font-size:var(--fs-caption);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.page-title{margin:0 0 var(--space-2);font-size:var(--fs-display);line-height:1.2;letter-spacing:-.02em}
 .lead,.note{margin:0;color:var(--mut)}
 section{margin-top:28px}
-h2{margin:0 0 12px;font-size:21px;line-height:1.3}
-h3{margin:0 0 8px;font-size:18px;line-height:1.35}
-.card,.term,.field,.spot,.rewrite{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-.stack{display:grid;gap:12px}
-.card p,.term p,.field p,.spot p,.rewrite p{margin:0 0 10px}
+h2{margin:0 0 var(--space-3);font-size:var(--fs-section);line-height:1.3}
+h3{margin:0 0 var(--space-2);font-size:var(--fs-title);line-height:1.35}
+.card,.term,.field,.spot,.rewrite{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:var(--space-4);box-shadow:var(--shadow)}
+.stack{display:grid;gap:var(--space-3)}
+.card p,.term p,.field p,.spot p,.rewrite p{margin:0 0 var(--space-2)}
 .card p:last-child,.term p:last-child,.field p:last-child,.spot p:last-child,.rewrite p:last-child{margin-bottom:0}
-.problems{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.problems li{padding:12px 0 0;border-top:1px solid var(--line)}
+.problems{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}
+.problems li{padding:var(--space-3) 0 0;border-top:1px solid var(--line)}
 .problems li:first-child{padding-top:0;border-top:0}
 .num{color:var(--acc);font-weight:800;margin-right:4px}
-.ask{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.ask{margin-top:var(--space-2);padding:var(--space-2) var(--space-3);border-radius:12px;background:var(--soft);color:var(--ink)}
 .zh{font-weight:600}
-footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer{margin-top:28px;padding-top:var(--space-4);border-top:1px solid var(--line);color:var(--mut);font-size:var(--fs-small)}
 @media (max-width:420px){
-  .page-title{font-size:24px}
+  .page-title{font-size:var(--fs-section)}
   #top h1{display:none}
-  .wrap{padding-left:14px;padding-right:14px}
+  .wrap{padding-left:var(--space-4);padding-right:var(--space-4)}
 }
 </style>
 </head>
 <body>
 <header id="top">
-  <a id="pwa-all-guides" href="./index.html" aria-label="Back to all study guides">← All Guides</a>
+  <a id="pwa-all-guides" href="./index.html" aria-label="Back to all study guides"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All Guides</a>
   <h1>Your bot team, in expert words</h1>
-  <button id="theme" type="button" aria-label="Toggle theme">🌙</button>
+  <button id="theme" type="button" aria-label="Toggle theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
 </header>
 <main class="wrap">
   <h2 class="page-title">Your bot team, in expert words</h2>
 
   <section id="which-problem">
-    <h2>Which problem is this?</h2>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Which problem is this?</h2>
     <div class="card">
       <p>Your setup could be three different problems:</p>
       <ul class="problems">
@@ -82,7 +83,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:v
   </section>
 
   <section id="terms">
-    <h2>1. The terms, ranked</h2>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg> 1. The terms, ranked</h2>
     <div class="stack">
       <article class="term" id="term-1">
         <h3><span class="num">1.</span> Orchestrator–workers<span class="zh">（编排者–执行者）</span></h3>
@@ -183,7 +184,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:v
   </section>
 
   <section id="fields">
-    <h2>2. Fields that solved the same kind of problem</h2>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> 2. Fields that solved the same kind of problem</h2>
     <div class="stack">
       <article class="field">
         <h3>Manufacturing quality<span class="zh">（制造质量管理）</span></h3>
@@ -207,7 +208,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:v
   </section>
 
   <section id="blind-spots">
-    <h2>3. What you didn't mention</h2>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> 3. What you didn't mention</h2>
     <div class="stack">
       <article class="spot">
         <p><strong>Coordination cost<span class="zh">（协调成本）</span>:</strong> Anthropic found its multi-agent systems used about 15× the tokens of chats (<a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">source</a>). Your video flow has 14 steps, and you carry the brief from Big Brain to Director yourself.</p>
@@ -234,7 +235,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:v
   </section>
 
   <section id="rewritten">
-    <h2>4. Your setup, rewritten</h2>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> 4. Your setup, rewritten</h2>
     <div class="rewrite">
       <p>T runs a multi-agent team where Big Brain is the orchestrator: it splits work, briefs specialist workers and reviews what comes back. The video team has its own sub-orchestrator, Director, running a fixed prompt chain. Cursor writes all code, and separate reviewers provide separation of duties.</p>
       <p>Skills use progressive disclosure to give bots reusable instructions, and standing rules live in memory. Every task starts with a definition of done. Repeated corrections become quality gates, backed by regression evals; ablation studies with an LLM-as-a-judge decide which rules stay.</p>
@@ -259,7 +260,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:v
   function setTheme(t) {
     root.setAttribute('data-theme', t);
     save(t);
-    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+    btn.innerHTML = t === 'dark' ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' : '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     if (meta) meta.setAttribute('content', t === 'dark' ? '#18191B' : '#EDECE3');
   }
   setTheme(load() || 'light');

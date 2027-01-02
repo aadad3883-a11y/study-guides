@@ -77,7 +77,7 @@ function copyFile(rel) {
 function stageSite() {
   fs.rmSync(SITE_DIR, { recursive: true, force: true });
   fs.mkdirSync(SITE_DIR, { recursive: true });
-  for (const f of ['index.html', 'finance-guide.html', 'ai-agent-mastery.html', 'ai-skill-tree-2027.html', 'reframe-guide.html', 'manifest.json', 'sw.js', '.nojekyll']) {
+  for (const f of ['index.html', 'finance-guide.html', 'ai-agent-mastery.html', 'ai-skill-tree-2027.html', 'reframe-guide.html', 'tokens.css', 'manifest.json', 'sw.js', '.nojekyll']) {
     if (fs.existsSync(path.join(ROOT, f))) copyFile(f);
   }
   for (const f of ['index.html', 'styles.css', 'app.js', 'data.json', 'manifest.json', 'sw.js']) copyFile(path.join('my-calendar-2027', f));

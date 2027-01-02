@@ -1,0 +1,46 @@
+/* Shared spacing and type scale for Study Guides.
+   Colour tokens stay on each page and are not defined here.
+   Icons: Lucide (ISC), inlined as SVG and drawn with currentColor. */
+:root{
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --fs-caption:12px;
+  --fs-small:14px;
+  --fs-body:16px;
+  --fs-title:20px;
+  --fs-section:24px;
+  --fs-display:28px;
+}
+.icon{
+  display:inline-block;
+  width:20px;
+  height:20px;
+  flex:none;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.75;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vertical-align:-0.2em;
+}
+.icon-sm{width:16px;height:16px}
+.icon-lg{width:24px;height:24px}
+.ico .icon,.icon-wrap .icon{display:block}
+h2 .icon,h3 .icon,.howto h3 .icon{margin-right:var(--space-2);vertical-align:-0.25em}
+#theme .icon,#menu .icon{display:block}
+.card .top .ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:var(--acc2);
+  color:var(--acc);
+}
+.card .top .ico .icon{width:20px;height:20px}

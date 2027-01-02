@@ -9,47 +9,48 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="theme-color" content="#b45309">
+<link rel="stylesheet" href="./tokens.css">
 <style>
 :root{--bg:#fbf6ee;--panel:#fffdf9;--ink:#2b2118;--mut:#6f6255;--line:#eadfce;--acc:#b45309;--acc2:#f6e7d3}
 @media(prefers-color-scheme:dark){:root{--bg:#1E1915;--panel:#352C25;--ink:#F1E8DA;--mut:#BFB2A0;--line:#4A3E34;--acc:#E0B37A;--acc2:#42372E;color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
-.wrap{max-width:720px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:var(--fs-body);line-height:1.5;overflow-wrap:anywhere}
+.wrap{max-width:720px;margin:0 auto;padding:var(--space-4) var(--space-4) calc(40px + env(safe-area-inset-bottom))}
 a{color:var(--acc)}
-.back{display:inline-flex;align-items:center;text-decoration:none;font-size:15px;line-height:1;font-weight:700;padding:9px 16px;margin-bottom:16px;border:1.5px solid var(--acc);border-radius:999px;background:var(--acc2);color:var(--acc);transition:background-color .15s,color .15s}
+.back{display:inline-flex;align-items:center;text-decoration:none;font-size:var(--fs-body);line-height:1;font-weight:700;padding:var(--space-2) var(--space-4);margin-bottom:var(--space-4);border:1.5px solid var(--acc);border-radius:999px;background:var(--acc2);color:var(--acc);transition:background-color .15s,color .15s}
 .back:hover{background:var(--acc);color:var(--bg)}
 .back:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:999px}
-h1{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}
-h2{font-size:21px;line-height:1.3;margin:0 0 12px}
+h1{font-size:var(--fs-display);line-height:1.2;letter-spacing:-.01em;margin:0 0 var(--space-2)}
+h2{font-size:var(--fs-section);line-height:1.3;margin:0 0 var(--space-3)}
 .lead{margin:0;color:var(--mut)}
-section{margin-top:24px}
+section{margin-top:var(--space-5)}
 ol.skills,ul{list-style:none;padding:0;margin:0}
-ol.skills{display:grid;gap:12px}
-.skill,.panel,details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;min-width:0}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
-h3{font-size:18px;line-height:1.35;margin:0}
+ol.skills{display:grid;gap:var(--space-3)}
+.skill,.panel,details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:var(--space-4) var(--space-4) var(--space-2);min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-2)}
+h3{font-size:var(--fs-title);line-height:1.35;margin:0}
 .num{color:var(--mut);font-weight:600}
-.tags{display:flex;gap:5px}
-.tag{font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--acc2);color:var(--acc)}
+.tags{display:flex;gap:var(--space-1)}
+.tag{font-size:var(--fs-caption);font-weight:600;line-height:1.4;padding:2px var(--space-2);border-radius:999px;background:var(--acc2);color:var(--acc)}
 .tag.optional{background:transparent;color:var(--mut);border:1px solid var(--line)}
-.why{margin:7px 0 10px;font-size:15px}
+.why{margin:var(--space-2) 0 var(--space-2);font-size:var(--fs-body)}
 .lessons li{border-top:1px solid var(--line)}
-.lesson{display:block;padding:11px 0;text-decoration:none}
+.lesson{display:block;padding:var(--space-3) 0;text-decoration:none}
 .lesson .title{display:block;font-weight:550;color:var(--acc);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
 .lesson:hover .title{text-decoration-color:currentColor}
 .lesson:active{background:var(--acc2)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
-.meta{display:block;margin-top:2px;color:var(--mut);font-size:13.5px;line-height:1.4}
-.takeaway{display:block;margin-top:3px;color:var(--mut);font-size:13px;line-height:1.45}
-details{padding-top:4px;padding-bottom:4px}
-summary{cursor:pointer;font-size:18px;font-weight:700;padding:12px 0}
-.skip{padding-bottom:10px}
-.skip li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.meta{display:block;margin-top:2px;color:var(--mut);font-size:var(--fs-small);line-height:1.4}
+.takeaway{display:block;margin-top:var(--space-1);color:var(--mut);font-size:var(--fs-small);line-height:1.45}
+details{padding-top:var(--space-1);padding-bottom:var(--space-1)}
+summary{cursor:pointer;font-size:var(--fs-title);font-weight:700;padding:var(--space-3) 0}
+.skip{padding-bottom:var(--space-2)}
+.skip li{padding:var(--space-2) 0;border-top:1px solid var(--line);font-size:var(--fs-small)}
 .skip strong{font-weight:600}
-.panel p{margin:0 0 10px;font-size:15px}
-footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}
-footer p{margin:0 0 8px}
+.panel p{margin:0 0 var(--space-2);font-size:var(--fs-body)}
+footer{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--line);color:var(--mut);font-size:var(--fs-small)}
+footer p{margin:0 0 var(--space-2)}
 @media(prefers-color-scheme:dark){
  .back{background:transparent;border-color:#826D5A;color:var(--ink)}
  .back:hover{background:#42372E;border-color:#826D5A;color:var(--ink)}
@@ -58,14 +59,14 @@ footer p{margin:0 0 8px}
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="./index.html">← All Study Guides</a>
+  <a class="back" href="./index.html"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All Study Guides</a>
   <header>
     <h1>AI Skill Tree 2027, picked for you</h1>
     <p class="lead">I went through the site and kept only what's worth your time. Tap any lesson to open it directly.</p>
   </header>
 
   <section id="start-here">
-    <h2>Start here</h2>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12h-8"/><path d="M21 6H8"/><path d="M21 18h-8"/><path d="M3 6v4c0 1.1.9 2 2 2h3"/><path d="M3 10v6c0 1.1.9 2 2 2h3"/></svg> Start here</h2>
     <ol class="skills">
     <li class="skill" id="skill-1">
       <div class="top"><h3><span class="num">1.</span> Excel &amp; SQL</h3><div class="tags"><span class="tag">Work</span></div></div>
@@ -184,7 +185,7 @@ footer p{margin:0 0 8px}
   </section>
 
   <section class="panel">
-    <h2>What I filtered out</h2>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg> What I filtered out</h2>
     <p>Hype posts on X, such as "GPT-6.3 Astra" prompt threads.</p>
     <p>Off-topic picks, such as Apple SwiftUI listed under AI coding.</p>
     <p>Skills that had no learning materials.</p>

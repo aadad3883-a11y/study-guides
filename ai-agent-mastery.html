@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Agent Mastery — Step-by-Step (MiniMax Code + Anthropic Always-On Agents)</title><style>
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Agent Mastery — Step-by-Step (MiniMax Code + Anthropic Always-On Agents)</title><link rel="stylesheet" href="./tokens.css">
+<style>
 
 :root{
  --bg:#fff8ee; --panel:#ffffff; --ink:#1e1b2e; --mut:#5f5a70; --line:#efe3d3;
@@ -11,29 +12,29 @@
 [data-theme=dark]{--bg:#16131f;--panel:#211d2e;--ink:#f3eefb;--mut:#b3acc6;--line:#342e45;--tok2:#3a2418;--att2:#0f2f38;--lev2:#23330f;--on2:#3a1530;--play2:#2a1f45;--gold2:#3a3010;--bad2:#3a1420;--good2:#12301c;--shadow:none}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);background-image:radial-gradient(circle at 12% 8%,rgba(255,107,44,.10),transparent 30%),radial-gradient(circle at 90% 20%,rgba(8,145,178,.10),transparent 32%),radial-gradient(circle at 70% 90%,rgba(225,29,116,.08),transparent 30%)}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.6 var(--font);background-image:radial-gradient(circle at 12% 8%,rgba(255,107,44,.10),transparent 30%),radial-gradient(circle at 90% 20%,rgba(8,145,178,.10),transparent 32%),radial-gradient(circle at 70% 90%,rgba(225,29,116,.08),transparent 30%)}
 button{font:inherit;cursor:pointer}
 a{color:var(--att)}
 /* top bar */
-#top{position:fixed;inset:0 0 auto 0;height:60px;display:flex;align-items:center;gap:12px;padding:0 16px;background:linear-gradient(90deg,#ff6b2c,#ff3d77 45%,#7c3aed);color:#fff;z-index:40;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-#top h1{font-size:17px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top{position:fixed;inset:0 0 auto 0;height:60px;display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-4);background:linear-gradient(90deg,#ff6b2c,#ff3d77 45%,#7c3aed);color:#fff;z-index:40;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+#top h1{font-size:var(--fs-title);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #top h1 span{font-weight:400;opacity:.85}
-#menu{display:none;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:6px 10px}
+#menu{display:none;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:var(--space-2) var(--space-2)}
 .spacer{flex:1}
-.xpbox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
-.xpbox .lvl{background:var(--gold);color:#3a2a00;border-radius:99px;padding:1px 9px;font-size:12px}
-#search{width:200px;padding:7px 12px;border-radius:99px;border:0;font:inherit;font-size:14px;background:rgba(255,255,255,.92);color:#1e1b2e}
-.iconbtn{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:6px 10px;font-size:14px}
+.xpbox{display:flex;align-items:center;gap:var(--space-2);background:rgba(255,255,255,.18);border-radius:99px;padding:var(--space-1) var(--space-3);font-weight:700;font-size:var(--fs-small);white-space:nowrap}
+.xpbox .lvl{background:var(--gold);color:#3a2a00;border-radius:99px;padding:1px var(--space-2);font-size:var(--fs-caption)}
+#search{width:200px;padding:var(--space-2) var(--space-3);border-radius:99px;border:0;font:inherit;font-size:var(--fs-small);background:rgba(255,255,255,.92);color:#1e1b2e}
+.iconbtn{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;padding:var(--space-2) var(--space-2);font-size:var(--fs-small)}
 #barwrap{position:fixed;top:60px;left:0;right:0;height:8px;background:rgba(0,0,0,.08);z-index:39}
 #bar{height:100%;width:0;background:linear-gradient(90deg,#f5b400,#a3e635,#22d3ee);transition:width .6s cubic-bezier(.2,.8,.2,1);border-radius:0 6px 6px 0}
 /* sidebar */
-#side{position:fixed;top:68px;bottom:0;left:0;width:290px;overflow:auto;padding:14px 12px 40px;background:var(--panel);border-right:1px solid var(--line)}
-#side .prog{font-size:13px;color:var(--mut);margin:2px 8px 8px}
-#side .grp{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;margin:14px 8px 6px;color:var(--mut)}
-.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:7px 9px;border-radius:12px;font-size:14px;line-height:1.3;transition:transform .15s,background .15s}
+#side{position:fixed;top:68px;bottom:0;left:0;width:290px;overflow:auto;padding:var(--space-4) var(--space-3) 40px;background:var(--panel);border-right:1px solid var(--line)}
+#side .prog{font-size:var(--fs-small);color:var(--mut);margin:2px var(--space-2) var(--space-2)}
+#side .grp{font-size:var(--fs-caption);letter-spacing:.09em;text-transform:uppercase;font-weight:800;margin:var(--space-4) var(--space-2) var(--space-2);color:var(--mut)}
+.navitem{display:flex;gap:var(--space-2);align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:var(--space-2) var(--space-2);border-radius:12px;font-size:var(--fs-small);line-height:1.3;transition:transform .15s,background .15s}
 .navitem:hover{transform:translateX(3px);background:var(--bg)}
 .navitem.act{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c,var(--tok));font-weight:700}
-.navitem .num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;background:var(--c,var(--tok));color:#fff;transition:transform .3s}
+.navitem .num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:var(--fs-caption);background:var(--c,var(--tok));color:#fff;transition:transform .3s}
 .navitem.done .num{background:var(--good)}
 .navitem.done .num::after{content:"✓"}
 .navitem.done .num span{display:none}
@@ -44,65 +45,65 @@ main{margin-left:290px;padding:92px 28px 60px;max-width:1100px}
 .step{display:none;animation:slidein .35s ease}
 .step.show{display:block}
 @keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero{border-radius:24px;padding:26px 28px;color:#fff;background:linear-gradient(120deg,var(--c,var(--tok)),color-mix(in srgb,var(--c,var(--tok)) 60%,#000));box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:18px}
+.hero{border-radius:24px;padding:var(--space-5) 28px;color:#fff;background:linear-gradient(120deg,var(--c,var(--tok)),color-mix(in srgb,var(--c,var(--tok)) 60%,#000));box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:var(--space-4)}
 .hero::after{content:attr(data-emoji);position:absolute;right:18px;top:50%;transform:translateY(-50%) rotate(-8deg);font-size:96px;opacity:.28}
-.hero .kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
-.hero h2{margin:4px 0 6px;font-size:30px;line-height:1.2;max-width:80%}
+.hero .kicker{font-size:var(--fs-caption);font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.hero h2{margin:var(--space-1) 0 var(--space-2);font-size:var(--fs-display);line-height:1.2;max-width:80%}
 .hero p{margin:0;max-width:80%;opacity:.95}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:0 0 16px;box-shadow:var(--shadow)}
-.card h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
-.card h4{margin:14px 0 6px;font-size:15.5px}
-.blk{border-radius:14px;padding:12px 16px;margin:12px 0;border-left:6px solid}
-.blk .lbl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-4) var(--space-5);margin:0 0 var(--space-4);box-shadow:var(--shadow)}
+.card h3{margin:0 0 var(--space-2);font-size:var(--fs-title);display:flex;align-items:center;gap:var(--space-2)}
+.card h4{margin:var(--space-4) 0 var(--space-2);font-size:var(--fs-body)}
+.blk{border-radius:14px;padding:var(--space-3) var(--space-4);margin:var(--space-3) 0;border-left:6px solid}
+.blk .lbl{display:block;font-size:var(--fs-caption);font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:var(--space-1)}
 .blk.why{background:var(--gold2);border-color:var(--gold)} .blk.why .lbl{color:#9a6b00}
 [data-theme=dark] .blk.why .lbl{color:#f5c542}
 .blk.how{background:var(--att2);border-color:var(--att)} .blk.how .lbl{color:var(--att)}
 .blk.src{background:var(--play2);border-color:var(--play)} .blk.src .lbl{color:var(--play)}
 .blk.warn{background:var(--bad2);border-color:var(--bad)} .blk.warn .lbl{color:var(--bad)}
-.blk ul,.blk ol{margin:4px 0 0 18px;padding:0}
-.tpl{position:relative;background:#151226;color:#f1ecff;border-radius:14px;padding:14px 16px 14px;margin:12px 0;font-family:"DejaVu Sans Mono","Liberation Mono",monospace;font-size:13.5px;white-space:pre-wrap;line-height:1.5;border:2px solid #2c2650}
-.tpl .lbl{display:block;font-family:var(--font);font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#f5c542;margin-bottom:6px}
-.copy{position:absolute;top:9px;right:9px;border:0;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:800;background:linear-gradient(90deg,#f5b400,#ff8a3d);color:#2a1a00;transition:transform .15s}
+.blk ul,.blk ol{margin:var(--space-1) 0 0 var(--space-4);padding:0}
+.tpl{position:relative;background:#151226;color:#f1ecff;border-radius:14px;padding:var(--space-4) var(--space-4) var(--space-4);margin:var(--space-3) 0;font-family:"DejaVu Sans Mono","Liberation Mono",monospace;font-size:var(--fs-small);white-space:pre-wrap;line-height:1.5;border:2px solid #2c2650}
+.tpl .lbl{display:block;font-family:var(--font);font-size:var(--fs-caption);font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#f5c542;margin-bottom:var(--space-2)}
+.copy{position:absolute;top:9px;right:9px;border:0;border-radius:99px;padding:var(--space-1) var(--space-3);font-size:var(--fs-caption);font-weight:800;background:linear-gradient(90deg,#f5b400,#ff8a3d);color:#2a1a00;transition:transform .15s}
 .copy:hover{transform:scale(1.07)}
 .copy.ok{background:var(--good);color:#fff;animation:pop .35s}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;margin:10px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--fs-small);margin:var(--space-2) 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:var(--space-2) var(--space-2);text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 th{background:var(--c,var(--tok));color:#fff;font-weight:700}
 tr:last-child td{border-bottom:0}
 tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 70%,var(--panel))}
 .tw{overflow-x:auto}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
-.tile{border-radius:16px;padding:14px;color:#fff;background:var(--c,var(--tok));box-shadow:var(--shadow);transition:transform .2s}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-3);margin:var(--space-3) 0}
+.tile{border-radius:16px;padding:var(--space-4);color:#fff;background:var(--c,var(--tok));box-shadow:var(--shadow);transition:transform .2s}
 .tile:hover{transform:translateY(-4px) rotate(-1deg)}
-.tile b{display:block;font-size:26px;line-height:1.1}
-.tile span{font-size:13px;opacity:.95}
-.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--bg);border:1.5px solid var(--line);margin:2px 3px 2px 0}
+.tile b{display:block;font-size:var(--fs-display);line-height:1.1}
+.tile span{font-size:var(--fs-small);opacity:.95}
+.pill{display:inline-block;font-size:var(--fs-caption);font-weight:700;padding:2px var(--space-2);border-radius:99px;background:var(--bg);border:1.5px solid var(--line);margin:2px var(--space-1) 2px 0}
 .pill.tok{background:var(--tok2);border-color:var(--tok);color:var(--tok)}
 .pill.att{background:var(--att2);border-color:var(--att);color:var(--att)}
 .pill.lev{background:var(--lev2);border-color:var(--lev);color:#4d7c0f}
 [data-theme=dark] .pill.lev{color:#bef264}
 .pill.on{background:var(--on2);border-color:var(--on);color:var(--on)}
 /* checklist */
-.chk{list-style:none;margin:6px 0;padding:0}
-.chk li{margin:6px 0}
-.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border-radius:12px;background:var(--bg);transition:background .2s}
+.chk{list-style:none;margin:var(--space-2) 0;padding:0}
+.chk li{margin:var(--space-2) 0}
+.chk label{display:flex;gap:var(--space-2);align-items:flex-start;cursor:pointer;padding:var(--space-2) var(--space-2);border-radius:12px;background:var(--bg);transition:background .2s}
 .chk label:hover{filter:brightness(.98)}
 .chk input{appearance:none;flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:2.5px solid var(--c,var(--tok));margin:2px 0 0;display:grid;place-items:center;transition:.2s;background:var(--panel)}
 .chk input:checked{background:var(--good);border-color:var(--good);animation:pop .3s}
-.chk input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:14px}
+.chk input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:var(--fs-small)}
 .chk input:checked + span{text-decoration:line-through;opacity:.65}
 /* bad vs good */
-.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
-.bg{border-radius:14px;padding:12px 14px;border:2px solid;transition:.25s}
+.bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin:var(--space-2) 0}
+.bg{border-radius:14px;padding:var(--space-3) var(--space-4);border:2px solid;transition:.25s}
 .bg.bad{background:var(--bad2);border-color:var(--bad)}
 .bg.good{background:var(--good2);border-color:var(--good)}
-.bg .t{font-weight:800;font-size:13px;margin-bottom:4px}
+.bg .t{font-weight:800;font-size:var(--fs-small);margin-bottom:var(--space-1)}
 .bg.bad .t{color:var(--bad)} .bg.good .t{color:var(--good)}
-.bg .why{font-size:13px;color:var(--mut);margin-top:6px}
+.bg .why{font-size:var(--fs-small);color:var(--mut);margin-top:var(--space-2)}
 .cmp{position:relative}
-.cmp .toggle{display:inline-flex;background:var(--bg);border-radius:99px;padding:4px;border:1px solid var(--line);margin:6px 0}
-.cmp .toggle button{border:0;background:transparent;padding:6px 14px;border-radius:99px;font-weight:700;color:var(--mut)}
+.cmp .toggle{display:inline-flex;background:var(--bg);border-radius:99px;padding:var(--space-1);border:1px solid var(--line);margin:var(--space-2) 0}
+.cmp .toggle button{border:0;background:transparent;padding:var(--space-2) var(--space-4);border-radius:99px;font-weight:700;color:var(--mut)}
 .cmp .toggle button.on{color:#fff}
 .cmp .toggle button.on[data-v=bad]{background:var(--bad)}
 .cmp .toggle button.on[data-v=good]{background:var(--good)}
@@ -110,61 +111,61 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 70%,var(--pan
 .cmp[data-mode=bad] .good{display:none}.cmp[data-mode=good] .bad{display:none}
 .cmp[data-mode=bad] .bg-grid,.cmp[data-mode=good] .bg-grid{grid-template-columns:1fr}
 /* flip cards */
-.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--space-4);margin:var(--space-3) 0}
 .flip{perspective:900px;height:210px;cursor:pointer}
 .flip .inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
 .flip.flipped .inner{transform:rotateY(180deg)}
-.flip .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);border:2px solid var(--line);background:var(--panel)}
+.flip .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px;padding:var(--space-4);display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);border:2px solid var(--line);background:var(--panel)}
 .flip .back{transform:rotateY(180deg);background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;border:0}
 .flip .q{font-weight:700}
-.flip .hint{font-size:12px;color:var(--mut);margin-top:8px}
+.flip .hint{font-size:var(--fs-caption);color:var(--mut);margin-top:var(--space-2)}
 .flip .back .hint{color:#eafff5}
 /* quiz */
-.quiz{border-radius:16px;border:2px dashed var(--c,var(--tok));padding:14px 16px;margin:14px 0;background:var(--panel)}
-.quiz .qt{font-weight:800;margin-bottom:8px}
-.quiz .opts{display:grid;gap:8px}
-.quiz .opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;transition:.15s}
+.quiz{border-radius:16px;border:2px dashed var(--c,var(--tok));padding:var(--space-4) var(--space-4);margin:var(--space-4) 0;background:var(--panel)}
+.quiz .qt{font-weight:800;margin-bottom:var(--space-2)}
+.quiz .opts{display:grid;gap:var(--space-2)}
+.quiz .opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:var(--space-2) var(--space-3);transition:.15s}
 .quiz .opt:hover{transform:translateX(3px);border-color:var(--c,var(--tok))}
 .quiz .opt.right{background:var(--good2);border-color:var(--good)}
 .quiz .opt.wrong{background:var(--bad2);border-color:var(--bad);animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.quiz .fb{margin-top:8px;font-size:14px;min-height:20px}
+.quiz .fb{margin-top:var(--space-2);font-size:var(--fs-small);min-height:20px}
 /* details */
-details{border:1px solid var(--line);border-radius:12px;padding:9px 13px;margin:8px 0;background:var(--bg)}
+details{border:1px solid var(--line);border-radius:12px;padding:var(--space-2) var(--space-3);margin:var(--space-2) 0;background:var(--bg)}
 summary{cursor:pointer;font-weight:700}
 /* footer nav */
-.stepnav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 10px;flex-wrap:wrap}
-.btn{border:0;border-radius:99px;padding:11px 20px;font-weight:800;color:#fff;background:var(--c,var(--tok));box-shadow:var(--shadow);transition:transform .15s}
+.stepnav{display:flex;gap:var(--space-2);align-items:center;justify-content:space-between;margin:var(--space-4) 0 var(--space-2);flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:var(--space-3) 20px;font-weight:800;color:#fff;background:var(--c,var(--tok));box-shadow:var(--shadow);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:var(--panel);color:var(--ink);border:2px solid var(--line)}
 .btn.donebtn{background:linear-gradient(90deg,#16a34a,#65a30d)}
 .btn.donebtn.isdone{background:var(--good2);color:var(--good);box-shadow:none;border:2px solid var(--good)}
-.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots{display:flex;gap:var(--space-2);flex-wrap:wrap;justify-content:center}
 .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer;transition:.2s}
 .dots i.done{background:var(--good)} .dots i.cur{transform:scale(1.5);background:var(--c,var(--tok))}
 /* badges */
-.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.badge{border-radius:16px;padding:14px 10px;text-align:center;background:var(--bg);border:2px dashed var(--line);filter:grayscale(1);opacity:.55;transition:.4s}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-3)}
+.badge{border-radius:16px;padding:var(--space-4) var(--space-2);text-align:center;background:var(--bg);border:2px dashed var(--line);filter:grayscale(1);opacity:.55;transition:.4s}
 .badge.got{filter:none;opacity:1;border-style:solid;border-color:var(--gold);background:var(--gold2);animation:pop .5s}
 .badge .em{font-size:38px;display:block}
-.badge b{display:block;font-size:14px}
-.badge span{font-size:12px;color:var(--mut)}
+.badge b{display:block;font-size:var(--fs-small)}
+.badge span{font-size:var(--fs-caption);color:var(--mut)}
 /* toast & confetti */
-#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#151226;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#151226;color:#fff;padding:var(--space-2) var(--space-4);border-radius:99px;font-weight:700;opacity:0;transition:.3s;z-index:60;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:70;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
 mark{background:#ffe66d;color:#1e1b2e;border-radius:3px}
-#nores{display:none;padding:30px;text-align:center;color:var(--mut)}
-.kbd{font-family:monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:13px}
-code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--bg);padding:1px 5px;border-radius:5px}
+#nores{display:none;padding:var(--space-6);text-align:center;color:var(--mut)}
+.kbd{font-family:monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 var(--space-1);font-size:var(--fs-small)}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--bg);padding:1px var(--space-1);border-radius:5px}
 @media(max-width:920px){
  #side{transform:translateX(-100%);transition:.25s;z-index:45;width:280px;box-shadow:var(--shadow)}
  #side.open{transform:none}
- main{margin-left:0;padding:86px 14px 50px}
+ main{margin-left:0;padding:88px var(--space-4) var(--space-7)}
  #menu{display:inline-block}
  #search{width:120px}
- .hero h2{font-size:24px}.hero::after{font-size:64px}
+ .hero h2{font-size:var(--fs-section)}.hero::after{font-size:64px}
  .bg-grid{grid-template-columns:1fr}
  #top h1 span{display:none}
 }
@@ -188,30 +189,30 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
 <meta name="theme-color" content="#EDECE3">
 </head><body>
 
-<div id="top"><a id="pwa-all-guides" href="./" aria-label="Back to all study guides"><span class="ag-full">← All Guides</span><span class="ag-short">← Guides</span></a><span class="ag-sep" aria-hidden="true">|</span>
-  <button id="menu" aria-label="Menu">☰</button>
-  <h1>🧠✨ AI Agent Mastery <span>· Step-by-Step</span></h1>
+<div id="top"><a id="pwa-all-guides" href="./" aria-label="Back to all study guides"><span class="ag-full"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All Guides</span><span class="ag-short"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Guides</span></a><span class="ag-sep" aria-hidden="true">|</span>
+  <button id="menu" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+  <h1>AI Agent Mastery <span>· Step-by-Step</span></h1>
   <div class="spacer"></div>
   <input id="search" type="search" placeholder="Search… ( / )" aria-label="Search">
   <div class="xpbox" title="Earn XP by completing steps, checklists, quizzes and flip cards"><span>⚡ <span id="xp">0</span> XP</span><span class="lvl" id="lvl">Lv 1</span><span class="lvlname" id="lvlname">Rookie</span></div>
-  <button class="iconbtn" id="theme" aria-label="Toggle theme">🌙</button>
+  <button class="iconbtn" id="theme" aria-label="Toggle theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
 </div>
 <div id="barwrap"><div id="bar"></div></div>
 <nav id="side" aria-label="Steps"></nav>
 <main id="main">
 
 <!-- ============ STEP 0 ============ -->
-<section class="step" id="s0" data-grp="🚀 Start" data-nav="Start here" data-c="tok" data-emoji="🚀">
+<section class="step" id="s0" data-grp="Start" data-nav="Start here" data-c="tok" data-emoji="🚀">
   <div class="hero" data-emoji="🚀"><div class="kicker">Welcome, T</div><h2>AI Agent Mastery — the fun way</h2><p>Two big reads turned into one playful, step-by-step path: MiniMax Code's efficiency report + Anthropic's always-on agents guide.</p></div>
   <div class="card">
-    <h3>📚 What you're learning from</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg> What you're learning from</h3>
     <div class="tiles">
       <div class="tile" style="--c:var(--tok)"><b>53</b><span>pages · MiniMax Code: Harness Engineering for Agent Efficiency (arXiv:2612.13801)</span></div>
       <div class="tile" style="--c:var(--on)"><b>13</b><span>pages · Anthropic "Building always-on agents" (William Hu, 13 Nov 2026)</span></div>
       <div class="tile" style="--c:var(--att)"><b>3</b><span>efficiency pillars: Token · Attention · Leverage</span></div>
       <div class="tile" style="--c:var(--lev)"><b>5</b><span>always-on primitives: Inbox · Timers · Memory · Permissions · Outbox</span></div>
     </div>
-    <h3>🎮 How to play</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> How to play</h3>
     <ol>
       <li>Go step by step with <b>Next ▶</b> (or click the sidebar). Use <b>← →</b> arrow keys too.</li>
       <li>Each step has <b>Why this matters</b>, <b>What to do</b>, a <b>copyable template</b>, and a mini challenge.</li>
@@ -222,7 +223,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
     <div class="blk src"><span class="lbl">Grounded in the sources</span>Every number and quote here comes from the two PDFs. Advice written for your own setup (Big Brain, Cursor, Remotion, routines) is tagged <span class="pill">Applied to T</span>.</div>
   </div>
   <div class="card">
-    <h3>🗺️ Your journey</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg> Your journey</h3>
     <table><thead><tr><th>Stage</th><th>Steps</th><th>You'll be able to…</th></tr></thead><tbody>
       <tr><td>🧭 Foundations</td><td>1–3</td><td>See how both documents fit into one mental model, and judge when a "saving" is real</td></tr>
       <tr><td>🪙 Token Efficiency</td><td>4–6</td><td>Keep context lean: fewer tools loaded, batched work, stable instructions, smart compaction</td></tr>
@@ -235,7 +236,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
 </section>
 
 <!-- ============ STEP 1 ============ -->
-<section class="step" id="s1" data-grp="🧭 Stage 1 · Foundations" data-nav="1 · Why efficiency beats raw power" data-c="play" data-emoji="🧭">
+<section class="step" id="s1" data-grp="Stage 1 · Foundations" data-nav="1 · Why efficiency beats raw power" data-c="play" data-emoji="🧭">
   <div class="hero" data-emoji="🧭"><div class="kicker">Stage 1 · Foundations · Step 1</div><h2>Why efficiency beats raw power</h2><p>Once AI can finish the job, the real question becomes: what does each finished job cost?</p></div>
   <div class="card">
     <div class="blk why"><span class="lbl">Why this matters</span>MiniMax ran the <b>same M4 model</b> inside <b>8 coding harnesses</b> on <b>230 tasks</b>. The top six scored within <b>1.31 points</b> of each other (56.87%–58.18%) — but spent up to <b>2.3×</b> different tokens per task (20.68M vs 48.23M), and <b>2.8×</b> across all eight. The model sets <i>capability</i>; the setup around it (the <b>harness</b>) governs <i>cost</i>.</div>
@@ -244,7 +245,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
       <div class="tile" style="--c:var(--att)"><b>+19%</b><span>longer: early-2025 AI tools slowed experienced maintainers in a randomized trial — though they believed AI sped them up</span></div>
       <div class="tile" style="--c:var(--on)"><b>78%</b><span>cheaper per solved task: Opus 5.5 vs Opus 5 on one long-horizon coding benchmark (40% on typical workloads)</span></div>
     </div>
-    <h3>💸 The three ways AI work gets expensive (MiniMax §1.1)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> The three ways AI work gets expensive (MiniMax §1.1)</h3>
     <div class="tiles">
       <div class="tile" style="--c:var(--tok)"><b>🪙 Expensive</b><span>in tokens and turns: a task can take a hundred requests, each re-reading a growing context. 162 MCP tools ≈ 46k tokens per request before work starts.</span></div>
       <div class="tile" style="--c:var(--att)"><b>😮‍💨 Tiring</b><span>for you: restating constraints, checking progress, relaying context between sessions.</span></div>
@@ -260,19 +261,19 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
 </section>
 
 <!-- ============ STEP 2 ============ -->
-<section class="step" id="s2" data-grp="🧭 Stage 1 · Foundations" data-nav="2 · One mental model: 3 budgets + 5 pipes" data-c="play" data-emoji="🧩">
+<section class="step" id="s2" data-grp="Stage 1 · Foundations" data-nav="2 · One mental model: 3 budgets + 5 pipes" data-c="play" data-emoji="🧩">
   <div class="hero" data-emoji="🧩"><div class="kicker">Stage 1 · Foundations · Step 2</div><h2>One mental model: 3 budgets + 5 pipes</h2><p>MiniMax tells you what you spend. Anthropic tells you how the agent runs while you're away.</p></div>
   <div class="card">
-    <h3>🏦 The three budgets (MiniMax)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> The three budgets (MiniMax)</h3>
     <table><thead><tr><th>Pillar</th><th>Who pays</th><th>Typical waste</th></tr></thead><tbody>
       <tr><td><span class="pill tok">🪙 Token Efficiency</span></td><td>The machine (tokens)</td><td>Unused tool definitions; full tool outputs pasted back; prompt changes that miss the cache</td></tr>
       <tr><td><span class="pill att">👀 Attention Efficiency</span></td><td>You (your focus)</td><td>Restating constraints; relaying between sessions; polling progress; avoidable rework</td></tr>
       <tr><td><span class="pill lev">♻️ Leverage Efficiency</span></td><td>The team (reusable know-how)</td><td>Know-how stays in one session; installed tools add context cost on every request</td></tr>
     </tbody></table>
     <p>Gains flow forward: <b>leaner context → longer runs without you</b> → <b>freed attention → time to package workflows</b> → <b>reuse → cheaper future tasks</b>.</p>
-    <h3>🌙 The always-on cycle (Anthropic)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> The always-on cycle (Anthropic)</h3>
     <p>An always-on agent is <b>not actually “always on”</b> — that only describes how it feels to you. It sleeps for long stretches (<b>no tokens spent</b>), then does a brief <b>run</b>: an event arrives → a session starts → the agent loop works → it writes back to stored state → sleep again.</p>
-    <h3>🔗 How the five primitives protect the three budgets</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> How the five primitives protect the three budgets</h3>
     <table><thead><tr><th>Primitive (Anthropic)</th><th>What it controls</th><th>Budget it protects</th></tr></thead><tbody>
       <tr><td>📥 Event inbox</td><td>When work starts, without losing or duplicating events</td><td><span class="pill tok">Tokens</span><span class="pill att">Attention</span></td></tr>
       <tr><td>⏰ Timers</td><td>Proactive wake-ups: follow-ups and schedules</td><td><span class="pill tok">Tokens</span><span class="pill att">Attention</span></td></tr>
@@ -282,7 +283,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
     </tbody></table>
     <div class="blk how"><span class="lbl">What to do</span>For any AI setup, sketch it as: <b>What wakes it? What does it remember? What may it do alone? What does it tell me?</b> Then check each of the three budgets.</div>
   </div>
-  <div class="card"><h3>🃏 Flip cards: match the job to the piece</h3><div class="flips">
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg> Flip cards: match the job to the piece</h3><div class="flips">
     <div class="flip" data-flip="f2a"><div class="inner"><div class="face"><div class="q">“Stop making me re-explain my preferences every session.”</div><div class="hint">Tap to flip 👆</div></div><div class="face back"><div class="q">🧠 Memory — user instructions &amp; user notes, loaded at the start of every run.</div><div class="hint">Anthropic · Memory</div></div></div></div>
     <div class="flip" data-flip="f2b"><div class="inner"><div class="face"><div class="q">“I keep checking 4 chat tabs to see who's done.”</div><div class="hint">Tap to flip 👆</div></div><div class="face back"><div class="q">👀 Attention — one coordinator thread that merges reports (MiniMax's “Bunny”).</div><div class="hint">MiniMax §4.1</div></div></div></div>
     <div class="flip" data-flip="f2c"><div class="inner"><div class="face"><div class="q">“Every new video starts from zero.”</div><div class="hint">Tap to flip 👆</div></div><div class="face back"><div class="q">♻️ Leverage — package the proven workflow as a skill/template.</div><div class="hint">MiniMax §5</div></div></div></div>
@@ -290,7 +291,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
 </section>
 
 <!-- ============ STEP 3 ============ -->
-<section class="step" id="s3" data-grp="🧭 Stage 1 · Foundations" data-nav="3 · The quality gate" data-c="play" data-emoji="⚖️">
+<section class="step" id="s3" data-grp="Stage 1 · Foundations" data-nav="3 · The quality gate" data-c="play" data-emoji="⚖️">
   <div class="hero" data-emoji="⚖️"><div class="kicker">Stage 1 · Foundations · Step 3</div><h2>The quality gate: when a “saving” is real</h2><p>Cheaper is only better if the result is still good.</p></div>
   <div class="card">
     <div class="blk why"><span class="lbl">Why this matters</span>A system can look efficient by <b>abandoning hard tasks</b>. MiniMax therefore requires every efficiency claim to pass a <b>non-inferiority gate</b>: quality must stay within <b>ε = 0.05</b> (5 points) of the baseline, fixed <i>before</i> testing. Also, rejected runs add <b>zero</b> to accepted work but their <b>full cost</b> — so failing cheaply never looks efficient.</div>
@@ -311,11 +312,11 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
 </section>
 
 <!-- ============ STEP 4 ============ -->
-<section class="step" id="s4" data-grp="🪙 Stage 2 · Token Efficiency" data-nav="4 · The invisible context tax" data-c="tok" data-emoji="🪙">
+<section class="step" id="s4" data-grp="Stage 2 · Token Efficiency" data-nav="4 · The invisible context tax" data-c="tok" data-emoji="🪙">
   <div class="hero" data-emoji="🪙"><div class="kicker">Stage 2 · Token Efficiency · Step 4</div><h2>The invisible context tax</h2><p>The AI pays for its context on every request — not once.</p></div>
   <div class="card">
     <div class="blk why"><span class="lbl">Why this matters</span>Each request reads: <b>system prompt + tool definitions + conversation history + new input</b>. Over N requests, the fixed parts are paid <b>N times</b>, and history grows <b>quadratically</b>. Cached reads are cheaper but <b>not free</b> (the paper prices cached input at 0.2× uncached).</div>
-    <h3>🎯 Five fixes, each aimed at one part of the bill (MiniMax §3)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Five fixes, each aimed at one part of the bill (MiniMax §3)</h3>
     <table><thead><tr><th>Fix</th><th>Attacks</th><th>Headline result</th></tr></thead><tbody>
       <tr><td>🔎 <b>Tool Search</b></td><td>Tool definitions re-sent every request</td><td>162 tools deferred: input tokens halved (1,016k → 545k), est. cost −43.8%</td></tr>
       <tr><td>📦 <b>PTC</b> (programmatic tool calling)</td><td>Number of round trips + bulky outputs</td><td>Tokens/run −23% (coding) and −44% (GDPval)</td></tr>
@@ -332,16 +333,16 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--b
 </section>
 
 <!-- ============ STEP 5 ============ -->
-<section class="step" id="s5" data-grp="🪙 Stage 2 · Token Efficiency" data-nav="5 · Load only what the job needs" data-c="tok" data-emoji="🔎">
+<section class="step" id="s5" data-grp="Stage 2 · Token Efficiency" data-nav="5 · Load only what the job needs" data-c="tok" data-emoji="🔎">
   <div class="hero" data-emoji="🔎"><div class="kicker">Stage 2 · Token Efficiency · Step 5</div><h2>Load only what the job needs</h2><p>Tool Search + stable instructions: stop paying for things you aren't using.</p></div>
   <div class="card">
-    <h3>🔎 Tool Search (MiniMax §3.2)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Tool Search (MiniMax §3.2)</h3>
     <ul>
       <li>Core file, search and shell tools stay loaded. Extension tools (MCP servers, plugins) are <b>deferred</b> once their schemas exceed <b>27.5k tokens</b> or <b>64 tools</b>; the agent searches for them when needed.</li>
       <li>With all 162 tools inline, tool schemas were ~<b>60%</b> of input tokens and ~<b>40%</b> of weighted cost.</li>
       <li>Trade-off: finding a tool takes about one extra request, and requests per session rose 13.3 → 16.8 — yet total input still halved.</li>
     </ul>
-    <h3>🧊 Keep standing instructions stable (MiniMax §3.4)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Keep standing instructions stable (MiniMax §3.4)</h3>
     <ul>
       <li>A prefix cache matches only up to the <b>first differing byte</b>. Changing something early in the prompt forces everything after it to be re-processed.</li>
       <li>MiniMax freezes catalogs per compaction window; mid-window changes arrive as a short trailing notice (140–296 tokens) instead of rewriting the prompt.</li>
@@ -359,19 +360,19 @@ Done when: [clear check]
 Avoid: [things not to do]
 Put any temporary details here, not in standing rules.</div>
   </div>
-  <div class="card"><h3>🕵️ Spot the wasteful setup (flip to reveal)</h3><div class="flips">
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Spot the wasteful setup (flip to reveal)</h3><div class="flips">
     <div class="flip" data-flip="f5a"><div class="inner"><div class="face"><div class="q">Setup A: “Load every connector and all 80 skills, just in case.”</div><div class="hint">Wasteful or lean? Tap 👆</div></div><div class="face back"><div class="q">😵 Wasteful — every loaded definition is re-read on each request, even on turns that never use it.</div></div></div></div>
     <div class="flip" data-flip="f5b"><div class="inner"><div class="face"><div class="q">Setup B: “For this poster, use only the static-design skills.”</div><div class="hint">Wasteful or lean? Tap 👆</div></div><div class="face back"><div class="q">✅ Lean — only relevant skills are in play; matches your 3-category skill rule.</div></div></div></div>
   </div></div>
 </section>
 
 <!-- ============ STEP 6 ============ -->
-<section class="step" id="s6" data-grp="🪙 Stage 2 · Token Efficiency" data-nav="6 · Batch, compact, remember" data-c="tok" data-emoji="📦">
+<section class="step" id="s6" data-grp="Stage 2 · Token Efficiency" data-nav="6 · Batch, compact, remember" data-c="tok" data-emoji="📦">
   <div class="hero" data-emoji="📦"><div class="kicker">Stage 2 · Token Efficiency · Step 6</div><h2>Batch, compact, remember</h2><p>Fewer round trips, smaller outputs, and nothing important lost.</p></div>
   <div class="card">
-    <h3>📦 Programmatic tool calling (MiniMax §3.3)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/></svg> Programmatic tool calling (MiniMax §3.3)</h3>
     <p>The model writes a small program that calls several tools, loops and filters; big intermediate outputs stay inside the sandbox and only the result enters history. Example: collecting 25 product records took <b>3 program requests (14 total)</b> vs <b>69 single-step requests (93 total)</b>. A Zulip coding task fell from <b>134 → 64 requests</b>.</p>
-    <h3>🗜️ Compaction + memory (MiniMax §3.5)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Compaction + memory (MiniMax §3.5)</h3>
     <ul>
       <li>Work is split into isolated task sessions; the coordinator compacts in the background once input passes <b>0.6 × max</b>.</li>
       <li>Constraints live in a <b>ledger</b> (≤ 500 tokens of active constraints passed to tasks), not in summaries — so rebuilding context doesn't drop them.</li>
@@ -395,11 +396,11 @@ Then continue from the first unfinished step.</div>
 </section>
 
 <!-- ============ STEP 7 ============ -->
-<section class="step" id="s7" data-grp="👀 Stage 3 · Attention Efficiency" data-nav="7 · Brief once, one thread" data-c="att" data-emoji="👀">
+<section class="step" id="s7" data-grp="Stage 3 · Attention Efficiency" data-nav="7 · Brief once, one thread" data-c="att" data-emoji="👀">
   <div class="hero" data-emoji="👀"><div class="kicker">Stage 3 · Attention Efficiency · Step 7</div><h2>Brief once, use one thread</h2><p>Your attention is the scarcest resource — protect it.</p></div>
   <div class="card">
     <div class="blk why"><span class="lbl">Why this matters</span>MiniMax splits your attention into <b>reading</b>, <b>writing</b>, and <b>recap</b> (re-orienting after switching, polling who's done, relaying between sessions). Recap is pure overhead a better setup can absorb.</div>
-    <h3>🐰 Bunny: one coordinator thread (MiniMax §4.1)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Bunny: one coordinator thread (MiniMax §4.1)</h3>
     <ul>
       <li>You talk to <b>one persistent conversation</b>; Bunny splits work into isolated task sessions, tracks them, reviews results and reports back in one place.</li>
       <li>A persistent <b>constraint ledger</b> stores your corrections, active constraints and open questions; up to 500 tokens of active constraints go to every dispatched task.</li>
@@ -423,17 +424,17 @@ If something essential is missing, ask me once with all questions together.</div
 </section>
 
 <!-- ============ STEP 8 ============ -->
-<section class="step" id="s8" data-grp="👀 Stage 3 · Attention Efficiency" data-nav="8 · Fewer interruptions, smart delegation" data-c="att" data-emoji="🔕">
+<section class="step" id="s8" data-grp="Stage 3 · Attention Efficiency" data-nav="8 · Fewer interruptions, smart delegation" data-c="att" data-emoji="🔕">
   <div class="hero" data-emoji="🔕"><div class="kicker">Stage 3 · Attention Efficiency · Step 8</div><h2>Fewer interruptions, smart delegation</h2><p>Interrupt only for decisions only you can make — and delegate only when it's worth it.</p></div>
   <div class="card">
-    <h3>🔕 Selective interruption (MiniMax §4.1)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Selective interruption (MiniMax §4.1)</h3>
     <ul>
       <li>Bunny interrupts only when progress is blocked on a decision <b>only the person can make</b>; other questions wait for the next consolidated report.</li>
       <li>For browser/computer tasks, escalation is limited to <b>login, payment, and submission</b> (anything irreversible or externally visible: publishing, sending, purchasing, deleting).</li>
       <li>Up to <b>20 concurrent tasks</b> queue automatically; completions arriving mid-turn are merged into one delivery.</li>
       <li>Before delivery, results are checked against item-by-item criteria; long replies are trimmed to head + tail with a pointer to the full transcript.</li>
     </ul>
-    <h3>🤝 The 90/10 rule &amp; when to use one agent (MiniMax §4.4, Anthropic)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> The 90/10 rule &amp; when to use one agent (MiniMax §4.4, Anthropic)</h3>
     <ul>
       <li>In delegated work, workers use ~<b>90%</b> of tokens; the coordinator uses ~<b>10%</b> but controls constraints, verification and interruptions.</li>
       <li>Strong coordinator + cheaper workers cut price-weighted cost by <b>55%–77%</b> across 111 tasks. Reversing it (weak coordinator, strong workers) raised cost to <b>1.08×</b> and dropped quality to 0.654.</li>
@@ -454,13 +455,13 @@ If something essential is missing, ask me once with all questions together.</div
 </section>
 
 <!-- ============ STEP 9 ============ -->
-<section class="step" id="s9" data-grp="♻️ Stage 4 · Leverage Efficiency" data-nav="9 · Package once, prune wisely" data-c="lev" data-emoji="♻️">
+<section class="step" id="s9" data-grp="Stage 4 · Leverage Efficiency" data-nav="9 · Package once, prune wisely" data-c="lev" data-emoji="♻️">
   <div class="hero" data-emoji="♻️"><div class="kicker">Stage 4 · Leverage Efficiency · Step 9</div><h2>Package once, prune wisely</h2><p>Save what worked — but every saved thing has a holding cost.</p></div>
   <div class="card">
     <div class="blk why"><span class="lbl">Why this matters</span>A skill, plugin or template is paid for once (build + upkeep) and saves effort on every reuse. Break-even reuses ≈ <b>(build + upkeep) ÷ saving per use</b>. Two enemies: capabilities nobody can <b>find</b> (never reused), and capabilities that add <b>context cost on every request</b>, even when unused.</div>
-    <h3>📦 Holding-cost paradox (MiniMax §5.3)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/></svg> Holding-cost paradox (MiniMax §5.3)</h3>
     <p>Declaring 162 MCP tools inline taxes every request by ~46k tokens. Deferring schemas cut the average footprint from ~<b>285 → ~12 tokens per tool</b>, lowering the reuse rate a tool needs to pay for itself about <b>23-fold</b>: in the paper's example, from about 1 in 18 requests to about 1 in 400.</p>
-    <h3>🎬 Case study: shared project surface (MiniMax Video)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Case study: shared project surface (MiniMax Video)</h3>
     <p>In chat-only review, even a small title tweak must be described in words, run on a new turn, and re-checked in a re-exported file. With a shared editable timeline, the person edits the opening title directly, then asks the agent to apply the same style to the other five cards in one reviewable draft.</p>
     <div class="blk src"><span class="lbl">Honest limit</span>MiniMax does not report measured leverage ratios — savings per reuse are hard to measure fairly.</div>
     <div class="blk how"><span class="lbl">What to do</span><span class="pill">Applied to T</span>
@@ -473,7 +474,7 @@ If something essential is missing, ask me once with all questions together.</div
 - Don't: [common mistake]
 - Where to save: [skill / project rule / prompt vault]
 Keep it under 8 lines.</div>
-    <h3>✅ Skill audit checklist</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Skill audit checklist</h3>
     <ul class="chk">
       <li><label><input type="checkbox" data-ck="lev1"><span>List skills used in the last month</span></label></li>
       <li><label><input type="checkbox" data-ck="lev2"><span>Mark duplicates/overlaps</span></label></li>
@@ -484,17 +485,17 @@ Keep it under 8 lines.</div>
 </section>
 
 <!-- ============ STEP 10 ============ -->
-<section class="step" id="s10" data-grp="🌙 Stage 5 · Always-On Agents" data-nav="10 · Wake on events, not polling" data-c="on" data-emoji="📥">
+<section class="step" id="s10" data-grp="Stage 5 · Always-On Agents" data-nav="10 · Wake on events, not polling" data-c="on" data-emoji="📥">
   <div class="hero" data-emoji="📥"><div class="kicker">Stage 5 · Always-On Agents · Step 10</div><h2>Wake on events, not polling</h2><p>Event inbox + timers: the agent runs when something happens or is due.</p></div>
   <div class="card">
-    <h3>📥 Event inbox (Anthropic)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Event inbox (Anthropic)</h3>
     <p>A durable list every event source writes to, so one worker starts runs <b>without losing or duplicating events</b>. Letting each source call the agent directly risks <b>competing runs</b> and <b>lost events</b> after a crash.</p>
     <ul>
       <li>Three parts: a durable list (usually a database table), a handler (usually an HTTP endpoint), and a worker (usually a background service).</li>
       <li>Replies that continue earlier work resume the existing session; other events start a new one.</li>
       <li>Best practices: acknowledge quickly (deep checks like prompt-injection screening happen during the run); the inbox is the source of truth; <b>one active worker per inbox</b>; <b>batch</b> pending events (several messages in a row → one reply).</li>
     </ul>
-    <h3>⏰ Timers (Anthropic)</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Timers (Anthropic)</h3>
     <ul>
       <li><b>Follow-up</b>: a deadline the agent sets for itself (e.g., check in on a reply).</li>
       <li><b>Schedule</b>: a recurring task on a known cadence (e.g., a daily newsletter).</li>
@@ -514,7 +515,7 @@ NEVER WITHOUT MY APPROVAL: send, post, pay, delete, publish</div>
 </section>
 
 <!-- ============ STEP 11 ============ -->
-<section class="step" id="s11" data-grp="🌙 Stage 5 · Always-On Agents" data-nav="11 · Memory that carries over" data-c="on" data-emoji="🧠">
+<section class="step" id="s11" data-grp="Stage 5 · Always-On Agents" data-nav="11 · Memory that carries over" data-c="on" data-emoji="🧠">
   <div class="hero" data-emoji="🧠"><div class="kicker">Stage 5 · Always-On Agents · Step 11</div><h2>Memory that carries over</h2><p>Remember what can't be looked up again — and keep the start-up load lean.</p></div>
   <div class="card">
     <blockquote style="margin:6px 0 12px;padding:10px 14px;border-left:5px solid var(--gold);background:var(--gold2);border-radius:8px">Rule of thumb: “memory should only hold what the agent can't look up again.” If it lives in another system, save a <b>pointer</b>. <b>— Anthropic</b></blockquote>
@@ -524,7 +525,7 @@ NEVER WITHOUT MY APPROVAL: send, post, pay, delete, publish</div>
       <tr><td>💬 Past messages</td><td>What it already told you, so it doesn't repeat</td><td>Start of each run</td></tr>
       <tr><td>📈 Task progress</td><td>What's done and what's left per task</td><td>Index at start; file when needed</td></tr>
     </tbody></table>
-    <h3>🪟 Inside the context window</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Inside the context window</h3>
     <p>Every run starts by loading the system prompt, tool definitions and memory files — a fixed <b>overhead</b> paid on every run. Keep it <b>lean</b> and use <b>prompt caching</b>. Long sessions get compacted or restarted; both lose detail, so persist important things to memory.</p>
     <p><b>Dreaming</b> (optional): reviews past sessions to curate memories, replacing outdated entries and finding patterns across runs.</p>
     <div class="tpl"><span class="lbl">📋 Copyable template — memory file starter</span><button class="copy">Copy</button>instructions.md  → my standing rules (short, stable)
@@ -532,7 +533,7 @@ index.md         → one line per notes/progress file + what it covers
 reported.md      → what I've already been told (avoid repeats)
 notes/           → preferences & corrections, one topic per file
 progress/        → one file per ongoing task: done / next / blockers</div>
-    <h3>✅ Memory hygiene checklist</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Memory hygiene checklist</h3>
     <ul class="chk">
       <li><label><input type="checkbox" data-ck="mem1"><span>Standing rules are short and stable</span></label></li>
       <li><label><input type="checkbox" data-ck="mem2"><span>Pointers used instead of copied data</span></label></li>
@@ -543,7 +544,7 @@ progress/        → one file per ongoing task: done / next / blockers</div>
 </section>
 
 <!-- ============ STEP 12 ============ -->
-<section class="step" id="s12" data-grp="🌙 Stage 5 · Always-On Agents" data-nav="12 · Permissions & safety gates" data-c="on" data-emoji="🔐">
+<section class="step" id="s12" data-grp="Stage 5 · Always-On Agents" data-nav="12 · Permissions & safety gates" data-c="on" data-emoji="🔐">
   <div class="hero" data-emoji="🔐"><div class="kicker">Stage 5 · Always-On Agents · Step 12</div><h2>Permissions &amp; safety gates</h2><p>Unattended + your access = the biggest risk. Gate it.</p></div>
   <div class="card">
     <blockquote style="margin:6px 0 12px;padding:10px 14px;border-left:5px solid var(--bad);background:var(--bad2);border-radius:8px">“Permissions are where always-on agents carry the most risk. A run holds the user's access and, by design, operates unattended.” <b>— Anthropic</b></blockquote>
@@ -565,7 +566,7 @@ stop, show me exactly what will happen, and wait for my approval.</div>
 </section>
 
 <!-- ============ STEP 13 ============ -->
-<section class="step" id="s13" data-grp="🌙 Stage 5 · Always-On Agents" data-nav="13 · Quiet outbox, clear outcomes" data-c="on" data-emoji="📤">
+<section class="step" id="s13" data-grp="Stage 5 · Always-On Agents" data-nav="13 · Quiet outbox, clear outcomes" data-c="on" data-emoji="📤">
   <div class="hero" data-emoji="📤"><div class="kicker">Stage 5 · Always-On Agents · Step 13</div><h2>Quiet outbox, clear outcomes</h2><p>You get the result — not a live stream of every step.</p></div>
   <div class="card">
     <p>A run can end in one of three ways:</p>
@@ -579,7 +580,7 @@ stop, show me exactly what will happen, and wait for my approval.</div>
       <li>Too many messages = noise; too few = missed things. Anthropic recommends <b>evals</b> to find the balance.</li>
       <li>“It's better for the agent to <b>start quiet</b> and then earn more of the user's attention over time.”</li>
     </ul>
-    <h3>🔄 The full cycle</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> The full cycle</h3>
     <p>Event/timer → inbox → run (memory + permissions) → write back to memory → outbox → your reply returns as an inbox event, or the agent sets a follow-up timer → sleep.</p>
     <div class="tpl"><span class="lbl">📋 Copyable template — outcome report</span><button class="copy">Copy</button>Report format:
 1) Outcome in one line
@@ -588,17 +589,17 @@ stop, show me exactly what will happen, and wait for my approval.</div>
 4) Next step
 If nothing changed and no decision is needed, don't message me.</div>
   </div>
-  <div class="card"><h3>🕵️ Noisy or quiet? (flip)</h3><div class="flips">
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Noisy or quiet? (flip)</h3><div class="flips">
     <div class="flip" data-flip="f13a"><div class="inner"><div class="face"><div class="q">“Checked inbox. Nothing new. Checked again. Nothing new.”</div><div class="hint">Tap 👆</div></div><div class="face back"><div class="q">📢 Noisy — should be silent when unchanged.</div></div></div></div>
     <div class="flip" data-flip="f13b"><div class="inner"><div class="face"><div class="q">“Evening digest: 2 items need you — approve the draft? Pay bill by Friday?”</div><div class="hint">Tap 👆</div></div><div class="face back"><div class="q">🔕 Quiet &amp; useful — batched outcome with clear decisions.</div></div></div></div>
   </div></div>
 </section>
 
 <!-- ============ STEP 14 ============ -->
-<section class="step" id="s14" data-grp="🛠️ Stage 6 · Playbook" data-nav="14 · Playbook for real projects" data-c="play" data-emoji="🛠️">
+<section class="step" id="s14" data-grp="Stage 6 · Playbook" data-nav="14 · Playbook for real projects" data-c="play" data-emoji="🛠️">
   <div class="hero" data-emoji="🛠️"><div class="kicker">Stage 6 · Playbook · Step 14</div><h2>Playbook for real projects</h2><p><span class="pill">Applied to T</span> Turn the ideas into repeatable workflows.</p></div>
   <div class="card">
-    <h3>🌟 Five daily habits</h3>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Five daily habits</h3>
     <ol>
       <li><b>Brief once, completely</b> — goal, done-check, avoid-list, sources.</li>
       <li><b>Keep context lean</b> — only needed skills/tools; stable standing rules.</li>
@@ -612,12 +613,12 @@ If nothing changed and no decision is needed, don't message me.</div>
         <div class="bg bad"><div class="t">❌ Bad</div>“redo everything, make it better”<div class="why">The AI may rewrite parts that were already good.</div></div>
         <div class="bg good"><div class="t">✅ Good</div>“Fix only the cut-off title in scene 3; keep everything else unchanged.”<div class="why">One fix per prompt — targeted and safe.</div></div>
       </div></div>
-    <h3>🌐 Website (Cursor)</h3><ol><li>Lock brief (goal, pages, done-check, avoid-list, security gate).</li><li>Load only brand-website skills.</li><li>Build 2–3 sample sections; verify.</li><li>Full build; run the 14-check security gate on our own site.</li><li>Save repeated fixes as project rules.</li></ol>
-    <h3>🎬 Video</h3><ol><li>Pass the 6-part pre-production gate.</li><li>Draft shots at low resolution; review frames.</li><li>One fix per prompt.</li><li>HD render; video QA checklist.</li><li>Package the working workflow for reuse.</li></ol>
-    <h3>🔎 Research</h3><ol><li>Define the question and what “verified” means.</li><li>Gather primary sources; notes with links.</li><li>Separate facts from claims; flag unverified.</li><li>Deliver a short outcome, not the whole trail.</li></ol>
-    <h3>📅 Daily routines</h3><ol><li>Choose trigger: event, threshold or schedule.</li><li>Quiet rule: silent if nothing changed.</li><li>Define what may be sent and what needs approval.</li><li>Review after a week: too noisy or too quiet?</li></ol>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Website (Cursor)</h3><ol><li>Lock brief (goal, pages, done-check, avoid-list, security gate).</li><li>Load only brand-website skills.</li><li>Build 2–3 sample sections; verify.</li><li>Full build; run the 14-check security gate on our own site.</li><li>Save repeated fixes as project rules.</li></ol>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Video</h3><ol><li>Pass the 6-part pre-production gate.</li><li>Draft shots at low resolution; review frames.</li><li>One fix per prompt.</li><li>HD render; video QA checklist.</li><li>Package the working workflow for reuse.</li></ol>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Research</h3><ol><li>Define the question and what “verified” means.</li><li>Gather primary sources; notes with links.</li><li>Separate facts from claims; flag unverified.</li><li>Deliver a short outcome, not the whole trail.</li></ol>
+    <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Daily routines</h3><ol><li>Choose trigger: event, threshold or schedule.</li><li>Quiet rule: silent if nothing changed.</li><li>Define what may be sent and what needs approval.</li><li>Review after a week: too noisy or too quiet?</li></ol>
   </div>
-  <div class="card"><h3>✅ Master checklist</h3>
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Master checklist</h3>
     <h4>Before a big task</h4>
     <ul class="chk">
       <li><label><input type="checkbox" data-ck="m1"><span>Goal, done-check and avoid-list stated once</span></label></li>
@@ -641,10 +642,10 @@ If nothing changed and no decision is needed, don't message me.</div>
 </section>
 
 <!-- ============ STEP 15 ============ -->
-<section class="step" id="s15" data-grp="🛠️ Stage 6 · Playbook" data-nav="15 · Cheat sheet & Trophy room" data-c="play" data-emoji="🏆">
+<section class="step" id="s15" data-grp="Stage 6 · Playbook" data-nav="15 · Cheat sheet & Trophy room" data-c="play" data-emoji="🏆">
   <div class="hero" data-emoji="🏆"><div class="kicker">Stage 6 · Playbook · Step 15</div><h2>Cheat sheet &amp; Trophy room</h2><p>Quick reference, troubleshooting, final challenge, and your badges.</p></div>
-  <div class="card"><h3>🏅 Your badges</h3><div class="badges" id="badges"></div><p id="badgenote" style="color:var(--mut);font-size:14px"></p></div>
-  <div class="card"><h3>📌 10 rules cheat sheet</h3>
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Your badges</h3><div class="badges" id="badges"></div><p id="badgenote" style="color:var(--mut);font-size:var(--fs-small)"></p></div>
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg> 10 rules cheat sheet</h3>
     <div class="tiles">
       <div class="tile" style="--c:var(--play)"><b>1</b><span>Brief once: goal, done-check, avoid-list</span></div>
       <div class="tile" style="--c:var(--tok)"><b>2</b><span>Load only what the task needs</span></div>
@@ -658,7 +659,7 @@ If nothing changed and no decision is needed, don't message me.</div>
       <div class="tile" style="--c:var(--lev)"><b>10</b><span>Package repeated work; prune unused packages</span></div>
     </div>
   </div>
-  <div class="card"><h3>🧯 Troubleshooting map</h3>
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Troubleshooting map</h3>
     <table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
       <tr><td>Usage runs out fast</td><td>Bloated context, too many tools/skills, many small round trips</td><td>Lean brief, fewer tools, batch asks, fresh session with progress notes</td></tr>
       <tr><td>Agent forgets earlier constraints</td><td>Long session compacted/restarted without saved constraints</td><td>Keep a constraints/progress file</td></tr>
@@ -668,13 +669,13 @@ If nothing changed and no decision is needed, don't message me.</div>
       <tr><td>Skills piling up</td><td>No pruning</td><td>Audit reuse; prune or defer unused skills</td></tr>
     </tbody></table>
   </div>
-  <div class="card"><h3>🏁 Final challenge</h3>
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Final challenge</h3>
     <div class="quiz" data-q="fq1" data-answer="1"><div class="qt">1. Which is NOT one of Anthropic's five always-on primitives?</div><div class="opts"><button class="opt">A) Timers</button><button class="opt">B) Leaderboard</button><button class="opt">C) Outbox</button></div><div class="fb"></div><div class="ex" hidden>The five are event inbox, timers, memory, permissions, outbox.</div></div>
     <div class="quiz" data-q="fq2" data-answer="0"><div class="qt">2. MiniMax's three efficiency layers are…</div><div class="opts"><button class="opt">A) Token, Attention, Leverage</button><button class="opt">B) Speed, Accuracy, Cost</button><button class="opt">C) Input, Output, Cache</button></div><div class="fb"></div><div class="ex" hidden>Token (machine), Attention (human), Leverage (reusable capability).</div></div>
     <div class="quiz" data-q="fq3" data-answer="2"><div class="qt">3. Best default for a small, single task?</div><div class="opts"><button class="opt">A) Five helper bots</button><button class="opt">B) A coordinator plus workers</button><button class="opt">C) One agent</button></div><div class="fb"></div><div class="ex" hidden>Coordinator overhead is pure cost at one task; start single.</div></div>
     <div class="quiz" data-q="fq4" data-answer="0"><div class="qt">4. Anthropic recommends an agent should…</div><div class="opts"><button class="opt">A) Start quiet and earn more attention over time</button><button class="opt">B) Report every step live</button><button class="opt">C) Message hourly</button></div><div class="fb"></div><div class="ex" hidden>Start quiet, then earn attention.</div></div>
   </div>
-  <div class="card"><h3>🔁 Start over</h3><p>Want to replay? This clears saved progress, XP, checklists and quiz answers in this browser.</p><button class="btn ghost" id="reset">Reset my progress</button></div>
+  <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Start over</h3><p>Want to replay? This clears saved progress, XP, checklists and quiz answers in this browser.</p><button class="btn ghost" id="reset">Reset my progress</button></div>
 </section>
 
 <div id="nores">No steps match your search.</div>
@@ -826,7 +827,7 @@ function selectTpl(tpl){try{var r=document.createRange();r.selectNodeContents(tp
 /* theme */
 var root=document.documentElement;
 var th=load('theme',null)||'light';
-function setTheme(t){root.setAttribute('data-theme',t);save('theme',t);document.getElementById('theme').textContent=t==='dark'?'☀️':'🌙'}
+function setTheme(t){root.setAttribute('data-theme',t);save('theme',t);document.getElementById('theme').innerHTML=t==='dark'?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>':'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'}
 setTheme(th);
 document.getElementById('theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
 document.getElementById('menu').addEventListener('click',function(){side.classList.toggle('open')});
@@ -852,11 +853,11 @@ go(cur);
 })();
 </script>
 <style>
-#pwa-all-guides{position:static;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-height:38px;font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ag);background:var(--ag-bg);border:1.5px solid var(--ag-border,var(--ag));border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap;box-shadow:none;transition:background-color .15s,color .15s}
+#pwa-all-guides{position:static;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;min-height:38px;font:700 var(--fs-body)/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ag);background:var(--ag-bg);border:1.5px solid var(--ag-border,var(--ag));border-radius:999px;padding:var(--space-2) var(--space-4);text-decoration:none;white-space:nowrap;box-shadow:none;transition:background-color .15s,color .15s}
 #pwa-all-guides:hover{background:var(--ag-hover-bg,var(--ag));color:var(--ag-on)}
 #pwa-all-guides:focus-visible{outline:3px solid var(--ag-focus);outline-offset:2px}
 #pwa-all-guides .ag-short{display:none}
-.ag-sep{flex:none;font-size:16px;line-height:1;user-select:none}
+.ag-sep{flex:none;font-size:var(--fs-body);line-height:1;user-select:none}
 #top h1{min-width:0;flex:0 1 auto}
 #top #theme,#top .xpbox{flex:none}
 #pwa-all-guides{--ag:#6d28d9;--ag-bg:#fff;--ag-border:#fff;--ag-on:#fff;--ag-hover-bg:#4c1d95;--ag-focus:#fff}
@@ -868,17 +869,17 @@ go(cur);
  #top .ag-sep{display:none}
 }
 @media (max-width:680px){
- #pwa-all-guides{font-size:14px;min-height:36px;padding:8px 11px}
+ #pwa-all-guides{font-size:var(--fs-small);min-height:36px;padding:var(--space-2) var(--space-3)}
  #pwa-all-guides .ag-full{display:none}
  #pwa-all-guides .ag-short{display:inline}
- #top{padding:0 8px;gap:6px}
+ #top{padding:0 var(--space-2);gap:var(--space-2)}
  #top .spacer{display:none}
- #top .xpbox{margin-left:auto;flex:none;padding:5px 8px;gap:5px;font-size:12px}
- #menu,#theme{flex:none;padding:6px 8px}
- #top h1{font-size:13px}
+ #top .xpbox{margin-left:auto;flex:none;padding:var(--space-1) var(--space-2);gap:var(--space-1);font-size:var(--fs-caption)}
+ #menu,#theme{flex:none;padding:var(--space-2) var(--space-2)}
+ #top h1{font-size:var(--fs-small)}
 }
 @media (min-width:681px) and (max-width:1100px){
- #top{gap:8px}
+ #top{gap:var(--space-2)}
  #top #search{min-width:0;flex:0 1 160px;width:160px}
  #top .xpbox .lvlname{display:none}
 }
@@ -892,31 +893,31 @@ go(cur);
     --rr-main:calc(var(--rr-group) - var(--rr-side) - var(--rr-rail) - 2*var(--rr-gap));
     --rr-accent:var(--play)}
   #side{--rr-side-extra:clamp(0px, calc(var(--rr-outer) - 12px), 40px);left:calc(var(--rr-outer) - var(--rr-side-extra));width:calc(var(--rr-side) + var(--rr-side-extra));border-right:none;border:1px solid var(--line);border-radius:12px;top:calc(var(--rr-top) + 23px);bottom:16px}
-  main{margin-left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap));margin-right:0;width:var(--rr-main);max-width:none;padding-left:26px;padding-right:26px}
-  .rr-rail{display:flex;flex-direction:column;gap:24px;position:fixed;z-index:15;
+  main{margin-left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap));margin-right:0;width:var(--rr-main);max-width:none;padding-left:var(--space-5);padding-right:var(--space-5)}
+  .rr-rail{display:flex;flex-direction:column;gap:var(--space-5);position:fixed;z-index:15;
     left:calc(var(--rr-outer) + var(--rr-side) + var(--rr-gap) + var(--rr-main) + var(--rr-gap));
     top:calc(var(--rr-top) + 73px);width:var(--rr-rail);height:calc(100vh - var(--rr-top) - 89px);max-height:calc(100vh - var(--rr-top) - 89px);
-    overflow-y:auto;overscroll-behavior:contain;font-family:inherit;font-size:13.5px;line-height:1.5;color:var(--mut);
+    overflow-y:auto;overscroll-behavior:contain;font-family:inherit;font-size:var(--fs-small);line-height:1.5;color:var(--mut);
     background:transparent;box-shadow:none}
-  .rr-rail h4{font:inherit;font-size:14px;line-height:22px;font-weight:600;color:var(--mut);margin:0 0 10px}
-  .rr-outline a{display:block;color:var(--mut);text-decoration:none;padding:7px 0 7px 12px;border-left:2px solid var(--line);line-height:1.4}
+  .rr-rail h4{font:inherit;font-size:var(--fs-small);line-height:22px;font-weight:600;color:var(--mut);margin:0 0 var(--space-2)}
+  .rr-outline a{display:block;color:var(--mut);text-decoration:none;padding:var(--space-2) 0 var(--space-2) var(--space-3);border-left:2px solid var(--line);line-height:1.4}
   .rr-outline a.rr-active{border-left-color:var(--rr-accent);color:var(--rr-accent);font-weight:600}
-  .rr-terms{border:1px solid var(--line);border-radius:10px;padding:14px 12px;font-size:13px}
+  .rr-terms{border:1px solid var(--line);border-radius:10px;padding:var(--space-4) var(--space-3);font-size:var(--fs-small)}
   .rr-terms ul{list-style:none;margin:0;padding:0}
-  .rr-terms li{margin:0 0 8px}
+  .rr-terms li{margin:0 0 var(--space-2)}
   .rr-terms li:last-child{margin:0}
   .rr-terms b{font-weight:600;color:var(--mut)}
-  .rr-progress{margin-top:auto;display:flex;flex-direction:column;gap:10px;flex:none}
+  .rr-progress{margin-top:auto;display:flex;flex-direction:column;gap:var(--space-2);flex:none}
   .rr-track{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
   .rr-track span{display:block;width:0;height:100%;background:var(--rr-accent)}
-  .rr-quiz{align-self:flex-start;margin-top:4px;background:transparent;border:1px solid var(--mut);color:var(--mut);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:8px;box-shadow:none;text-decoration:none;cursor:pointer}
+  .rr-quiz{align-self:flex-start;margin-top:var(--space-1);background:transparent;border:1px solid var(--mut);color:var(--mut);font:inherit;font-size:var(--fs-small);padding:var(--space-2) var(--space-4);border-radius:8px;box-shadow:none;text-decoration:none;cursor:pointer}
   .rr-rail [hidden]{display:none!important}
 }
 @media screen and (min-width:1360px) and (max-width:1439px){
   .rr-terms,.rr-progress{display:none!important}
 }
 @media screen and (min-width:1440px){
-  :root{--rr-gap:48px}
+  :root{--rr-gap:var(--space-7)}
 }
 @media print{.rr-rail{display:none!important}}
 
@@ -950,47 +951,47 @@ a{color:var(--tok);text-underline-offset:3px}
 #pwa-all-guides{--ag:var(--tok);--ag-bg:var(--soft);--ag-border:var(--tok);--ag-on:var(--panel);--ag-hover-bg:var(--tok);--ag-focus:var(--tok)}
 [data-theme=dark] #pwa-all-guides{--ag:var(--tok);--ag-bg:var(--soft);--ag-border:var(--tok);--ag-on:var(--bg);--ag-hover-bg:var(--tok);--ag-focus:var(--tok)}
 .ag-sep{color:var(--mut)}
-.navitem{border-radius:14px;padding:8px 10px}
+.navitem{border-radius:14px;padding:var(--space-2) var(--space-2)}
 .navitem:hover{background:var(--soft);transform:none}
 .navitem.act{background:var(--soft);box-shadow:inset 0 0 0 1px var(--wood)}
 .navitem .num{background:var(--soft);color:var(--ink)}
 .navitem.act .num{background:var(--panel);color:var(--tok)}
 .navitem.done .num{background:var(--good2);color:var(--good)}
-.hero{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:30px 32px;box-shadow:none;margin-bottom:22px}
+.hero{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:var(--space-6) var(--space-6);box-shadow:none;margin-bottom:var(--space-5)}
 .hero::after{font-size:64px;opacity:.13;filter:saturate(.45);right:24px;transform:translateY(-50%);pointer-events:none}
 .hero .kicker{color:var(--tok);opacity:1}
 .hero p{color:var(--ink);opacity:1}
-.card{padding:22px 26px;margin-bottom:20px;border-radius:22px}
-.blk{border-left-width:3px;border-radius:16px;padding:14px 18px;color:var(--ink)}
+.card{padding:var(--space-5) var(--space-5);margin-bottom:20px;border-radius:22px}
+.blk{border-left-width:3px;border-radius:16px;padding:var(--space-4) var(--space-4);color:var(--ink)}
 .blk.why .lbl,[data-theme=dark] .blk.why .lbl{color:var(--tok)}
-.tpl{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.tpl{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:var(--space-4) var(--space-4)}
 .tpl .lbl{color:var(--tok)}
 .copy,.copy.ok{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .copy.ok{background:var(--good2);color:var(--good)}
 .copy:hover{background:var(--panel);transform:none}
 table{border-radius:16px}
-th{background:var(--soft);color:var(--ink);padding:11px 12px}
-td{padding:11px 12px}
-.tiles{gap:14px;margin:16px 0}
-.tile{background:color-mix(in srgb,var(--c,var(--tok)) 12%,var(--panel));color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:none}
+th{background:var(--soft);color:var(--ink);padding:var(--space-3) var(--space-3)}
+td{padding:var(--space-3) var(--space-3)}
+.tiles{gap:var(--space-4);margin:var(--space-4) 0}
+.tile{background:color-mix(in srgb,var(--c,var(--tok)) 12%,var(--panel));color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:var(--space-4);box-shadow:none}
 .tile b{color:var(--c,var(--tok))}
 .tile span{opacity:1}
 .tile:hover{transform:none;border-color:var(--wood)}
 .pill.lev,[data-theme=dark] .pill.lev{color:var(--lev)}
 .chk input{border-width:2px;border-radius:7px}
 .chk input:checked{background:var(--good2);border-color:var(--good)}
-.chk input:checked::after{content:"✓";color:var(--good);font-weight:900;font-size:14px}
+.chk input:checked::after{content:"✓";color:var(--good);font-weight:900;font-size:var(--fs-small)}
 .chk input:checked+span{opacity:1;color:var(--mut)}
 .chk label:hover{filter:none;background:var(--soft)}
-.bg{border-width:1px;border-radius:16px;padding:16px 18px}
+.bg{border-width:1px;border-radius:16px;padding:var(--space-4) var(--space-4)}
 .cmp .toggle button.on,.cmp .toggle button.on[data-v=bad],.cmp .toggle button.on[data-v=good],.cmp .toggle button.on[data-v=both]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .cmp .toggle button.on[data-v=bad]{background:var(--bad2)}
 .cmp .toggle button.on[data-v=good]{background:var(--good2)}
 .cmp .toggle button.on[data-v=both]{background:var(--soft)}
-.flip .face{border-radius:18px;padding:18px;border-width:1px}
+.flip .face{border-radius:18px;padding:var(--space-4);border-width:1px}
 .flip .back{background:var(--lev2);color:var(--ink);border:1px solid var(--line)}
 .flip .back .hint{color:var(--ink)}
-.quiz{border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.quiz{border:1px solid var(--line);border-radius:18px;padding:var(--space-4) 20px}
 .quiz .opt{border-width:1px;border-radius:14px}
 details{border-radius:14px}
 .btn,.btn.donebtn{background:var(--soft);color:var(--ink);border:1px solid var(--wood);box-shadow:none}
@@ -1006,7 +1007,7 @@ details{border-radius:14px}
 #toast{background:var(--ink);color:var(--panel);border:1px solid var(--line)}
 mark{background:color-mix(in srgb,var(--wood) 28%,var(--panel));color:var(--ink)}
 .kbd,code{border-radius:7px}
-main blockquote[style]{border-left-width:3px!important;border-radius:16px!important;padding:14px 18px!important}
+main blockquote[style]{border-left-width:3px!important;border-radius:16px!important;padding:var(--space-4) var(--space-4)!important}
 #side{border-color:var(--line)}
 @media screen and (min-width:1360px){
  :root{--rr-accent:var(--tok)}
@@ -1017,11 +1018,11 @@ main blockquote[style]{border-left-width:3px!important;border-radius:16px!import
 :focus-visible{outline:2px solid var(--tok);outline-offset:3px}
 #pwa-all-guides:focus-visible{outline:3px solid var(--tok);outline-offset:2px}
 @media(max-width:920px){
- .hero{padding:24px 22px;border-radius:22px}
+ .hero{padding:var(--space-5) var(--space-5);border-radius:22px}
  .tw{max-width:100%}
  main table{display:block;max-width:100%;overflow-x:auto}
  .hero::after{font-size:44px;opacity:.12}
- .card{padding:18px}
+ .card{padding:var(--space-4)}
 }
 @media print{#top,#side,#barwrap,.stepnav{display:none}}
 
