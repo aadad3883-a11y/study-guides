@@ -23,7 +23,7 @@ jobs:
       - name: Build site (decode PNG icons)
         run: |
           mkdir -p _site
-          cp index.html finance-guide.html ai-agent-mastery.html ai-skill-tree-2027.html reframe-guide.html manifest.json sw.js .nojekyll _site/
+          cp index.html finance-guide.html ai-agent-mastery.html ai-skill-tree-2027.html reframe-guide.html tokens.css manifest.json sw.js .nojekyll _site/
           base64 -d assets-src/icon-192.png.b64 > _site/icon-192.png
           base64 -d assets-src/icon-512.png.b64 > _site/icon-512.png
           mkdir -p _site/my-calendar-2027
